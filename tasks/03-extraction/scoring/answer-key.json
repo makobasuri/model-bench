@@ -1,0 +1,1423 @@
+{
+  "task": "03-extraction",
+  "note": "PRIVATE ground truth for the log-extraction task. Generated deterministically by scoring/generate.mjs (seed 20261130) and cross-checked by re-parsing input/server.log with an independent reference parser. NEVER copy into model run directories.",
+  "log": {
+    "sha256": "5a5b9b6f2e8af95ba327066d62b692b9d2d5a03df9c79ceb7c86e87cedf052b2",
+    "total_lines": 212,
+    "entry_lines_total": 164,
+    "first_occurrence_entry_lines": 156,
+    "duplicate_copy_lines": 8,
+    "continuation_lines": 37,
+    "malformed_lines": 11
+  },
+  "duplicates_removed": 8,
+  "malformed_skipped": 11,
+  "event_count": 156,
+  "events": [
+    {
+      "id": 1,
+      "timestamp": "2026-11-30T19:00:01.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "service api started version=4.18.2 pid=2210",
+      "stack": null,
+      "source_line": 1
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-11-30T19:00:56.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "token refresh user=jon ttl=3600",
+      "stack": null,
+      "source_line": 2
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-11-30T19:05:35.593Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "retry scheduled id=4582 attempt=2 of 5",
+      "stack": null,
+      "source_line": 3
+    },
+    {
+      "id": 4,
+      "timestamp": "2026-11-30T19:09:30.639Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=7 idle=7",
+      "stack": null,
+      "source_line": 4
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-11-30T19:15:21.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "retry scheduled id=4632 attempt=2 of 5",
+      "stack": null,
+      "source_line": 5
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-11-30T19:21:08.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "session opened user=sofia sid=4af5",
+      "stack": null,
+      "source_line": 6
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-11-30T19:25:30.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /healthz 200 1ms",
+      "stack": null,
+      "source_line": 8
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-11-30T19:26:22.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "queue depth=337 lagging=true",
+      "stack": null,
+      "source_line": 9
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-11-30T19:28:46.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /v1/search?q=laptop 200 129ms",
+      "stack": null,
+      "source_line": 10
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-11-30T19:31:34.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "slow query duration_ms=7001 table=sessions",
+      "stack": null,
+      "source_line": 11
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-11-30T19:35:43.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=45 idle=3",
+      "stack": null,
+      "source_line": 12
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-11-30T19:42:13.682Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "job completed id=4635 duration_ms=1005",
+      "stack": null,
+      "source_line": 13
+    },
+    {
+      "id": 14,
+      "timestamp": "2026-11-30T19:52:06.000Z",
+      "service": "api",
+      "level": "DEBUG",
+      "message": "keepalive ping rtt_us=412",
+      "stack": null,
+      "source_line": 14
+    },
+    {
+      "id": 15,
+      "timestamp": "2026-11-30T19:53:17.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "job 4591 exceeded soft time limit",
+      "stack": null,
+      "source_line": 15
+    },
+    {
+      "id": 16,
+      "timestamp": "2026-11-30T19:56:08.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "account temporarily locked user=lena window_s=900",
+      "stack": null,
+      "source_line": 16
+    },
+    {
+      "id": 17,
+      "timestamp": "2026-11-30T20:00:32.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "logout user=tomas sid=6f6d",
+      "stack": null,
+      "source_line": 17
+    },
+    {
+      "id": 19,
+      "timestamp": "2026-11-30T20:05:30.000Z",
+      "service": "worker",
+      "level": "DEBUG",
+      "message": "gc pause ms=48",
+      "stack": null,
+      "source_line": 19
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-11-30T20:09:19.000Z",
+      "service": "worker",
+      "level": "DEBUG",
+      "message": "scheduler tick next_fire_in_ms=3780",
+      "stack": null,
+      "source_line": 20
+    },
+    {
+      "id": 22,
+      "timestamp": "2026-11-30T20:14:05.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "session opened user=ana sid=77a1",
+      "stack": null,
+      "source_line": 22
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-11-30T20:14:45.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=21 idle=4",
+      "stack": null,
+      "source_line": 23
+    },
+    {
+      "id": 24,
+      "timestamp": "2026-11-30T20:21:37.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=29 idle=8",
+      "stack": null,
+      "source_line": 24
+    },
+    {
+      "id": 25,
+      "timestamp": "2026-11-30T20:26:13.000Z",
+      "service": "api",
+      "level": "DEBUG",
+      "message": "route cache hit path=/v1/orders/8841",
+      "stack": null,
+      "source_line": 25
+    },
+    {
+      "id": 26,
+      "timestamp": "2026-11-30T20:29:22.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=2",
+      "stack": null,
+      "source_line": 26
+    },
+    {
+      "id": 27,
+      "timestamp": "2026-11-30T20:33:07.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /v1/payments 200 32ms",
+      "stack": null,
+      "source_line": 27
+    },
+    {
+      "id": 28,
+      "timestamp": "2026-11-30T20:40:12.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "forwarding slow query report to [db] team channel",
+      "stack": null,
+      "source_line": 28
+    },
+    {
+      "id": 29,
+      "timestamp": "2026-11-30T20:41:29.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=sessions rows=237 duration_ms=33",
+      "stack": null,
+      "source_line": 29
+    },
+    {
+      "id": 30,
+      "timestamp": "2026-11-30T20:47:38.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=28",
+      "stack": null,
+      "source_line": 30
+    },
+    {
+      "id": 31,
+      "timestamp": "2026-11-30T20:52:56.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "retry scheduled id=4589 attempt=2 of 5",
+      "stack": null,
+      "source_line": 31
+    },
+    {
+      "id": 33,
+      "timestamp": "2026-11-30T20:59:21.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "login success user=mei method=password ip=10.8.0.44",
+      "stack": null,
+      "source_line": 33
+    },
+    {
+      "id": 34,
+      "timestamp": "2026-11-30T21:02:35.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=18",
+      "stack": null,
+      "source_line": 34
+    },
+    {
+      "id": 35,
+      "timestamp": "2026-11-30T21:07:44.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=sessions rows=1 duration_ms=3",
+      "stack": null,
+      "source_line": 35
+    },
+    {
+      "id": 36,
+      "timestamp": "2026-11-30T21:08:20.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "request id=8376 path=/v1/orders/8841 latency_ms=419",
+      "stack": null,
+      "source_line": 36
+    },
+    {
+      "id": 37,
+      "timestamp": "2026-11-30T21:11:13.104Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "session opened user=lena sid=6eb5",
+      "stack": null,
+      "source_line": 37
+    },
+    {
+      "id": 38,
+      "timestamp": "2026-11-30T21:14:05.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /v1/orders/8841 200 88ms",
+      "stack": null,
+      "source_line": 38
+    },
+    {
+      "id": 40,
+      "timestamp": "2026-11-30T21:14:54.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "index rebuild finished table=audit_log took_ms=5540",
+      "stack": null,
+      "source_line": 40
+    },
+    {
+      "id": 41,
+      "timestamp": "2026-11-30T21:17:40.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "cache warmup completed keys=408 took_ms=104",
+      "stack": null,
+      "source_line": 41
+    },
+    {
+      "id": 42,
+      "timestamp": "2026-11-30T21:20:39.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "slow query duration_ms=8624 table=payments",
+      "stack": null,
+      "source_line": 42
+    },
+    {
+      "id": 43,
+      "timestamp": "2026-11-30T21:24:37.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "request id=8235 path=/v1/checkout latency_ms=330",
+      "stack": null,
+      "source_line": 43
+    },
+    {
+      "id": 44,
+      "timestamp": "2026-11-30T21:28:36.516Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "mfa challenge passed user=jon method=totp",
+      "stack": null,
+      "source_line": 44
+    },
+    {
+      "id": 45,
+      "timestamp": "2026-11-30T21:36:18.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "login failed user=jon reason=bad_password attempts=3",
+      "stack": null,
+      "source_line": 45
+    },
+    {
+      "id": 46,
+      "timestamp": "2026-11-30T21:37:04.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "checkpoint completed wal_mb=84",
+      "stack": null,
+      "source_line": 46
+    },
+    {
+      "id": 47,
+      "timestamp": "2026-11-30T21:40:58.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "retrying upstream request path=/v1/inventory attempt=3",
+      "stack": null,
+      "source_line": 47
+    },
+    {
+      "id": 48,
+      "timestamp": "2026-11-30T21:45:54.000Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "password hash mismatch for user=ana; forcing reset",
+      "stack": null,
+      "source_line": 48
+    },
+    {
+      "id": 49,
+      "timestamp": "2026-11-30T21:50:59.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=audit_log rows=282 duration_ms=75",
+      "stack": null,
+      "source_line": 49
+    },
+    {
+      "id": 51,
+      "timestamp": "2026-11-30T21:58:41.000Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "invalid signing key id=9f3a; rejecting token",
+      "stack": null,
+      "source_line": 51
+    },
+    {
+      "id": 52,
+      "timestamp": "2026-11-30T21:59:13.969Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "session opened user=priya sid=642b",
+      "stack": null,
+      "source_line": 52
+    },
+    {
+      "id": 53,
+      "timestamp": "2026-11-30T22:06:33.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "unhandled rejection in metrics pipeline",
+      "stack": null,
+      "source_line": 53
+    },
+    {
+      "id": 54,
+      "timestamp": "2026-11-30T22:07:29.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "token refresh user=tomas ttl=3600",
+      "stack": null,
+      "source_line": 54
+    },
+    {
+      "id": 55,
+      "timestamp": "2026-11-30T22:09:24.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "login failed user=ana reason=expired_password attempts=4",
+      "stack": null,
+      "source_line": 55
+    },
+    {
+      "id": 56,
+      "timestamp": "2026-11-30T22:15:00.500Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "token refresh slow user=mei elapsed_ms=1500",
+      "stack": null,
+      "source_line": 56
+    },
+    {
+      "id": 57,
+      "timestamp": "2026-11-30T22:16:04.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "slow query duration_ms=6357 table=inventory",
+      "stack": null,
+      "source_line": 57
+    },
+    {
+      "id": 59,
+      "timestamp": "2026-11-30T22:19:18.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "token refresh user=sofia ttl=3600",
+      "stack": null,
+      "source_line": 59
+    },
+    {
+      "id": 60,
+      "timestamp": "2026-11-30T22:24:52.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "constraint violation on insert table=orders key=41967b",
+      "stack": null,
+      "source_line": 60
+    },
+    {
+      "id": 61,
+      "timestamp": "2026-11-30T22:28:32.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=38 idle=0",
+      "stack": null,
+      "source_line": 61
+    },
+    {
+      "id": 62,
+      "timestamp": "2026-11-30T22:32:45.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "slow query duration_ms=1310 table=users",
+      "stack": null,
+      "source_line": 62
+    },
+    {
+      "id": 63,
+      "timestamp": "2026-11-30T22:35:28.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=48 idle=2",
+      "stack": null,
+      "source_line": 63
+    },
+    {
+      "id": 64,
+      "timestamp": "2026-11-30T22:38:17.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "logout user=kwame sid=a27d",
+      "stack": null,
+      "source_line": 64
+    },
+    {
+      "id": 65,
+      "timestamp": "2026-11-30T22:41:50.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "login success user=kwame method=password ip=10.2.3.44",
+      "stack": null,
+      "source_line": 65
+    },
+    {
+      "id": 66,
+      "timestamp": "2026-11-30T22:45:35.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "replication lag seconds=23",
+      "stack": null,
+      "source_line": 66
+    },
+    {
+      "id": 68,
+      "timestamp": "2026-11-30T22:49:10.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=0",
+      "stack": null,
+      "source_line": 68
+    },
+    {
+      "id": 69,
+      "timestamp": "2026-11-30T22:50:08.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "circuit breaker half-open upstream=10.2.7.19",
+      "stack": null,
+      "source_line": 69
+    },
+    {
+      "id": 70,
+      "timestamp": "2026-11-30T22:53:08.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "job 4632 exceeded soft time limit",
+      "stack": null,
+      "source_line": 70
+    },
+    {
+      "id": 71,
+      "timestamp": "2026-11-30T22:57:00.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "checkpoint completed wal_mb=130",
+      "stack": null,
+      "source_line": 71
+    },
+    {
+      "id": 72,
+      "timestamp": "2026-11-30T23:00:15.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "login success user=ana method=password ip=10.2.7.19",
+      "stack": null,
+      "source_line": 72
+    },
+    {
+      "id": 73,
+      "timestamp": "2026-11-30T23:04:47.714Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "login success user=ana method=password ip=172.16.9.3",
+      "stack": null,
+      "source_line": 73
+    },
+    {
+      "id": 74,
+      "timestamp": "2026-11-30T23:11:52.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /v1/inventory 200 41ms",
+      "stack": null,
+      "source_line": 74
+    },
+    {
+      "id": 75,
+      "timestamp": "2026-11-30T23:13:22.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "index rebuild finished table=orders took_ms=2775",
+      "stack": null,
+      "source_line": 75
+    },
+    {
+      "id": 77,
+      "timestamp": "2026-11-30T23:20:11.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "connection pool exhausted; query aborted after 5000ms",
+      "stack": "at Pool.acquire (/opt/app/db/pool.js:143:11)\nat QueryRunner.exec (/opt/app/db/runner.js:88:5)\nCaused by: TimeoutError: no connection available within 5000ms\nat ConnectionFactory.timeout (/opt/app/db/factory.js:31:9)\n2026-12-01T00:20:09+01:00 ERROR [db] pool stats at abort: active=50 idle=0 waiting=17",
+      "source_line": 77
+    },
+    {
+      "id": 84,
+      "timestamp": "2026-11-30T23:21:00.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=19 idle=4",
+      "stack": null,
+      "source_line": 84
+    },
+    {
+      "id": 86,
+      "timestamp": "2026-11-30T23:23:53.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "request size exceeded limit client=10.2.7.19 bytes=8586320",
+      "stack": null,
+      "source_line": 86
+    },
+    {
+      "id": 88,
+      "timestamp": "2026-11-30T23:27:44.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "job 4587 exceeded hard time limit; killed",
+      "stack": null,
+      "source_line": 88
+    },
+    {
+      "id": 89,
+      "timestamp": "2026-11-30T23:30:00.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "checkout batch accepted orders=17",
+      "stack": null,
+      "source_line": 89
+    },
+    {
+      "id": 90,
+      "timestamp": "2026-11-30T23:31:15.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "token expiring within 60s user=sofia",
+      "stack": null,
+      "source_line": 90
+    },
+    {
+      "id": 91,
+      "timestamp": "2026-11-30T23:34:40.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "job 4559 exceeded soft time limit",
+      "stack": null,
+      "source_line": 91
+    },
+    {
+      "id": 92,
+      "timestamp": "2026-11-30T23:36:04.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "retrying upstream request path=/v1/orders/8841 attempt=1",
+      "stack": null,
+      "source_line": 92
+    },
+    {
+      "id": 93,
+      "timestamp": "2026-11-30T23:39:44.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "job completed id=4631 duration_ms=2461",
+      "stack": null,
+      "source_line": 93
+    },
+    {
+      "id": 94,
+      "timestamp": "2026-11-30T23:44:17.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "TLS handshake failed for client 10.2.7.19: certificate expired",
+      "stack": "at TLSSocket.onVerifyError (/opt/app/api/tls.js:38:14)\nat emitErrorNT (node:internal/streams/destroy:12:41)",
+      "source_line": 94
+    },
+    {
+      "id": 97,
+      "timestamp": "2026-11-30T23:45:10.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "index rebuild finished table=inventory took_ms=2555",
+      "stack": null,
+      "source_line": 97
+    },
+    {
+      "id": 98,
+      "timestamp": "2026-11-30T23:47:13.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "queue depth=234 lagging=true",
+      "stack": null,
+      "source_line": 98
+    },
+    {
+      "id": 99,
+      "timestamp": "2026-11-30T23:51:39.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "logout user=kwame sid=e6fe",
+      "stack": null,
+      "source_line": 99
+    },
+    {
+      "id": 100,
+      "timestamp": "2026-11-30T23:55:57.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "upstream latency elevated path=/v1/orders/8841 p99_ms=3633",
+      "stack": null,
+      "source_line": 100
+    },
+    {
+      "id": 101,
+      "timestamp": "2026-11-30T23:59:58.999Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "request aborted: client disconnected mid-stream",
+      "stack": "at AbortController.abort (node:internal/abort_controller:123:5)\nat StreamHandler.pipe (/opt/app/api/stream.js:45:11)",
+      "source_line": 101
+    },
+    {
+      "id": 104,
+      "timestamp": "2026-12-01T00:00:24.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "circuit breaker half-open upstream=192.168.40.5",
+      "stack": null,
+      "source_line": 104
+    },
+    {
+      "id": 105,
+      "timestamp": "2026-12-01T00:02:55.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "request size exceeded limit client=192.168.40.5 bytes=7368035",
+      "stack": null,
+      "source_line": 105
+    },
+    {
+      "id": 106,
+      "timestamp": "2026-12-01T00:04:02.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "queue thumbnails batch flushed size=79",
+      "stack": null,
+      "source_line": 106
+    },
+    {
+      "id": 107,
+      "timestamp": "2026-12-01T00:05:00.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "nightly vacuum started table=orders",
+      "stack": null,
+      "source_line": 107
+    },
+    {
+      "id": 108,
+      "timestamp": "2026-12-01T00:06:16.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=44 idle=3",
+      "stack": null,
+      "source_line": 108
+    },
+    {
+      "id": 109,
+      "timestamp": "2026-12-01T00:09:05.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "queue depth=320 lagging=true",
+      "stack": null,
+      "source_line": 109
+    },
+    {
+      "id": 110,
+      "timestamp": "2026-12-01T00:10:04.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "login failed user=sofia reason=expired_password attempts=8",
+      "stack": null,
+      "source_line": 110
+    },
+    {
+      "id": 111,
+      "timestamp": "2026-12-01T00:12:36.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "replication lag seconds=7",
+      "stack": null,
+      "source_line": 111
+    },
+    {
+      "id": 112,
+      "timestamp": "2026-12-01T00:13:19.000Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "password hash mismatch for user=sofia; forcing reset",
+      "stack": null,
+      "source_line": 112
+    },
+    {
+      "id": 113,
+      "timestamp": "2026-12-01T00:16:12.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "connection reset by peer fd=42",
+      "stack": null,
+      "source_line": 113
+    },
+    {
+      "id": 114,
+      "timestamp": "2026-12-01T00:17:42.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "replication lag seconds=37",
+      "stack": null,
+      "source_line": 114
+    },
+    {
+      "id": 115,
+      "timestamp": "2026-12-01T00:22:05.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "POST /v1/checkout 502 upstream timeout after 30000ms",
+      "stack": "at UpstreamClient.request (/opt/app/api/http.js:210:15)\nat checkoutHandler (/opt/app/api/routes/checkout.js:57:22)\nCaused by: FetchError: connect ETIMEDOUT 10.8.0.21:8443\nat TCPConnectWrap.afterConnect [as oncomplete] (node:net:1555:16)",
+      "source_line": 115
+    },
+    {
+      "id": 120,
+      "timestamp": "2026-12-01T00:23:16.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "replication lag seconds=10",
+      "stack": null,
+      "source_line": 120
+    },
+    {
+      "id": 121,
+      "timestamp": "2026-12-01T00:25:59.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=33",
+      "stack": null,
+      "source_line": 121
+    },
+    {
+      "id": 122,
+      "timestamp": "2026-12-01T00:28:32.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "circuit breaker half-open upstream=10.2.7.19",
+      "stack": null,
+      "source_line": 122
+    },
+    {
+      "id": 123,
+      "timestamp": "2026-12-01T00:29:56.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "suspicious login pattern user=jon country=IN",
+      "stack": null,
+      "source_line": 123
+    },
+    {
+      "id": 124,
+      "timestamp": "2026-12-01T00:30:44.000Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "request size exceeded limit client=10.8.0.44 bytes=8089065",
+      "stack": null,
+      "source_line": 124
+    },
+    {
+      "id": 126,
+      "timestamp": "2026-12-01T00:33:27.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "dead-letter queue full; dropping job 4502",
+      "stack": null,
+      "source_line": 126
+    },
+    {
+      "id": 128,
+      "timestamp": "2026-12-01T00:34:17.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "slow query duration_ms=8453 table=users",
+      "stack": null,
+      "source_line": 128
+    },
+    {
+      "id": 129,
+      "timestamp": "2026-12-01T00:37:05.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=40 idle=1",
+      "stack": null,
+      "source_line": 129
+    },
+    {
+      "id": 130,
+      "timestamp": "2026-12-01T00:38:06.000Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "session store write failed sid=48db",
+      "stack": null,
+      "source_line": 130
+    },
+    {
+      "id": 131,
+      "timestamp": "2026-12-01T00:41:52.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "job 4471 failed after 5 attempts; moving to dead-letter queue",
+      "stack": "Traceback (most recent call last):\nFile \"/srv/worker/jobs.py\", line 88, in run_job\nresult = handler(payload)\nFile \"/srv/worker/handlers/email.py\", line 34, in send\nraise SMTPTimeoutError(\"relay did not answer\")\nCaused by: SMTPTimeoutError: relay did not answer\nDec 01 00:41:50 mail-relay-2 postfix/smtp[921]: connect timeout to 10.8.0.31:25",
+      "source_line": 131
+    },
+    {
+      "id": 139,
+      "timestamp": "2026-12-01T00:42:41.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "slow response path=/v1/orders/8841 duration_ms=3606",
+      "stack": null,
+      "source_line": 139
+    },
+    {
+      "id": 140,
+      "timestamp": "2026-12-01T00:44:26.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "job completed id=4589 duration_ms=2494",
+      "stack": null,
+      "source_line": 140
+    },
+    {
+      "id": 141,
+      "timestamp": "2026-12-01T00:47:58.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "retry scheduled id=4472 attempt=2 of 5",
+      "stack": null,
+      "source_line": 141
+    },
+    {
+      "id": 142,
+      "timestamp": "2026-12-01T00:49:03.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "disk write failed on wal segment 0000000A0000B31C",
+      "stack": "at WalWriter.flush (/opt/app/db/wal.js:202:11)\nat FsSyncBarrier.wait (/opt/app/db/sync.js:57:7)\nCaused by: EIO: i/o error, write",
+      "source_line": 142
+    },
+    {
+      "id": 146,
+      "timestamp": "2026-12-01T00:49:52.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "session opened user=lena sid=b775",
+      "stack": null,
+      "source_line": 146
+    },
+    {
+      "id": 147,
+      "timestamp": "2026-12-01T00:51:03.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "autovacuum behind on table=payments",
+      "stack": null,
+      "source_line": 147
+    },
+    {
+      "id": 148,
+      "timestamp": "2026-12-01T00:53:24.285Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "suspicious login pattern user=jon country=IN",
+      "stack": null,
+      "source_line": 148
+    },
+    {
+      "id": 149,
+      "timestamp": "2026-12-01T00:55:30.250Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "signing key rotation failed; fallback key in use",
+      "stack": "at KeyStore.rotate (/opt/app/auth/keystore.js:74:13)\nat Object.<anonymous> (/opt/app/auth/index.js:12:9)\nCaused by: Error: KMS request denied (access key expired)\nat KmsClient.sign (/opt/app/auth/kms.js:101:11)\n1796086530 collector: buffered 3 lines during kms outage",
+      "source_line": 149
+    },
+    {
+      "id": 156,
+      "timestamp": "2026-12-01T00:56:27.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "connection reset by peer fd=58",
+      "stack": null,
+      "source_line": 156
+    },
+    {
+      "id": 158,
+      "timestamp": "2026-12-01T00:57:50.000Z",
+      "service": "worker",
+      "level": "WARN",
+      "message": "queue depth=278 lagging=true",
+      "stack": null,
+      "source_line": 158
+    },
+    {
+      "id": 159,
+      "timestamp": "2026-12-01T00:58:56.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "login failed user=jon reason=bad_password attempts=8",
+      "stack": null,
+      "source_line": 159
+    },
+    {
+      "id": 160,
+      "timestamp": "2026-12-01T01:01:19.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "checkpoint completed wal_mb=129",
+      "stack": null,
+      "source_line": 160
+    },
+    {
+      "id": 161,
+      "timestamp": "2026-12-01T01:05:44.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "deadlock detected; transaction 4418 rolled back",
+      "stack": "at LockManager.acquire (/opt/app/db/locks.js:59:17)\nat Transaction.commit (/opt/app/db/txn.js:120:5)\nCaused by: DeadlockError: cycle between txn 4417 and txn 4418 on table orders",
+      "source_line": 161
+    },
+    {
+      "id": 165,
+      "timestamp": "2026-12-01T01:06:26.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=payments rows=385 duration_ms=79",
+      "stack": null,
+      "source_line": 165
+    },
+    {
+      "id": 166,
+      "timestamp": "2026-12-01T01:08:02.781Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "queue thumbnails batch flushed size=70",
+      "stack": null,
+      "source_line": 166
+    },
+    {
+      "id": 167,
+      "timestamp": "2026-12-01T01:12:09.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "worker process 4412 terminated by OOM killer; restarting",
+      "stack": "at Supervisor.restart (/srv/worker/supervisor.js:66:3)\nat process.emit (node:events:518:28)\nCaused by: SignalError: process 4412 killed with SIGKILL (oom)",
+      "source_line": 167
+    },
+    {
+      "id": 171,
+      "timestamp": "2026-12-01T01:13:28.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "replication lag seconds=22",
+      "stack": null,
+      "source_line": 171
+    },
+    {
+      "id": 172,
+      "timestamp": "2026-12-01T01:16:47.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "job 4691 exceeded hard time limit; killed",
+      "stack": null,
+      "source_line": 172
+    },
+    {
+      "id": 173,
+      "timestamp": "2026-12-01T01:20:15.000Z",
+      "service": "db",
+      "level": "ERROR",
+      "message": "replication stopped: source unreachable",
+      "stack": null,
+      "source_line": 173
+    },
+    {
+      "id": 174,
+      "timestamp": "2026-12-01T01:21:37.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=21",
+      "stack": null,
+      "source_line": 174
+    },
+    {
+      "id": 175,
+      "timestamp": "2026-12-01T01:25:54.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=payments rows=81 duration_ms=92",
+      "stack": null,
+      "source_line": 175
+    },
+    {
+      "id": 176,
+      "timestamp": "2026-12-01T01:27:51.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "query completed table=orders rows=233 duration_ms=98",
+      "stack": null,
+      "source_line": 176
+    },
+    {
+      "id": 177,
+      "timestamp": "2026-12-01T01:30:33.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "logout user=sofia sid=fe18",
+      "stack": null,
+      "source_line": 177
+    },
+    {
+      "id": 179,
+      "timestamp": "2026-12-01T01:31:58.984Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "retrying upstream request path=/v1/inventory attempt=3",
+      "stack": null,
+      "source_line": 179
+    },
+    {
+      "id": 180,
+      "timestamp": "2026-12-01T01:34:33.000Z",
+      "service": "db",
+      "level": "DEBUG",
+      "message": "query plan cached stmt=6af191",
+      "stack": null,
+      "source_line": 180
+    },
+    {
+      "id": 181,
+      "timestamp": "2026-12-01T01:36:09.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "token expiring within 60s user=sofia",
+      "stack": null,
+      "source_line": 181
+    },
+    {
+      "id": 182,
+      "timestamp": "2026-12-01T01:38:38.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=48 idle=3",
+      "stack": null,
+      "source_line": 182
+    },
+    {
+      "id": 183,
+      "timestamp": "2026-12-01T01:41:11.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "cache warmup completed keys=624 took_ms=352",
+      "stack": null,
+      "source_line": 183
+    },
+    {
+      "id": 184,
+      "timestamp": "2026-12-01T01:43:03.000Z",
+      "service": "api",
+      "level": "WARN",
+      "message": "upstream latency elevated path=/v1/payments p99_ms=1644",
+      "stack": null,
+      "source_line": 184
+    },
+    {
+      "id": 185,
+      "timestamp": "2026-12-01T01:47:33.000Z",
+      "service": "worker",
+      "level": "ERROR",
+      "message": "redis broker connection reset; reconnecting",
+      "stack": "at RedisClient.connect (/srv/worker/broker.js:29:13)\nat Socket.<anonymous> (/srv/worker/broker.js:44:9)\nDec 01 01:47:31 cache-1 redis[884]: Client connection closed",
+      "source_line": 185
+    },
+    {
+      "id": 189,
+      "timestamp": "2026-12-01T01:48:36.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "job completed id=4610 duration_ms=2427",
+      "stack": null,
+      "source_line": 189
+    },
+    {
+      "id": 190,
+      "timestamp": "2026-12-01T01:49:50.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "job enqueued id=4556 queue=webhooks",
+      "stack": null,
+      "source_line": 190
+    },
+    {
+      "id": 191,
+      "timestamp": "2026-12-01T01:51:17.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "token expiring within 60s user=jon",
+      "stack": null,
+      "source_line": 191
+    },
+    {
+      "id": 192,
+      "timestamp": "2026-12-01T01:54:15.000Z",
+      "service": "api",
+      "level": "DEBUG",
+      "message": "tls session reused id=dbeb88f2",
+      "stack": null,
+      "source_line": 192
+    },
+    {
+      "id": 193,
+      "timestamp": "2026-12-01T01:56:00.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "token expiring within 60s user=priya",
+      "stack": null,
+      "source_line": 193
+    },
+    {
+      "id": 194,
+      "timestamp": "2026-12-01T01:58:02.000Z",
+      "service": "auth",
+      "level": "ERROR",
+      "message": "LDAP upstream unreachable; local cache in effect",
+      "stack": null,
+      "source_line": 194
+    },
+    {
+      "id": 195,
+      "timestamp": "2026-12-01T01:59:14.252Z",
+      "service": "api",
+      "level": "ERROR",
+      "message": "upstream 10.2.3.44 refused connection; circuit breaker opened",
+      "stack": null,
+      "source_line": 195
+    },
+    {
+      "id": 197,
+      "timestamp": "2026-12-01T02:02:26.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "heartbeat ok pid=4412 queue_depth=32",
+      "stack": null,
+      "source_line": 197
+    },
+    {
+      "id": 198,
+      "timestamp": "2026-12-01T02:05:30.000Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "connection pool high water active=43 idle=3",
+      "stack": null,
+      "source_line": 198
+    },
+    {
+      "id": 199,
+      "timestamp": "2026-12-01T02:11:21.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "mfa challenge passed user=priya method=totp",
+      "stack": null,
+      "source_line": 199
+    },
+    {
+      "id": 200,
+      "timestamp": "2026-12-01T02:15:02.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=13 idle=3",
+      "stack": null,
+      "source_line": 200
+    },
+    {
+      "id": 201,
+      "timestamp": "2026-12-01T02:20:54.000Z",
+      "service": "api",
+      "level": "INFO",
+      "message": "GET /healthz 200 152ms",
+      "stack": null,
+      "source_line": 201
+    },
+    {
+      "id": 202,
+      "timestamp": "2026-12-01T02:24:50.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "queue reports batch flushed size=92",
+      "stack": null,
+      "source_line": 202
+    },
+    {
+      "id": 203,
+      "timestamp": "2026-12-01T02:28:47.000Z",
+      "service": "auth",
+      "level": "WARN",
+      "message": "account temporarily locked user=mei window_s=900",
+      "stack": null,
+      "source_line": 203
+    },
+    {
+      "id": 204,
+      "timestamp": "2026-12-01T02:33:58.063Z",
+      "service": "api",
+      "level": "DEBUG",
+      "message": "tls session reused id=45acc19c",
+      "stack": null,
+      "source_line": 204
+    },
+    {
+      "id": 205,
+      "timestamp": "2026-12-01T02:39:47.035Z",
+      "service": "db",
+      "level": "WARN",
+      "message": "autovacuum behind on table=inventory",
+      "stack": null,
+      "source_line": 205
+    },
+    {
+      "id": 206,
+      "timestamp": "2026-12-01T02:45:59.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=23 idle=11",
+      "stack": null,
+      "source_line": 206
+    },
+    {
+      "id": 208,
+      "timestamp": "2026-12-01T02:51:23.143Z",
+      "service": "api",
+      "level": "DEBUG",
+      "message": "route cache hit path=/v1/orders",
+      "stack": null,
+      "source_line": 208
+    },
+    {
+      "id": 209,
+      "timestamp": "2026-12-01T02:57:10.000Z",
+      "service": "db",
+      "level": "INFO",
+      "message": "connection pool stats active=13 idle=13",
+      "stack": null,
+      "source_line": 209
+    },
+    {
+      "id": 210,
+      "timestamp": "2026-12-01T03:03:12.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "mfa challenge passed user=mei method=totp",
+      "stack": null,
+      "source_line": 210
+    },
+    {
+      "id": 211,
+      "timestamp": "2026-12-01T03:08:20.000Z",
+      "service": "auth",
+      "level": "INFO",
+      "message": "token refresh user=priya ttl=3600",
+      "stack": null,
+      "source_line": 211
+    },
+    {
+      "id": 212,
+      "timestamp": "2026-12-01T03:19:55.000Z",
+      "service": "worker",
+      "level": "INFO",
+      "message": "queue email drained depth=0",
+      "stack": null,
+      "source_line": 212
+    }
+  ],
+  "expected_csv": "metric,service,level,count\nevents,api,DEBUG,5\nevents,api,INFO,13\nevents,api,WARN,9\nevents,api,ERROR,8\nevents,auth,DEBUG,0\nevents,auth,INFO,20\nevents,auth,WARN,13\nevents,auth,ERROR,6\nevents,db,DEBUG,1\nevents,db,INFO,20\nevents,db,WARN,19\nevents,db,ERROR,7\nevents,worker,DEBUG,2\nevents,worker,INFO,16\nevents,worker,WARN,11\nevents,worker,ERROR,6\nevents,ALL,DEBUG,8\nevents,ALL,INFO,69\nevents,ALL,WARN,52\nevents,ALL,ERROR,27\nevents,ALL,ALL,156\nduplicates_removed,ALL,ALL,8\nmalformed_skipped,ALL,ALL,11\n"
+}
