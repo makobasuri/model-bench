@@ -54,7 +54,7 @@ function copyDir(src, dest) {
 function copyKit(taskNum, taskDir, runDir) {
   fs.copyFileSync(path.join(taskDir, 'PROMPT.md'), path.join(runDir, 'PROMPT.md'));
   if (taskNum === '02') {
-    copyDir(path.join(taskDir, 'repo'), runDir); // run dir IS the buggy repo
+    copyDir(path.join(taskDir, 'repo'), path.join(runDir, 'repo')); // prompt references repo/ subdir
   } else if (taskNum === '03') {
     copyDir(path.join(taskDir, 'input'), path.join(runDir, 'input'));
     copyDir(path.join(taskDir, 'schema'), path.join(runDir, 'schema'));
