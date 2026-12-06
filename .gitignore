@@ -3,3 +3,8 @@ node_modules/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Raw run transcripts contain local absolute paths — keep local, never publish
+results/**/opencode-output.json
+results/**/opencode-stderr.log
+results/**/score-report.txt
