@@ -23,6 +23,9 @@ for budget; one cross-family frontier model was skipped.
      crash** — compaction then succeeded repeatedly.
    - With crashes gone, the model **still** never converged: each compaction
      wiped working state and it looped back into re-diagnosis until timeout.
+     Replicated in a second 30-min retry under the tuned serving config
+     (`-ub 128`): zero crashes, zero deliverable, still running first-step
+     diagnostics at the cutoff.
    - Conclusion: a configurational failure was masking a behavioral one.
      Local-model evaluators should separate these before scoring capability.
 2. **Speed/cost spread at equal quality: 5–17×.** All cloud models aced
