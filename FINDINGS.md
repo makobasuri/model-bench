@@ -1,4 +1,4 @@
-# Findings — a worked example (7 models, 21 runs, 2026-12-06)
+# Findings — a worked example (7-model suite + free-tier addition, 2026-12-06)
 
 Read this as a **case study in interpretation**, not a leaderboard. Every cell
 is n=1. The close scores are mostly noise; the categorical and operational
@@ -43,6 +43,14 @@ for budget; one cross-family frontier model was skipped.
    overflowing at 320px, masked by `overflow-x:hidden`, appeared in two
    different Qwen models' pages. Automated self-containment scans did not
    catch it; rubric review did.
+6. **The search for a "worse than local" model found nothing reachable.**
+   The provider plan's floor beat the local model overall; a free-tier model
+   with a small-sounding name (`subq-savant-1.4` — a version, not a parameter
+   count) tied it on the page task (29/30) and matched its flawless debugging.
+   Genuinely weak models (old 3B/8B generations) sit on providers requiring
+   separate keys. Free-tier usage limits also censored several probe runs
+   mid-task — infrastructure censorship must be distinguished from capability
+   failure before scoring (recorded as CENSORED, not failed).
 
 ## The scores (with noise framing)
 
