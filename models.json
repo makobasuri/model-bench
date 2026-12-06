@@ -1,7 +1,7 @@
 {
   "comment": "Benchmark lineup. tier: local (free) | cheap | mid | frontier. Edit enabled to trim the suite after the pilot gate.",
   "models": [
-    { "id": "llamacpp/bonsai-27b", "label": "bonsai-27b", "tier": "local", "role": "Subject: ternary-quantized qwen3.8-27B derivative, local 8GB GPU", "enabled": true },
+    { "id": "llamacpp/bonsai-27b", "label": "bonsai-27b", "tier": "local", "role": "Subject: ternary-quantized qwen3.8-27B derivative, served locally", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.6-flash", "label": "qwen3.6-flash", "tier": "cheap", "role": "Floor anchor: older Qwen small tier", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.8-flash#low", "label": "qwen3.8-flash-low", "tier": "cheap", "role": "Same-gen small, low reasoning effort (pilot model)", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.8-flash#xhigh", "label": "qwen3.8-flash-xhigh", "tier": "cheap", "role": "Same-gen small, max reasoning effort", "enabled": true },
