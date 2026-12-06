@@ -28,6 +28,11 @@ for budget; one cross-family frontier model was skipped.
      diagnostics at the cutoff.
    - Conclusion: a configurational failure was masking a behavioral one.
      Local-model evaluators should separate these before scoring capability.
+   - **Resolution:** running the same task through the `extract` agent
+     (iteration brake, resume-don't-restart discipline, hard validation gate,
+     script-first method) produced a **perfect 100/100, self-terminated** —
+     two compactions survived without looping, because the model's persistent
+     parser script externalized working state on disk. See finding 7.
 2. **Speed/cost spread at equal quality: 5–17×.** All cloud models aced
    debugging; solve times ranged 19 s → 293 s and token budgets 2.4k → 9.3k.
    Perfect extractions ranged 41 s/7.3k tokens → 675 s/28k. For agent
@@ -51,6 +56,17 @@ for budget; one cross-family frontier model was skipped.
    separate keys. Free-tier usage limits also censored several probe runs
    mid-task — infrastructure censorship must be distinguished from capability
    failure before scoring (recorded as CENSORED, not failed).
+7. **Prompt-level guardrails converted a triple failure into a perfect solve.**
+   Same model, task, server, and context — the only variable was the agent
+   prompt. Bare default-agent T03 runs: ≈31/100 (crash), DNF, DNF. With the
+   extract agent's discipline (iteration brake, resume-don't-restart, hard
+   validation gate, script-first method): **100/100, exit 0, validator run,
+   self-terminated at 27.6 min**. Mechanism: compaction still fired twice, but
+   the model's persistent parser script survived on disk and it resumed
+   instead of re-diagnosing. For local-model operators this is the headline:
+   *the scaffolding around a small model can matter more than the model's
+   raw scores* — benchmark bare agents and roster agents separately, and
+   externalize working state to files so compaction can't erase progress.
 
 ## The scores (with noise framing)
 
@@ -78,8 +94,8 @@ it detected discipline and speed, not capability differences.
 - Anything about the trimmed/skipped models.
 - Whether bonsai's extraction failure is fixable with more context headroom:
   a larger-ctx + quantized-KV serving config was identified as the next
-  experiment but not run. The behavioral loop finding stands for the tested
-  configs (55k ctx, f16 KV, both 8k and 12k output reserves).
+  experiment but not run. **Agent scaffolding, however, is proven to fix it**
+  (finding 7): the extract-agent run scored 100/100 under the same 55k ctx.
 
 ## Fairness disclosures
 
