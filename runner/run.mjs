@@ -28,6 +28,7 @@ function parseArgs(argv) {
     if (a === '--task') args.task = argv[++i];
     else if (a === '--model') args.model = argv[++i];
     else if (a === '--label') args.label = argv[++i];
+    else if (a === '--agent') args.agent = argv[++i];
     else if (a === '--timeout') args.timeout = Number(argv[++i]);
     else if (a === '--dry-run') args.dryRun = true;
     else if (a === '--help' || a === '-h') args.help = true;
@@ -37,7 +38,7 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  console.log('Usage: node runner/run.mjs --task 01|02|03 --model <provider/model[#variant]> [--label <name>] [--timeout <minutes>] [--dry-run]');
+  console.log('Usage: node runner/run.mjs --task 01|02|03 --model <provider/model[#variant]> [--label <name>] [--agent <name>] [--timeout <minutes>] [--dry-run]');
 }
 
 function copyDir(src, dest) {
@@ -108,7 +109,9 @@ const title = `bench:${taskNum}:${label}:${nonce.slice(0, 8)}`;
 const promptText = `Run-Nonce: ${nonce} (ignore this line)\n\n` + fs.readFileSync(path.join(runDir, 'PROMPT.md'), 'utf8');
 const kitManifest = manifest(runDir);
 
-const cmd = ['opencode', 'run', '--model', args.model, '--title', title, '--format', 'json', '--auto', promptText];
+const cmd = ['opencode', 'run', '--model', args.model, '--title', title, '--format', 'json', '--auto'];
+if (args.agent) cmd.push('--agent', args.agent);
+cmd.push(promptText);
 console.log(`task=${taskName} model=${args.model} label=${label}`);
 console.log(`runDir=${runDir}`);
 console.log(`nonce=${nonce}`);
@@ -131,7 +134,7 @@ child.on('close', (code, signal) => {
   let session = null;
   try { session = lookupSession(title, runDir); } catch (e) { console.error(`DB lookup failed: ${e.message}`); }
   const meta = {
-    task: taskName, model: args.model, label, nonce, title,
+    task: taskName, model: args.model, agent: args.agent || null, label, nonce, title,
     startedAt: started.toISOString(), endedAt: ended.toISOString(),
     durationMs: ended - started, timeoutMinutes: args.timeout,
     exitCode: code, signal: signal || null, timedOut: signal === 'SIGTERM',
