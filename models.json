@@ -10,7 +10,7 @@
     { "id": "alibaba-token-plan/qwen4-max#high", "label": "qwen4-max-high", "tier": "frontier", "role": "Current Qwen flagship, high effort — TRIMMED at pilot gate (budget)", "enabled": false },
     { "id": "alibaba-token-plan/qwen4-max#xhigh", "label": "qwen4-max-xhigh", "tier": "frontier", "role": "Current Qwen flagship, max effort (pilot model)", "enabled": true },
     { "id": "alibaba-token-plan/deepseek-v4.1-flash", "label": "deepseek-v4.1-flash", "tier": "cheap", "role": "Cross-family small", "enabled": true },
-    { "id": "alibaba-token-plan/deepseek-v4-pro-0813", "label": "deepseek-v4-pro", "tier": "frontier", "role": "Cross-family big, pairs with v4.1-flash", "enabled": true }
+    { "id": "alibaba-token-plan/deepseek-v4-pro-0813", "label": "deepseek-v4-pro", "tier": "frontier", "role": "Cross-family big — SKIPPED at final gate (user decision, budget)", "enabled": false }
   ],
   "tasks": ["01-landing-page", "02-debugging", "03-extraction"],
   "runOrder": "cheap tiers first, frontier last; local shakeout before any paid run"

@@ -25,7 +25,7 @@ Source of truth: `models.json`.
 | qwen4-max-high | alibaba-token-plan/qwen4-max#high | frontier | Current Qwen flagship, high effort — trimmed (budget) |
 | qwen4-max-xhigh | alibaba-token-plan/qwen4-max#xhigh | frontier | Current Qwen flagship, max effort (pilot model) |
 | deepseek-v4.1-flash | alibaba-token-plan/deepseek-v4.1-flash | cheap | Cross-family small |
-| deepseek-v4-pro | alibaba-token-plan/deepseek-v4-pro-0813 | frontier | Cross-family big, pairs with v4.1-flash |
+| deepseek-v4-pro | alibaba-token-plan/deepseek-v4-pro-0813 | frontier | Cross-family big — skipped (budget) |
 
 ## How to run
 
