@@ -1,0 +1,25 @@
+{
+  "task": "01-landing-page",
+  "model": "alibaba-token-plan/deepseek-v4.1-flash",
+  "label": "deepseek-v4.1-flash",
+  "nonce": "bf18e763-c98a-4a52-82be-a757bba61f87",
+  "title": "bench:01:deepseek-v4.1-flash:bf18e763",
+  "startedAt": "2026-12-06T17:26:02.014Z",
+  "endedAt": "2026-12-06T17:39:44.866Z",
+  "durationMs": 822852,
+  "timeoutMinutes": 20,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_db39bd759ffeBc2gENXesqGCjI",
+  "tokens": {
+    "input": 138201,
+    "output": 45096,
+    "reasoning": 53019,
+    "cacheRead": 6449536,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "cd7f90e6dcfc69de4a476441ebcf291c6182d80187710351574ff933cb3147d2"
+  }
+}
