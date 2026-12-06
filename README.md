@@ -50,6 +50,24 @@ Prerequisites:
 - OpenCode CLI installed and authenticated for the chosen provider.
 - Node v22+.
 
+## Results workflow (per-model branches)
+
+`main` holds only the benchmark project — kits, runner, docs. Each model's
+results are committed to their own branch, keeping `main` clean for sharing:
+
+```bash
+git checkout -b run/<label> main
+node runner/run.mjs --task 01 --model <id> --label <label>   # repeat per task
+# score the runs (see Scoring), then:
+git add results/<task>/<label> scoring/... && git commit -m "Results: <label>"
+git checkout main
+```
+
+Review everything one model produced with `git diff main..run/<label>`.
+Raw transcripts (`opencode-output.json`, `opencode-stderr.log`) are
+gitignored because they contain local absolute paths; they stay on the
+machine that ran the benchmark.
+
 ## Fairness controls
 
 - Identical prompts/materials per task (nonce line is the only per-run difference in the prompt).
