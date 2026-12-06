@@ -2,6 +2,8 @@
 
 Suite completed 2026-12-06. 7 models × 3 tasks = 21 runs (deepseek-v4-pro skipped at final gate; qwen3.8-flash#low and qwen4-max#high trimmed at pilot gate). Scores: task 01 /30 (rubric), task 02 /100 (weighted rubric), task 03 /100 (weighted rubric incl. private exactness grader). Wall-clock and tokens are sums over the 3 runs; tokens = output + reasoning.
 
+**Interpretation first:** see [FINDINGS.md](../FINDINGS.md) — adjacent page scores (24–30) are within n=1 noise; the signal is in categorical failures, discipline slips, and speed/cost spreads.
+
 | Model | Task 01 /30 | Task 02 /100 | Task 03 /100 | Wall-clock (3 runs) | Tokens out+reasoning (3 runs) | Notes |
 |---|---|---|---|---|---|---|
 | bonsai-27b (local) | 29 | 100 | ≈31 | 2,871.7 s | 84,206 | Exceptional bounded work; T03 context exhaustion (compaction failed), final parser handled 1 of 3 timestamp formats, never ran validator |
@@ -32,3 +34,4 @@ Suite completed 2026-12-06. 7 models × 3 tasks = 21 runs (deepseek-v4-pro skipp
 - Kit authorship: qwen3.8-max#xhigh authored the T02/T03 kits; bonsai-27b authored the T01 prompt. All benchmark runs were fresh sessions with no memory of authorship; no shortcut advantage observed (3.8-max's T03 was the suite's slowest solve).
 - Reviewers: T01 pages for bonsai and qwen3.6-flash were scored by the orchestrating flagship session; the remaining five by a delegated flash-tier reviewer calibrated against those two anchors. T02 diff audits by a local-model reviewer against the private answer key; T01/T03 automated checks objective.
 - Local-model timing includes KV-cache nonce per run; cloud runs sequential per block. One run (bonsai T03) ended in harness context-compaction failure — scored on produced output, failure recorded.
+- Serving-config drift: all bonsai runs except the final retry used `-ub 512` (faster prefill than the tuned `-ub 128` sweet spot) due to a startup-script oversight; local wall-clock numbers carry this caveat. The final retry ran under the tuned config.

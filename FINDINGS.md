@@ -1,0 +1,97 @@
+# Findings — a worked example (7 models, 21 runs, 2026-12-06)
+
+Read this as a **case study in interpretation**, not a leaderboard. Every cell
+is n=1. The close scores are mostly noise; the categorical and operational
+differences are the findings that transfer. Full data: `scoring/matrix.md`;
+per-run evidence: `results/` on the `run/<label>` branches.
+
+## The lineup
+
+A ternary-quantized local 27B (bonsai-27b, a qwen3.8-27B derivative served on
+a consumer 8 GB GPU) against six cloud models spanning small/mid/frontier
+tiers, including a cross-family small model. Two planned models were trimmed
+for budget; one cross-family frontier model was skipped.
+
+## Headline findings (the ones that are NOT noise)
+
+1. **The local model's failure was categorical, and its diagnosis matters.**
+   bonsai scored 29/30 (creative) and 100/100 (debugging) — frontier-adjacent —
+   but failed extraction (≈31/100, then DNF on retry) while all six cloud
+   models scored 100. Diagnosis journey:
+   - First run crashed with `compaction.failed` (summary hit the harness's
+     8192-token output reserve). Raising the reserve to 12288 **eliminated the
+     crash** — compaction then succeeded repeatedly.
+   - With crashes gone, the model **still** never converged: each compaction
+     wiped working state and it looped back into re-diagnosis until timeout.
+   - Conclusion: a configurational failure was masking a behavioral one.
+     Local-model evaluators should separate these before scoring capability.
+2. **Speed/cost spread at equal quality: 5–17×.** All cloud models aced
+   debugging; solve times ranged 19 s → 293 s and token budgets 2.4k → 9.3k.
+   Perfect extractions ranged 41 s/7.3k tokens → 675 s/28k. For agent
+   rosters, this is the decision-relevant axis once quality ties.
+3. **A "small" cross-family model matched the flagship.** deepseek-v4.1-flash
+   scored 30/100/100 with the suite's fastest debugging and extraction solves.
+   Tier labels and generation numbers predicted less than measured behavior.
+4. **Max reasoning effort produced *worse* creative output than a default
+   variant** (qwen3.8-flash#xhigh 24/30 vs qwen3.6-flash 26/30): real 320px
+   overflow, a JS-off dead zone, placeholder residue. Reasoning bought
+   debugging correctness, not robustness. Measure variants; don't assume.
+5. **A shared blind spot recurred across tiers:** fixed-flex toggle rows
+   overflowing at 320px, masked by `overflow-x:hidden`, appeared in two
+   different Qwen models' pages. Automated self-containment scans did not
+   catch it; rubric review did.
+
+## The scores (with noise framing)
+
+| Model | Page /30 | Debug /100 | Extract /100 | Wall (3 runs) | Out+reas tokens |
+|---|---|---|---|---|---|
+| bonsai-27b (local) | 29 | 100 | **≈31 → DNF** | 47.9 min | 84.2k |
+| qwen3.6-flash | 26 | 100 | 100 | 6.9 min | 44.5k |
+| qwen3.8-flash#xhigh | 24 | 100 | 100 | 12.1 min | 60.9k |
+| qwen3.7-plus | 26 | 100 | 100 | 10.1 min | 34.6k |
+| qwen3.8-max#xhigh | 28 | 98 | 100 | 32.0 min | 84.0k |
+| qwen4-max#xhigh | 30 | 98 | 100 | 12.9 min | 105.5k |
+| deepseek-v4.1-flash | 30 | 100 | 100 | 14.7 min | 107.8k |
+
+**How to read this table:** the 24–30 spread on the page task is within
+single-run + reviewer noise for adjacent models — do not rank on it. The
+signal columns are: Extract pass/fail (categorical), the 98s (a specific
+discipline slip: both max#xhigh models made the *same* gratuitous out-of-scope
+edit), and wall-clock/tokens (large, real spreads). Debugging saturated:
+it detected discipline and speed, not capability differences.
+
+## What this run can NOT tell you
+
+- Which of two adjacent-scoring cloud models is "better" (n=1, subjective axes).
+- Whether the page-task ordering replicates (re-run n≥3 to find out).
+- Anything about the trimmed/skipped models.
+- Whether bonsai's extraction failure is fixable with more context headroom:
+  a larger-ctx + quantized-KV serving config was identified as the next
+  experiment but not run. The behavioral loop finding stands for the tested
+  configs (55k ctx, f16 KV, both 8k and 12k output reserves).
+
+## Fairness disclosures
+
+- **Kit authorship:** qwen3.8-max#xhigh authored the debugging/extraction kits;
+  bonsai authored the page prompt. All runs were fresh sessions (no memory of
+  authorship); no shortcut advantage observed (the kit author's extraction
+  solve was the suite's slowest).
+- **Reviewers:** the first two pages were scored by the orchestrating flagship
+  session; the remaining five by a delegated flash-tier reviewer calibrated
+  against those anchors. Diff audits ran on the local model against the
+  private answer key. Automated checks were identical for all.
+- **Serving config:** all bonsai runs used `-ub 512` (faster prefill than the
+  documented sweet-spot `-ub 128`) due to a startup-script drift; the final
+  retry used the tuned config. Wall-clock comparisons involving the local
+  model carry this caveat. Cloud runs were sequential per block.
+- **Budget trims:** lineup decisions were budget-driven and are recorded in
+  models.json; they do not affect the fairness of completed cells.
+
+## Reproducing / extending
+
+See README.md: edit `models.json`, run the three tasks per model on
+`run/<label>` branches, score with the shipped checkers/graders, and apply the
+signal-vs-noise guide before drawing conclusions. If your models all saturate
+task 02, harden the bug set; if they all saturate task 03, lengthen the log or
+tighten the schema — saturation is information about your lineup, not a bug
+in the harness.
