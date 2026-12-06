@@ -18,11 +18,11 @@ Source of truth: `models.json`.
 |---|---|---|---|
 | bonsai-27b | llamacpp/bonsai-27b | local | Subject: ternary-quantized qwen3.8-27B derivative, served locally |
 | qwen3.6-flash | alibaba-token-plan/qwen3.6-flash | cheap | Floor anchor: older Qwen small tier |
-| qwen3.8-flash-low | alibaba-token-plan/qwen3.8-flash#low | cheap | Same-gen small, low reasoning effort (pilot model) |
+| qwen3.8-flash-low | alibaba-token-plan/qwen3.8-flash#low | cheap | Same-gen small, low reasoning effort — trimmed (budget) |
 | qwen3.8-flash-xhigh | alibaba-token-plan/qwen3.8-flash#xhigh | cheap | Same-gen small, max reasoning effort |
 | qwen3.7-plus | alibaba-token-plan/qwen3.7-plus | mid | Peer anchor: Qwen mid tier |
 | qwen3.8-max-xhigh | alibaba-token-plan/qwen3.8-max#xhigh | frontier | Qwen frontier, same generation as bonsai's base |
-| qwen4-max-high | alibaba-token-plan/qwen4-max#high | frontier | Current Qwen flagship, high effort |
+| qwen4-max-high | alibaba-token-plan/qwen4-max#high | frontier | Current Qwen flagship, high effort — trimmed (budget) |
 | qwen4-max-xhigh | alibaba-token-plan/qwen4-max#xhigh | frontier | Current Qwen flagship, max effort (pilot model) |
 | deepseek-v4.1-flash | alibaba-token-plan/deepseek-v4.1-flash | cheap | Cross-family small |
 | deepseek-v4-pro | alibaba-token-plan/deepseek-v4-pro-0813 | frontier | Cross-family big, pairs with v4.1-flash |
