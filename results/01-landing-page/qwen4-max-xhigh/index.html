@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0906">
+<meta name="description" content="Emberfall: Chronicles of the Shattered Crown — a dark fantasy action RPG for PC. Gather the shards of the Sun-Crown and decide what kind of fire the world becomes.">
+<title>Emberfall: Chronicles of the Shattered Crown — A Dark Fantasy RPG for PC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 18 2 7l5 4 5-8 5 8 5-4-1 11z' fill='%23e9c46a'/%3E%3Cpath d='M12 3 11 18' stroke='%230c0906' stroke-width='1.2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   EMBERFALL — Chronicles of the Shattered Crown
+   Single-file landing page. No external assets, fonts, or requests.
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#0c0906;
+  --bg-raise:#120d08;
+  --panel:#150f09;
+  --line:#2a1f13;
+  --text:#d9cbb2;
+  --muted:#a3917a;
+  --gold:#e9c46a;
+  --gold-pale:#f2e2bd;
+  --ember:#ff8a3d;
+  --ember-deep:#e2571e;
+  --crimson:#8f2a12;
+  --font-display:'Palatino Linotype','Book Antiqua',Palatino,Georgia,'Times New Roman',serif;
+  --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 520px at 50% -140px, rgba(143,42,18,.16), transparent 62%),
+    radial-gradient(900px 480px at 88% 108%, rgba(226,87,30,.05), transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+svg{display:block}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700}
+::selection{background:rgba(255,138,61,.35);color:#fff}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0704}
+::-webkit-scrollbar-thumb{background:#3a2a17;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#5a4020}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip{
+  position:absolute;top:-56px;left:12px;z-index:300;
+  background:var(--ember);color:#201004;font-weight:700;
+  padding:10px 16px;text-decoration:none;border-radius:0 0 4px 4px;
+  transition:top .25s;
+}
+.skip:focus{top:0}
+
+.wrap{max-width:1120px;margin:0 auto}
+.section{padding:clamp(64px,9vw,110px) 20px;position:relative;scroll-margin-top:80px}
+
+/* Film grain, generated inline */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:13px 26px;
+  font:600 .84rem/1 var(--font-body);
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  cursor:pointer;border:1px solid transparent;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  transition:transform .2s,box-shadow .3s,background .3s,color .3s,border-color .3s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#ff9d45,#e2571e 55%,#b33a12);
+  color:#201004;
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(226,87,30,.35),0 0 18px rgba(255,138,61,.25);
+}
+.btn-ghost{
+  background:rgba(233,196,106,.04);
+  border-color:rgba(233,196,106,.45);
+  color:var(--gold);
+}
+.btn-ghost:hover{
+  background:rgba(233,196,106,.1);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.btn-sm{min-height:38px;padding:9px 18px;font-size:.72rem}
+.btn.is-done{
+  background:linear-gradient(135deg,#3a2c14,#241a0c);
+  color:var(--gold);
+  border-color:rgba(233,196,106,.6);
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(12,9,6,.72);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.site-header.scrolled{border-bottom-color:var(--line);background:rgba(12,9,6,.92)}
+.header-inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  color:var(--gold);font-family:var(--font-display);font-weight:700;
+  letter-spacing:.24em;font-size:1.02rem;white-space:nowrap;
+}
+.brand svg{width:26px;height:26px;flex:none}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{
+  position:relative;color:var(--muted);text-decoration:none;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 2px;transition:color .25s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--ember);transition:right .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{right:0}
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:24px}
+.menu-btn{
+  display:none;width:42px;height:42px;padding:10px;
+  background:none;border:1px solid var(--line);border-radius:4px;
+  cursor:pointer;place-items:center;
+}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--gold);position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--gold);transition:transform .3s;
+}
+.menu-btn span::before{top:-6px}
+.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-panel{
+  display:none;position:absolute;top:100%;left:0;right:0;
+  background:#100b07;border-bottom:1px solid var(--line);
+  padding:6px 20px 14px;box-shadow:0 24px 40px rgba(0,0,0,.5);
+}
+.mobile-panel.open{display:block;animation:panelIn .25s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobile-panel a,.mobile-panel .link-btn{
+  display:block;width:100%;text-align:left;padding:13px 4px;
+  color:var(--text);text-decoration:none;background:none;border:0;cursor:pointer;
+  font:inherit;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid rgba(42,31,19,.6);
+}
+.mobile-panel a:hover,.mobile-panel .link-btn:hover{color:var(--ember)}
+.mobile-panel > :last-child{border-bottom:0}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;display:flex;overflow:hidden;
+  min-height:100vh;min-height:100svh;
+  padding:110px 20px 100px;
+}
+.hero-glow{
+  position:absolute;z-index:0;left:50%;bottom:-10%;width:140%;height:70%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(255,122,41,.2),rgba(143,42,18,.12) 45%,transparent 70%);
+  animation:breathe 7s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+.hero-mountains{
+  position:absolute;z-index:1;left:0;right:0;bottom:0;
+  width:100%;height:clamp(160px,28vh,320px);
+}
+.ruin-window{animation:flicker 3.2s ease-in-out infinite}
+.ruin-window.w2{animation-delay:1.4s;animation-duration:2.6s}
+@keyframes flicker{0%,100%{opacity:.85}42%{opacity:.35}58%{opacity:.9}70%{opacity:.5}}
+#ember-canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%}
+.hero-fade{
+  position:absolute;z-index:3;left:0;right:0;bottom:0;height:90px;
+  background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:4;margin:auto;max-width:840px;width:100%;
+  text-align:center;display:flex;flex-direction:column;align-items:center;
+}
+.hero-kicker{
+  display:inline-flex;margin:0 0 20px;padding:7px 16px;
+  border:1px solid rgba(233,196,106,.3);border-radius:999px;
+  background:rgba(233,196,106,.05);color:var(--gold);
+  font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;text-indent:.26em;
+}
+.crown{
+  width:clamp(130px,24vw,200px);height:auto;margin-bottom:4px;
+  filter:drop-shadow(0 0 18px rgba(255,138,61,.35));
+}
+.shard{transform-box:fill-box;transform-origin:50% 100%}
+.shard-l{animation:shardL 6s ease-in-out infinite}
+.shard-c{animation:shardC 7s ease-in-out infinite}
+.shard-r{animation:shardR 5.5s ease-in-out infinite}
+@keyframes shardL{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-3px,2px) rotate(-2.5deg)}}
+@keyframes shardC{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shardR{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3px,2px) rotate(2.5deg)}}
+.mote{transform-box:fill-box;transform-origin:center}
+.mote-1{animation:moteFloat 4.5s ease-in-out infinite}
+.mote-2{animation:moteFloat 5.5s ease-in-out infinite reverse}
+@keyframes moteFloat{
+  0%,100%{transform:rotate(45deg) translate(0,0)}
+  50%{transform:rotate(45deg) translate(0,-6px)}
+}
+.hero-title{margin:8px 0 0;line-height:1}
+.title-main{
+  display:block;
+  font-size:clamp(2.5rem,10vw,6.6rem);
+  letter-spacing:.06em;text-indent:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffe9b8 0%,#e9c46a 35%,#ff8a3d 78%,#b33a12 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(255,122,41,.28));
+}
+.title-sub{
+  display:block;margin-top:14px;
+  font-size:clamp(.8rem,2.5vw,1.22rem);font-weight:400;
+  letter-spacing:clamp(2px,.5vw,7px);text-indent:clamp(2px,.5vw,7px);
+  text-transform:uppercase;color:var(--gold);
+}
+.hero-tagline{
+  margin:22px auto 30px;max-width:560px;
+  font-size:clamp(.95rem,2.3vw,1.12rem);color:var(--text);
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:26px}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;
+  color:var(--muted);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+}
+.hero-meta span:not(:first-child)::before{
+  content:"◆";font-size:.6em;color:var(--ember-deep);margin-right:10px;vertical-align:middle;
+}
+.scroll-cue{
+  position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--muted);text-decoration:none;
+  font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;text-indent:.3em;
+}
+.scroll-cue svg{width:16px;height:16px;stroke:var(--ember);stroke-width:2;fill:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- Section headings ---------- */
+.section-head{text-align:center;max-width:660px;margin:0 auto clamp(36px,5vw,56px)}
+.kicker{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  color:var(--ember);font-size:clamp(.6rem,1.8vw,.7rem);
+  letter-spacing:clamp(1.5px,.4vw,4px);text-transform:uppercase;
+  margin:0 0 14px;
+}
+.kicker::before,.kicker::after{
+  content:"";height:1px;width:clamp(16px,5vw,64px);flex:none;
+  background:linear-gradient(to right,transparent,rgba(255,138,61,.6));
+}
+.kicker::after{background:linear-gradient(to left,transparent,rgba(255,138,61,.6))}
+.section-head h2{
+  font-size:clamp(1.7rem,4.6vw,2.6rem);color:var(--gold-pale);
+  margin:0 0 12px;line-height:1.15;letter-spacing:.02em;
+}
+.section-sub{color:var(--muted);margin:0;font-size:.98rem}
+
+/* ---------- Features ---------- */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{
+  position:relative;padding:30px 24px 26px;
+  background:linear-gradient(165deg,#171009,#100b07 60%);
+  border:1px solid var(--line);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.feature::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,rgba(233,196,106,.5),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.feature:hover{
+  transform:translateY(-5px);border-color:rgba(255,138,61,.45);
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 26px rgba(255,122,41,.08);
+}
+.feature:hover::before{opacity:1}
+.feature .num{
+  position:absolute;top:14px;right:16px;
+  font-family:var(--font-display);color:rgba(233,196,106,.28);
+  font-size:.8rem;letter-spacing:.2em;
+}
+.feature-icon{
+  width:54px;height:54px;display:grid;place-items:center;
+  border:1px solid rgba(233,196,106,.4);border-radius:8px;
+  background:radial-gradient(circle at 30% 25%,rgba(255,138,61,.16),rgba(233,196,106,.04));
+  transform:rotate(45deg);margin:6px 0 26px;
+}
+.feature-icon svg{
+  width:30px;height:30px;transform:rotate(-45deg);
+  stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
+.feature h3{color:#f0d9a8;font-size:1.16rem;margin:0 0 10px;letter-spacing:.03em}
+.feature p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+
+/* ---------- World / Lore ---------- */
+.section-world{background:#0e0a07;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lore-layout{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.lore-art{width:100%;height:auto}
+.ring-slow,.ring-fast{transform-box:view-box;transform-origin:200px 200px}
+.ring-slow{animation:spin 120s linear infinite}
+.ring-fast{animation:spin 80s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lore-text p{color:var(--text);font-size:.98rem;margin:0 0 18px}
+.lore-text .lead::first-letter{
+  float:left;font-family:var(--font-display);font-size:3.4em;line-height:.82;
+  padding:4px 10px 0 0;color:var(--ember);
+}
+.lore-text blockquote{
+  margin:26px 0;padding:6px 0 6px 20px;border-left:2px solid var(--ember-deep);
+  font-family:var(--font-display);font-style:italic;font-size:1.08rem;color:#ecd9ac;
+}
+.lore-text blockquote cite{
+  display:block;margin-top:10px;font-size:.76rem;font-style:normal;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.chronicle{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.chronicle li{display:flex;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:.9rem}
+.chronicle .era{
+  flex:none;width:158px;color:var(--gold);font-family:var(--font-display);
+  letter-spacing:.06em;font-size:.85rem;
+}
+.chronicle .event{color:var(--muted)}
+
+/* ---------- System requirements ---------- */
+.specs-panel{
+  max-width:860px;margin:0 auto;padding:clamp(20px,4vw,36px);
+  background:linear-gradient(170deg,#150f09,#100b07);
+  border:1px solid var(--line);
+}
+.spec-toggle{
+  position:relative;display:flex;width:max-content;max-width:100%;
+  margin:0 auto 26px;padding:4px;
+  background:#0d0906;border:1px solid var(--line);border-radius:6px;
+}
+.spec-toggle button{
+  position:relative;z-index:1;background:none;border:0;cursor:pointer;
+  color:var(--muted);white-space:nowrap;border-radius:4px;
+  font:600 clamp(.6rem,2.2vw,.8rem)/1 var(--font-body);
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:10px clamp(7px,2.4vw,20px);
+  transition:color .25s;
+}
+.spec-toggle button[aria-pressed="true"]{color:#201004}
+.spec-thumb{
+  position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:4px;
+  background:linear-gradient(135deg,#ff9d45,#e2571e);
+  box-shadow:0 0 16px rgba(255,122,41,.4);
+  transition:transform .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1);
+}
+.table-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+#spec-table{width:100%;border-collapse:collapse;font-size:.9rem}
+#spec-table[data-mode="compare"]{min-width:540px}
+#spec-table th,#spec-table td{
+  padding:13px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid #241a10;
+}
+#spec-table thead th{
+  font-family:var(--font-display);font-size:.78rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  border-bottom:1px solid rgba(233,196,106,.35);
+}
+#spec-table tbody th{
+  width:1%;white-space:nowrap;font-weight:600;color:var(--muted);
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+}
+#spec-table td{color:var(--text)}
+#spec-table tbody tr:hover td,#spec-table tbody tr:hover th{background:rgba(255,138,61,.045)}
+#spec-table tbody tr:last-child th,#spec-table tbody tr:last-child td{border-bottom:0}
+#spec-table[data-mode="min"] .col-rec,
+#spec-table[data-mode="rec"] .col-min{display:none}
+#spec-table[data-mode="min"] .col-min,
+#spec-table[data-mode="rec"] .col-rec{color:#f6e6c4}
+.scroll-hint{display:none;margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.08em}
+.spec-verdict{
+  display:flex;gap:10px;align-items:baseline;justify-content:center;text-align:center;
+  margin:22px 0 0;color:#ecd9ac;font-size:.92rem;
+}
+.spec-verdict::before{content:"◆";color:var(--ember);font-size:.7em;flex:none}
+.spec-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.76rem}
+
+/* ---------- FAQ ---------- */
+.section-faq{background:#0e0a07;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.faq-list{max-width:780px;margin:0 auto}
+.faq-item{
+  border:1px solid var(--line);background:#120d08;margin-bottom:10px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.faq-item.open{border-color:rgba(233,196,106,.4);box-shadow:0 0 22px rgba(255,122,41,.06)}
+.faq-item h3{margin:0}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:none;border:0;cursor:pointer;text-align:left;padding:17px 20px;
+  color:#ead9b5;font:600 1rem/1.4 var(--font-display);letter-spacing:.02em;
+  transition:color .2s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-q svg{flex:none;width:14px;height:14px;stroke:var(--ember);stroke-width:2;fill:none;transition:transform .3s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden;visibility:hidden;transition:visibility 0s .35s}
+.faq-item.open .faq-a-inner{visibility:visible;transition-delay:0s}
+.faq-a p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:.92rem;line-height:1.75}
+
+/* ---------- Final CTA ---------- */
+.cta-band{
+  position:relative;text-align:center;overflow:hidden;
+  padding:clamp(70px,10vw,120px) 20px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:radial-gradient(600px 300px at 50% 120%,rgba(226,87,30,.14),transparent 70%),#0e0a07;
+}
+.cta-watermark{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(560px,92%);opacity:.05;pointer-events:none;
+}
+.cta-content{position:relative;z-index:1}
+.cta-band h2{font-size:clamp(1.6rem,4.4vw,2.5rem);color:var(--gold-pale);margin:0 0 12px}
+.cta-band p{color:var(--muted);margin:0 auto 28px;max-width:480px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0a0705;padding:56px 20px 28px;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;max-width:1120px;margin:0 auto}
+.footer-brand .brand{margin-bottom:14px}
+.footer-brand p{font-size:.86rem;max-width:320px;margin:0 0 18px}
+.rating-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line);padding:8px 12px;
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.rating-badge strong{
+  font-family:var(--font-display);font-size:1.1rem;color:var(--gold);
+  border:1px solid rgba(233,196,106,.4);padding:2px 8px;
+}
+.footer-col h4{
+  color:var(--gold);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px;
+}
+.footer-col ul{list-style:none;margin:0;padding:0}
+.footer-col li{margin-bottom:9px;font-size:.86rem}
+.footer-col a{color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:var(--ember)}
+.link-btn{background:none;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit;transition:color .2s}
+.link-btn:hover{color:var(--ember)}
+.footer-bottom{
+  max-width:1120px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;
+  font-size:.74rem;
+}
+.footer-bottom p{margin:0;max-width:660px;line-height:1.6}
+.to-top{
+  color:var(--gold);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.7rem;white-space:nowrap;
+}
+.to-top:hover{color:var(--ember)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;z-index:200;left:50%;bottom:26px;
+  transform:translate(-50%,16px);
+  width:max-content;max-width:min(92vw,440px);
+  background:#1c1209;border:1px solid rgba(255,138,61,.5);color:#f0dcb4;
+  padding:14px 20px;font-size:.88rem;line-height:1.5;
+  box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 24px rgba(255,122,41,.12);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  opacity:0;pointer-events:none;
+  transition:opacity .35s,transform .35s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Scroll reveal (JS-gated so no-JS still shows content) ---------- */
+html.js .reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s ease,transform .7s ease;
+  transition-delay:var(--d,0s);
+}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .lore-layout{grid-template-columns:1fr}
+  .lore-art-wrap{max-width:340px;margin:0 auto}
+}
+@media (max-width:880px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .header-actions{margin-left:auto}
+}
+@media (max-width:760px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .specs-panel[data-mode="compare"] .scroll-hint{display:block}
+}
+@media (max-width:560px){
+  .features-grid{grid-template-columns:1fr}
+  .chronicle li{flex-direction:column;gap:4px}
+  .chronicle .era{width:auto}
+}
+@media (max-width:480px){
+  .header-cta{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-left:16px;padding-right:16px}
+  .section{padding-left:16px;padding-right:16px}
+  .specs-panel{padding:18px 14px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001s !important;
+  }
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+<noscript>
+<style>
+  /* Without JS: keep every answer readable and navigation reachable,
+     and hide controls that would do nothing. */
+  .faq-a{grid-template-rows:1fr}
+  .faq-a-inner{visibility:visible}
+  .menu-btn{display:none !important}
+  .spec-toggle{display:none}
+  .js-wishlist{display:none}
+  @media (max-width:880px){
+    .mobile-panel{display:block;position:static;box-shadow:none;animation:none}
+  }
+</style>
+</noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#hero" aria-label="Emberfall — back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 18 2 7l5 4 5-8 5 8 5-4-1 11z" fill="#e9c46a"/>
+        <path d="M12 3 11 18" stroke="#0c0906" stroke-width="1.2"/>
+      </svg>
+      EMBERFALL
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#world">World</a>
+      <a href="#specs">Specs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-primary btn-sm header-cta js-wishlist" aria-pressed="false">
+        <span class="btn-label">Wishlist</span>
+      </button>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-panel" aria-label="Toggle navigation menu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-panel" id="mobile-panel" aria-label="Mobile">
+    <a href="#features">Features</a>
+    <a href="#world">World &amp; Lore</a>
+    <a href="#specs">System Requirements</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="link-btn js-wishlist" aria-pressed="false"><span class="btn-label">Wishlist the game</span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="hero" aria-label="Emberfall — game overview">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <!-- Mountain silhouettes and a ruined keep, drawn inline -->
+  <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#1c120b" d="M0,230 L110,150 L205,200 L330,95 L455,185 L565,120 L690,195 L820,105 L950,180 L1075,125 L1215,195 L1330,140 L1440,200 L1440,320 L0,320 Z"/>
+    <g fill="#1c120b">
+      <path d="M766,150 L766,92 L772,92 L772,86 L778,86 L778,92 L796,92 L796,150 Z"/>
+      <path d="M796,150 L796,64 L801,64 L801,58 L806,58 L806,64 L811,64 L811,58 L816,58 L816,64 L821,64 L821,150 Z"/>
+      <path d="M826,150 L826,40 L831,32 L835,44 L840,30 L845,42 L849,36 L852,46 L852,150 Z"/>
+      <path d="M856,150 L856,78 L861,78 L861,72 L867,72 L867,78 L872,78 L872,150 Z"/>
+    </g>
+    <rect class="ruin-window" x="834" y="62" width="4" height="7" fill="#ff8a3d"/>
+    <rect class="ruin-window w2" x="806" y="80" width="4" height="6" fill="#ff8a3d"/>
+    <path fill="#120c07" d="M0,268 L95,215 L205,258 L325,190 L430,250 L545,208 L665,262 L795,200 L905,255 L1035,212 L1165,260 L1295,222 L1440,268 L1440,320 L0,320 Z"/>
+  </svg>
+
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker">A Dark Fantasy Action RPG</p>
+
+    <!-- The shattered Sun-Crown -->
+    <svg class="crown" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="crown-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9b8"/>
+          <stop offset=".5" stop-color="#e9c46a"/>
+          <stop offset="1" stop-color="#a86f28"/>
+        </linearGradient>
+        <radialGradient id="crown-glow" cx=".5" cy=".55" r=".5">
+          <stop offset="0" stop-color="#ff8a3d" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="100" cy="85" rx="96" ry="64" fill="url(#crown-glow)"/>
+      <g fill="url(#crown-gold)" stroke="#3a270f" stroke-width="1.5" stroke-linejoin="round">
+        <g class="shard shard-l"><path d="M30,120 L22,58 L44,80 L58,42 L70,96 L66,120 Z"/></g>
+        <g class="shard shard-c">
+          <path d="M84,120 L80,92 L100,24 L120,92 L116,120 Z"/>
+          <circle cx="100" cy="96" r="4" fill="#8f2a12" stroke="none"/>
+        </g>
+        <g class="shard shard-r"><path d="M134,120 L130,96 L142,42 L156,80 L178,58 L170,120 Z"/></g>
+        <rect class="mote mote-1" x="72" y="46" width="7" height="7"/>
+        <rect class="mote mote-2" x="122" y="40" width="6" height="6"/>
+      </g>
+      <path d="M28,127 L172,127" stroke="#ff8a3d" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-dasharray="26 14 44 14 30"/>
+    </svg>
+
+    <h1 class="hero-title">
+      <span class="title-main">Emberfall</span>
+      <span class="title-sub">Chronicles of the Shattered Crown</span>
+    </h1>
+    <p class="hero-tagline">The crown is broken. The realm is burning. What rises from the ash is yours to decide.</p>
+    <div class="hero-ctas">
+      <button type="button" class="btn btn-primary js-wishlist" aria-pressed="false">
+        <span class="btn-label">Wishlist Now</span>
+      </button>
+      <a class="btn btn-ghost" href="#world">Explore the World</a>
+    </div>
+    <p class="hero-meta">
+      <span>Single-player</span>
+      <span>PC · Windows</span>
+      <span>Coming 2027</span>
+    </p>
+  </div>
+
+  <a class="scroll-cue" href="#features" aria-label="Scroll down to features">
+    Descend
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ================= Features ================= -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">I · Gameplay</p>
+      <h2 id="features-title">Forged in fire, built for choice</h2>
+      <p class="section-sub">Four pillars hold up the blaze. Everything else is ash.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature reveal" style="--d:.05s">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 4 L28 12 L28 29 L24 33 L20 29 L20 12 Z"/>
+            <path d="M12 32 H36"/>
+            <path d="M24 33 V41"/>
+            <circle cx="24" cy="43.5" r="2"/>
+          </svg>
+        </div>
+        <h3>Emberforged Combat</h3>
+        <p>Swap between three stances — Blade, Cinder, and Ward — and chain them into combos that feed your ember meter. Every fight is a forge: strike, temper, quench.</p>
+      </article>
+      <article class="feature reveal" style="--d:.12s">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 5 L34 16 L30 42 L18 42 L14 16 Z"/>
+            <path d="M14 16 L24 22 L34 16"/>
+            <path d="M24 22 L18 42"/>
+            <path d="M24 22 L30 42"/>
+            <path d="M39 8 L41 10 M40 7 L40 11"/>
+          </svg>
+        </div>
+        <h3>Crownshard Sorcery</h3>
+        <p>Every shard of the Sun-Crown you recover unlocks a new school of fire-bent magic. Slot shards into your gauntlet to rewrite how your spells burn, bend, and break.</p>
+      </article>
+      <article class="feature reveal" style="--d:.19s">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 44 V22"/>
+            <path d="M24 22 C24 14 14 15 12 9"/>
+            <path d="M24 22 C24 14 34 15 36 9"/>
+            <path d="M24 22 V8"/>
+            <circle cx="12" cy="6.5" r="2.4"/>
+            <circle cx="36" cy="6.5" r="2.4"/>
+            <circle cx="24" cy="5" r="2.4"/>
+          </svg>
+        </div>
+        <h3>A Realm That Remembers</h3>
+        <p>Spare the bandit lord and he hunts you in act three. Burn the granaries and a village starves next winter. Vaelmoor keeps no secrets — and forgives nothing.</p>
+      </article>
+      <article class="feature reveal" style="--d:.26s">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="24" r="18"/>
+            <path d="M24 10 L28 24 L24 38 L20 24 Z" fill="rgba(255,138,61,.35)"/>
+            <path d="M24 3 V6 M24 42 V45 M3 24 H6 M42 24 H45"/>
+            <circle cx="24" cy="24" r="1.6" fill="#e9c46a" stroke="none"/>
+          </svg>
+        </div>
+        <h3>One Unbroken World</h3>
+        <p>From the glass deserts of the Sundered Reach to the drowned courts beneath Lake Morn, walk the whole realm without a single loading screen. The horizon is a promise, not a skybox.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= World / Lore ================= -->
+<section class="section section-world" id="world" aria-labelledby="world-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">II · The World</p>
+      <h2 id="world-title">Three hundred years of ash</h2>
+      <p class="section-sub">Vaelmoor was a kingdom of gilded light. Now it is a pyre that dreams.</p>
+    </div>
+    <div class="lore-layout">
+      <div class="lore-art-wrap reveal">
+        <svg class="lore-art" viewBox="0 0 400 400" role="img" aria-label="The shattered Sun-Crown suspended within a slowly turning ring of old runes">
+          <defs>
+            <radialGradient id="lore-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff8a3d" stop-opacity=".26"/>
+              <stop offset="55%" stop-color="#8f2a12" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#8f2a12" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="lore-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe9b8"/>
+              <stop offset=".5" stop-color="#e9c46a"/>
+              <stop offset="1" stop-color="#a86f28"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="url(#lore-glow)"/>
+          <g class="ring-slow" fill="none" stroke="#e9c46a">
+            <circle cx="200" cy="200" r="178" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 9"/>
+            <circle cx="200" cy="200" r="162" stroke-opacity=".5" stroke-width="6" stroke-dasharray="2 22"/>
+          </g>
+          <g class="ring-fast" fill="none" stroke="#ff8a3d" stroke-opacity=".4">
+            <circle cx="200" cy="200" r="146" stroke-width="1" stroke-dasharray="40 14 8 14"/>
+          </g>
+          <circle cx="200" cy="200" r="128" fill="none" stroke="#e9c46a" stroke-opacity=".25"/>
+          <g stroke="#e9c46a" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M200,38 L200,54 M200,42 L207,46 M200,48 L207,52"/>
+            <path transform="rotate(90 200 200)" d="M200,38 L200,54 M200,42 L193,47 M200,48 L193,53"/>
+            <path transform="rotate(180 200 200)" d="M195,38 L205,54 M205,38 L195,54"/>
+            <path transform="rotate(270 200 200)" d="M200,38 L200,54 M194,44 L206,44 M194,50 L206,50"/>
+          </g>
+          <g transform="translate(100,130)" fill="url(#lore-gold)" stroke="#3a270f" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M30,120 L22,58 L44,80 L58,42 L70,96 L66,120 Z"/>
+            <path d="M84,120 L80,92 L100,24 L120,92 L116,120 Z"/>
+            <circle cx="100" cy="96" r="4" fill="#8f2a12" stroke="none"/>
+            <path d="M134,120 L130,96 L142,42 L156,80 L178,58 L170,120 Z"/>
+            <rect x="72" y="46" width="7" height="7" transform="rotate(45 75.5 49.5)"/>
+            <rect x="122" y="40" width="6" height="6" transform="rotate(45 125 43)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lore-text reveal" style="--d:.1s">
+        <p class="lead">In the age of gilded peace, the Sun-Crown of Aurenhal held the realm's fire in balance. Seasons turned on its light, and oaths were sworn against its gold. Then came the Emberfall — a single night when the crown shattered above the throne room, and every flame in Vaelmoor turned hungry.</p>
+        <p>Kingdoms fractured into cinder-states. The shards scattered, and wherever one landed, the land itself began to dream: forests of glass, rivers of slow fire, cities that remember being burned. You are Ashbound — one of the rare few who can touch a shard and survive the memory inside it.</p>
+        <blockquote>
+          “Do not gather the shards to restore the crown. Gather them to decide whether it deserves to exist.”
+          <cite>— The Last Testament of Archivist Morn</cite>
+        </blockquote>
+        <p>The crown will not mend itself. And the things wearing the faces of the old kings have started asking for it back.</p>
+        <ul class="chronicle">
+          <li><span class="era">Year 0 · The Emberfall</span><span class="event">The Sun-Crown shatters; the night of hungry flames begins.</span></li>
+          <li><span class="era">Year 12 · The Cinder Compact</span><span class="event">Seven cinder-states sign a truce written in ash and salt.</span></li>
+          <li><span class="era">Year 300 · Present</span><span class="event">The shards stir. The Ashbound wake. You open your eyes.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= System Requirements ================= -->
+<section class="section" id="specs" aria-labelledby="specs-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">III · Prepare Your Forge</p>
+      <h2 id="specs-title">System requirements</h2>
+      <p class="section-sub">Emberfall targets a wide range of PC forges. Find yours below.</p>
+    </div>
+    <div class="specs-panel reveal" data-mode="compare">
+      <div class="spec-toggle" role="group" aria-label="Choose which system requirements to show">
+        <span class="spec-thumb" aria-hidden="true"></span>
+        <button type="button" data-mode="min" aria-pressed="false">Minimum</button>
+        <button type="button" data-mode="rec" aria-pressed="false">Recommended</button>
+        <button type="button" data-mode="compare" aria-pressed="true">Compare</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="System requirements table, scrollable">
+        <table id="spec-table" data-mode="compare">
+          <caption class="sr-only">Emberfall system requirements: minimum versus recommended</caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col" class="col-min">Minimum</th>
+              <th scope="col" class="col-rec">Recommended</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">OS</th>
+              <td class="col-min">Windows 10 64-bit</td>
+              <td class="col-rec">Windows 11 64-bit</td>
+            </tr>
+            <tr>
+              <th scope="row">CPU</th>
+              <td class="col-min">Intel Core i5-8400 · AMD Ryzen 5 2600</td>
+              <td class="col-rec">Intel Core i7-10700K · AMD Ryzen 7 5800X</td>
+            </tr>
+            <tr>
+              <th scope="row">GPU</th>
+              <td class="col-min">NVIDIA GTX 1060 6 GB · AMD RX 580 8 GB</td>
+              <td class="col-rec">NVIDIA RTX 3070 8 GB · AMD RX 6800 XT 16 GB</td>
+            </tr>
+            <tr>
+              <th scope="row">RAM</th>
+              <td class="col-min">12 GB</td>
+              <td class="col-rec">32 GB</td>
+            </tr>
+            <tr>
+              <th scope="row">Storage</th>
+              <td class="col-min">70 GB available · HDD supported</td>
+              <td class="col-rec">70 GB available · NVMe SSD required</td>
+            </tr>
+            <tr>
+              <th scope="row">DirectX</th>
+              <td class="col-min">Version 12</td>
+              <td class="col-rec">Version 12 Ultimate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways to compare →</p>
+      <p class="spec-verdict" id="spec-verdict" aria-live="polite">Side by side: minimum gets you into the ash; recommended sets it alight.</p>
+      <p class="spec-note">Performance varies with shard density. An SSD is strongly advised — the world streams faster than it burns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section-faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">IV · Questions from the Ash</p>
+      <h2 id="faq-title">Frequently asked</h2>
+      <p class="section-sub">Answers, before the fire asks its own.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+            Is Emberfall single-player or multiplayer?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="faq-a-inner">
+            <p>Emberfall is a single-player journey. Other Ashbound leave asynchronous echoes — faint cinder-phantoms that replay their final moments near shard sites — but no other player can enter your world uninvited.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            Do my choices really change the world?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="faq-a-inner">
+            <p>Yes. Major decisions scar the map, redirect questlines, and change which factions survive to the finale. There is no choice-menu undo — the realm remembers, and so should you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            Will it run on my older PC?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="faq-a-inner">
+            <p>If your machine meets the minimum spec above, Emberfall targets 1080p at 30 FPS on the Low preset. The options menu includes an ember-density slider, resolution scaling, and a “Kindling” mode that trades particle density for frame rate.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            Is there controller support?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="faq-a-inner">
+            <p>Full controller support with remappable bindings, plus a radial spell-wheel designed for thumbs. Mouse-and-keyboard players get a dedicated stance-switch modifier and fully rebindable keys.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+            How long is a playthrough?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="faq-a-inner">
+            <p>The main path runs about 35 hours. A completionist sweep of the cinder-states, shard vaults, and drowned courts pushes past 80. New Game+ carries your shards forward — and your consequences.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+            When does Emberfall release?
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+          <div class="faq-a-inner">
+            <p>We are targeting 2027 for PC. Wishlist the game to be notified the moment pre-orders open — and when the first shard goes live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Final CTA ================= -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <svg class="cta-watermark" viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+    <g fill="#e9c46a">
+      <path d="M30,120 L22,58 L44,80 L58,42 L70,96 L66,120 Z"/>
+      <path d="M84,120 L80,92 L100,24 L120,92 L116,120 Z"/>
+      <path d="M134,120 L130,96 L142,42 L156,80 L178,58 L170,120 Z"/>
+    </g>
+  </svg>
+  <div class="cta-content reveal">
+    <h2 id="cta-title">The crown will not mend itself.</h2>
+    <p>Wishlist Emberfall today and be there when the first shard falls.</p>
+    <button type="button" class="btn btn-primary js-wishlist" aria-pressed="false">
+      <span class="btn-label">Wishlist Now</span>
+    </button>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#hero" aria-label="Emberfall — back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 18 2 7l5 4 5-8 5 8 5-4-1 11z" fill="#e9c46a"/>
+          <path d="M12 3 11 18" stroke="#0a0705" stroke-width="1.2"/>
+        </svg>
+        EMBERFALL
+      </a>
+      <p>An original dark fantasy action RPG from Cinderforge Studios. Gather the shards. Answer the fire.</p>
+      <span class="rating-badge"><strong>RP</strong> Rating Pending · Fictional Title</span>
+    </div>
+    <nav class="footer-col" aria-label="Footer — explore">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#world">World &amp; Lore</a></li>
+        <li><a href="#specs">System Requirements</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h4>The Game</h4>
+      <ul>
+        <li><button type="button" class="link-btn js-wishlist" aria-pressed="false"><span class="btn-label">Wishlist</span></button></li>
+        <li>Platform: PC (Windows)</li>
+        <li>Mode: Single-player</li>
+        <li>Release: 2027</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year">2026</span> Cinderforge Studios. Emberfall: Chronicles of the Shattered Crown is a fictional game created as a design showcase. All characters, realms, and specifications are invented. No ravens were harmed.</p>
+    <a class="to-top" href="#hero">↑ Return to the surface</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header: scrolled state ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile navigation ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var mobilePanel = document.getElementById('mobile-panel');
+
+  function closeMenu() {
+    mobilePanel.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', function () {
+    var open = mobilePanel.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobilePanel.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (mobilePanel.classList.contains('open') && !e.target.closest('.site-header')) closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 880) closeMenu();
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  }
+
+  /* ---------- Hero ember particles (canvas) ---------- */
+  (function embers() {
+    var canvas = document.getElementById('ember-canvas');
+    var hero = document.getElementById('hero');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = 1;
+    var particles = [];
+    var running = false, raf = 0, last = 0;
+    var heroVisible = true;
+
+    /* Pre-rendered glow sprite keeps per-frame cost low. */
+    var sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 64;
+    (function () {
+      var c = sprite.getContext('2d');
+      var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,240,200,1)');
+      g.addColorStop(0.25, 'rgba(255,170,60,0.9)');
+      g.addColorStop(0.6, 'rgba(255,90,20,0.35)');
+      g.addColorStop(1, 'rgba(255,60,0,0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 64, 64);
+    })();
+
+    function spawn(anywhere) {
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : h + 10 + Math.random() * 40,
+        r: 0.8 + Math.random() * 2.6,
+        vy: 14 + Math.random() * 38,
+        drift: 6 + Math.random() * 18,
+        phase: Math.random() * Math.PI * 2,
+        freq: 0.4 + Math.random() * 1.2,
+        life: 0,
+        max: 6 + Math.random() * 8,
+        a: 0.25 + Math.random() * 0.6
+      };
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var size = p.r * 6;
+        ctx.globalAlpha = p.a * 0.7;
+        ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.round(Math.min(110, Math.max(34, w / 14)));
+      while (particles.length < target) particles.push(spawn(true));
+      if (particles.length > target) particles.length = target;
+      if (reduceMotion) drawFrame();
+    }
+
+    function step(t) {
+      if (!running) return;
+      raf = requestAnimationFrame(step);
+      var dt = (t - last) / 1000;
+      last = t;
+      if (!(dt > 0)) dt = 0.016;
+      if (dt > 0.05) dt = 0.05;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.life += dt;
+        if (p.life >= p.max || p.y < -24) {
+          particles[i] = spawn(false);
+          continue;
+        }
+        p.y -= p.vy * dt;
+        p.x += Math.sin(p.phase + p.life * p.freq) * p.drift * dt;
+        var k = p.life / p.max;
+        var fade = k < 0.12 ? k / 0.12 : (k > 0.65 ? 1 - (k - 0.65) / 0.35 : 1);
+        var flicker = 0.72 + 0.28 * Math.sin(p.life * 11 + p.phase * 3);
+        var size = p.r * 6 * (1 - k * 0.3);
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.a * fade * flicker));
+        ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function start() {
+      if (running || reduceMotion || !heroVisible || document.hidden) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+    function stop() {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) { start(); } else { stop(); }
+      }, { threshold: 0.02 }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+
+    var resizeScheduled = false;
+    function scheduleResize() {
+      if (resizeScheduled) return;
+      resizeScheduled = true;
+      requestAnimationFrame(function () {
+        resizeScheduled = false;
+        resize();
+      });
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(scheduleResize).observe(hero);
+    } else {
+      window.addEventListener('resize', scheduleResize);
+    }
+
+    resize();
+    start();
+  })();
+
+  /* ---------- System requirements: min / recommended / compare ---------- */
+  (function specs() {
+    var panel = document.querySelector('.specs-panel');
+    var table = document.getElementById('spec-table');
+    var thumb = document.querySelector('.spec-thumb');
+    var verdict = document.getElementById('spec-verdict');
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.spec-toggle button'));
+    if (!panel || !table || !thumb || !verdict || !buttons.length) return;
+
+    var verdicts = {
+      min: 'Minimum — target 1080p, Low preset, 30 FPS. Playable, with the settings dialed back.',
+      rec: 'Recommended — target 1440p, High preset, 60 FPS. The full blaze, as intended.',
+      compare: 'Side by side: minimum gets you into the ash; recommended sets it alight.'
+    };
+
+    function moveThumb(btn) {
+      if (!btn) return;
+      var parent = thumb.parentElement;
+      var parentRect = parent.getBoundingClientRect();
+      var btnRect = btn.getBoundingClientRect();
+      /* left:0 on the thumb sits at the parent's padding edge; clientLeft is its border width. */
+      var x = btnRect.left - parentRect.left - parent.clientLeft;
+      thumb.style.width = btnRect.width + 'px';
+      thumb.style.transform = 'translateX(' + x + 'px)';
+    }
+    function activeButton() {
+      return document.querySelector('.spec-toggle button[aria-pressed="true"]');
+    }
+    function setMode(mode, btn) {
+      table.setAttribute('data-mode', mode);
+      panel.setAttribute('data-mode', mode);
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      verdict.textContent = verdicts[mode];
+      moveThumb(btn);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setMode(btn.getAttribute('data-mode'), btn);
+      });
+    });
+    window.addEventListener('resize', function () { moveThumb(activeButton()); });
+
+    setMode('compare', document.querySelector('.spec-toggle button[data-mode="compare"]'));
+  })();
+
+  /* ---------- FAQ accordion ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-q')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ---------- Wishlist + toast ---------- */
+  (function wishlist() {
+    var toast = document.getElementById('toast');
+    var toastTimer = 0;
+    var wishlisted = false;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.js-wishlist'));
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!wishlisted) {
+          wishlisted = true;
+          buttons.forEach(function (b) {
+            b.classList.add('is-done');
+            b.setAttribute('aria-pressed', 'true');
+            var label = b.querySelector('.btn-label');
+            if (label) label.textContent = 'Wishlisted ✓';
+          });
+          showToast('Emberfall is on your wishlist. The ravens will find you when the first shard falls.');
+        } else {
+          showToast('Already on your list, Ashbound. The crown mends slowly — so do we.');
+        }
+      });
+    });
+  })();
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
