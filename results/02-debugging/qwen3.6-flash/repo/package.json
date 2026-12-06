@@ -1,0 +1,1 @@
+{"name": "shopcart", "version": "1.4.2", "description": "Shopping cart and catalog primitives for the storefront service", "type": "module", "main": "src/cart.js", "scripts": {"test": "node --test"}, "license": "MIT"}

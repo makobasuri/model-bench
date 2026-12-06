@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emberfall: Chronicles of the Shattered Crown</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-deep:#0a0a0f;--bg-dark:#12111a;--bg-card:#1a1825;--bg-card-hover:#222030;
+  --gold:#c9a84c;--gold-dim:#8a7332;--ember:#d45a2e;--ember-glow:#ff7a3a;
+  --blood:#8b1a1a;--text:#e2ddd4;--text-muted:#94908a;--border:#2a2735;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg-deep);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ── Navigation ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.1rem;font-weight:bold;color:var(--gold);letter-spacing:.08em;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;letter-spacing:.05em;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer}
+
+/* ── Sections ── */
+section{padding:5rem 1.5rem;max-width:1100px;margin:0 auto}
+.section-title{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);text-align:center;margin-bottom:.5rem;letter-spacing:.06em}
+.section-sub{text-align:center;color:var(--text-muted);font-size:.95rem;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}
+
+/* ── Hero ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:4rem}
+#ember-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.hero-badge{display:inline-block;border:1px solid var(--gold-dim);color:var(--gold-dim);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;border-radius:2px;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);color:var(--gold);line-height:1.1;margin-bottom:.5rem;text-shadow:0 0 40px rgba(201,168,76,.25)}
+.hero h1 em{font-style:normal;color:var(--ember-glow);text-shadow:0 0 30px rgba(255,122,58,.3)}
+.tagline{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--text-muted);max-width:520px;margin:0 auto 2.5rem;font-style:italic}
+.btn{display:inline-block;padding:.9rem 2.5rem;font-size:1rem;font-family:inherit;letter-spacing:.08em;border:none;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-primary{background:linear-gradient(135deg,var(--ember),#b5441e);color:#fff;border-radius:3px;box-shadow:0 4px 24px rgba(212,90,46,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 32px rgba(212,90,46,.5)}
+
+/* Decorative flame divider via CSS */
+.flame-divider{width:120px;height:2px;margin:2rem auto;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);border-radius:1px}
+
+/* ── Features ── */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:border-color .3s,transform .3s}
+.feature-card:hover{border-color:var(--gold-dim);transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center}
+.feature-card h3{color:var(--gold);font-size:1.1rem;margin-bottom:.5rem}
+.feature-card p{color:var(--text-muted);font-size:.9rem}
+
+/* ── Lore ── */
+.lore{background:var(--bg-dark);max-width:100%;padding:5rem 1.5rem}
+.lore-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.lore-text h2{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);margin-bottom:1rem;line-height:1.3}
+.lore-text p{color:var(--text-muted);margin-bottom:1rem;font-size:.95rem}
+.lore-art{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;position:relative}
+
+/* Crown SVG art via pure CSS + inline SVG */
+.crown-container{width:100%;max-width:280px;aspect-ratio:1}
+.crown-container svg{width:100%;height:100%}
+
+/* ── FAQ Accordion ── */
+.faq{max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:4px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{width:100%;background:var(--bg-card);color:var(--gold);padding:1rem 1.25rem;font-size:.95rem;font-family:inherit;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;border:none;transition:background .3s}
+.faq-q:hover{background:var(--bg-card-hover)}
+.faq-q .arrow{transition:transform .3s;font-size:.8rem}
+.faq-q[aria-expanded=true] .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;background:var(--bg-deep)}
+.faq-a p{padding:.75rem 1.25rem;color:var(--text-muted);font-size:.9rem}
+.faq-a.open{max-height:300px}
+
+/* ── System Requirements ── */
+.spec-toggle{display:flex;justify-content:center;gap:0;margin-bottom:2.5rem}
+.spec-toggle button{padding:.7rem 2rem;font-size:.9rem;font-family:inherit;letter-spacing:.05em;border:1px solid var(--border);background:var(--bg-card);color:var(--text-muted);cursor:pointer;transition:all .3s}
+.spec-toggle button:first-of-type{border-right:none;border-radius:3px 0 0 3px}
+.spec-toggle button:last-of-type{border-radius:0 3px 3px 0}
+.spec-toggle button.active{background:linear-gradient(135deg,var(--gold-dim),var(--gold));color:var(--bg-deep);font-weight:bold;border-color:var(--gold)}
+.spec-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.spec-table th,.spec-table td{padding:.85rem 1.25rem;text-align:left;border-bottom:1px solid var(--border)}
+.spec-table th{color:var(--gold);font-weight:normal;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;width:40%}
+.spec-table td{color:var(--text-muted)}
+.spec-table tr:hover td{background:rgba(201,168,76,.03)}
+.spec-label{display:block;font-size:.7rem;color:var(--text-muted);margin-top:.25rem;letter-spacing:.05em}
+.spec-group{display:grid;gap:1rem}
+.spec-card{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color .3s}
+.spec-card.recommended{border-color:var(--gold-dim)}
+.spec-card-header{padding:.75rem 1.25rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dim);background:rgba(201,168,76,.06)}
+.spec-card.recommended .spec-card-header{color:var(--gold);background:rgba(201,168,76,.1)}
+.spec-row{display:flex;justify-content:space-between;padding:.65rem 1.25rem;border-bottom:1px solid var(--border);font-size:.85rem}
+.spec-row:last-child{border-bottom:none}
+.spec-row .label{color:var(--text-muted)}
+.spec-row .value{color:var(--text)}
+.spec-hidden{display:none}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--border);padding:3rem 1.5rem;text-align:center;max-width:1100px;margin:0 auto}
+.footer-logo{font-size:1.1rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.75rem}
+footer p{color:var(--text-muted);font-size:.8rem}
+footer a{color:var(--gold-dim);text-decoration:none}
+footer a:hover{color:var(--gold)}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin:1rem 0;flex-wrap:wrap}
+.footer-links span{color:var(--text-muted);font-size:.8rem}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.97);padding:1rem 1.5rem;gap:1rem;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .lore-inner{grid-template-columns:1fr;text-align:center}
+  .lore-art{order:-1;margin-bottom:1rem}
+  .features-grid{grid-template-columns:1fr}
+  .spec-card{margin-bottom:1rem}
+  section{padding:3.5rem 1rem}
+}
+@media(max-width:480px){
+  nav{padding:.6rem 1rem}
+  .hero h1{font-size:2rem}
+  .spec-toggle button{padding:.6rem 1.2rem;font-size:.8rem}
+}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="#hero" class="nav-logo">EMBERFALL</a>
+  <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="#features" onclick="this.closest('.nav-links').classList.remove('open')">Features</a></li>
+    <li><a href="#lore" onclick="this.closest('.nav-links').classList.remove('open')">World</a></li>
+    <li><a href="#faq" onclick="this.closest('.nav-links').classList.remove('open')">FAQ</a></li>
+    <li><a href="#specs" onclick="this.closest('.nav-links').classList.remove('open')">Specs</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <canvas id="ember-canvas"></canvas>
+  <div class="hero-content">
+    <span class="hero-badge">Coming 2027 &mdash; PC Exclusive</span>
+    <h1>Emberfall<br><em>Chronicles of the<br>Shattered Crown</em></h1>
+    <p class="tagline">The kingdom lies in ash. The crown was broken at dawn. You will reforge it &mdash; or burn what remains.</p>
+    <a href="#specs" class="btn btn-primary">Wishlist on Steam</a>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <h2 class="section-title reveal">Gameplay Features</h2>
+  <p class="section-sub reveal">Forge your legend across a fractured realm in a world where every choice carries weight.</p>
+  <div class="features-grid">
+
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4L6 18l6 4v14a4 4 0 004 4h16a4 4 0 004-4V22l6-4L24 4z" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <path d="M18 30l6-6 6 6" stroke="#d45a2e" stroke-width="2"/>
+          <circle cx="24" cy="20" r="3" fill="#ff7a3a" opacity=".6"/>
+        </svg>
+      </div>
+      <h3>Dynamic Karma System</h3>
+      <p>Your decisions ripple through the realm, shifting allegiances, spawning allies, and birthing nightmares. Mercy and ruthlessness each carry their own price. The world remembers.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 38V22l10-16 10 16v16" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <rect x="20" y="28" width="8" height="10" rx="1" stroke="#d45a2e" stroke-width="1.5"/>
+          <path d="M10 22h28" stroke="#8a7332" stroke-width="1.5"/>
+          <circle cx="24" cy="16" r="2" fill="#ff7a3a" opacity=".5"/>
+        </svg>
+      </div>
+      <h3>Siege Crafting</h3>
+      <p>Build and upgrade fortified settlements that serve as bases, trade hubs, and safe havens. Defend them against wave-based assaults using deployable traps and hired mercenaries.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 6l2 8h8l-6.5 5 2.5 8L24 22l-7.2 5 2.5-8L14 14h8l2-8z" stroke="#d45a2e" stroke-width="2" fill="none"/>
+          <path d="M24 22v14" stroke="#c9a84c" stroke-width="2"/>
+          <path d="M18 32l12-6" stroke="#8a7332" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Branching Quest Lines</h3>
+      <p>Navigate 12 major story arcs and dozens of faction quests. With six distinct endings shaped by your path, no two playthroughs tell the same tale.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="16" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <circle cx="24" cy="24" r="8" stroke="#d45a2e" stroke-width="1.5" fill="none"/>
+          <path d="M24 8v8M24 32v8M8 24h8M32 24h8" stroke="#8a7332" stroke-width="1"/>
+          <circle cx="24" cy="24" r="3" fill="#ff7a3a" opacity=".7"/>
+        </svg>
+      </div>
+      <h3>Ember Magic</h3>
+      <p>Arcane combat powered by an original rune system. Weave elemental sigils into spells, chain combos, and risk overcharge penalties when pushing beyond your limits.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lore -->
+<section class="lore" id="lore">
+  <div class="lore-inner">
+    <div class="lore-text reveal">
+      <h2>The Ashen Throne Awaits</h2>
+      <div class="flame-divider" style="margin:1rem 0"></div>
+      <p>A thousand years ago, the Six Sovereigns bound their souls to the Ember Crown, forging a dynasty that endured through every storm. When the Usurper King breached the Sanctum of Cinders and shattered the crown into seven shards, the land was rent asunder.</p>
+      <p>Now the embers of the old kingdoms smolder beneath ash-choked skies. Warlords claim the ruins. Heretics preach the coming of the Cinderborn — a figure whispered about in tavern tales and court prophecies alike. Legends say one who gathers all seven shards can either restore the throne or unleash a fire that will cleanse the world entirely.</p>
+      <p>You are that figure. Whether savior or destroyer is yours to choose.</p>
+    </div>
+    <div class="lore-art reveal">
+      <div class="crown-container">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#ff7a3a" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9a84c"/>
+              <stop offset="100%" stop-color="#8a7332"/>
+            </linearGradient>
+            <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff7a3a"/>
+              <stop offset="100%" stop-color="#d45a2e"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="90" fill="url(#glow)"/>
+          <!-- Crown base -->
+          <path d="M40 130 L55 85 L70 110 L85 70 L100 105 L115 65 L130 110 L145 85 L160 130 Z" fill="url(#gold)" stroke="#a08835" stroke-width="1.5"/>
+          <!-- Crown band -->
+          <rect x="38" y="130" width="124" height="16" rx="3" fill="url(#gold)" stroke="#a08835" stroke-width="1"/>
+          <!-- Inner gems -->
+          <circle cx="70" cy="138" r="4" fill="#8b1a1a" stroke="#a08835" stroke-width="1"/>
+          <circle cx="100" cy="138" r="5" fill="url(#ember)" stroke="#a08835" stroke-width="1.5"/>
+          <circle cx="130" cy="138" r="4" fill="#8b1a1a" stroke="#a08835" stroke-width="1"/>
+          <!-- Broken shard floating -->
+          <path d="M155 55 L165 35 L175 50 L160 60 Z" fill="url(#ember)" opacity=".8"/>
+          <path d="M160 60 L165 35 L170 45 Z" fill="#ff7a3a" opacity=".5"/>
+          <!-- Crack lines on crown -->
+          <path d="M85 70 L90 90 L80 100" stroke="#ff7a3a" stroke-width="1" fill="none" opacity=".6"/>
+          <path d="M115 65 L110 85 L120 95" stroke="#ff7a3a" stroke-width="1" fill="none" opacity=".6"/>
+          <!-- Sparkles -->
+          <circle cx="50" cy="50" r="1.5" fill="#ff7a3a" opacity=".7"><animate attributeName="opacity" values=".7;.2;.7" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="150" cy="40" r="1" fill="#c9a84c" opacity=".5"><animate attributeName="opacity" values=".5;.1;.5" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="120" cy="25" r="1.5" fill="#ff7a3a" opacity=".6"><animate attributeName="opacity" values=".6;.15;.6" dur="2.5s" repeatCount="indefinite"/></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="section-title reveal">Frequently Asked Questions</h2>
+  <p class="section-sub reveal">Quick answers before you step into the ashes.</p>
+  <div class="faq reveal">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>What platforms will Emberfall release on?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a"><p>Emberfall launches exclusively on PC via Steam and GOG on Early Access, with full-release plans expanding to consoles within the first year of launch.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>Is there multiplayer or co-op?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a"><p>The core campaign is single-player only. An optional asynchronous multiplayer element lets players leave ghostly warnings and echoes in others' worlds, adding atmosphere without breaking immersion.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>How deep is character customization?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a"><p>Very deep. There are eight origins, twenty-four skill trees, customizable appearance sliders, voice options, and over two hundred equipable gear pieces with unique modifiers. You can be anything from a heavily armored rune knight to a nimble spell-weaver rogue.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>Will there be post-launch content?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a"><p>Yes. Three free story expansions and multiple cosmetic DLC packs are planned over the first eighteen months following full release, including new questlines tied to previously unexplored regions of the map.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>Is the game accessible for players with disabilities?</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="faq-a"><p>Accessibility is a core pillar. The game includes colorblind modes, text-to-speech subtitles, remappable controls, difficulty toggles, and a comprehensive color-blind and dyslexia-friendly font pack.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- System Requirements -->
+<section id="specs">
+  <h2 class="section-title reveal">System Requirements</h2>
+  <p class="section-sub reveal">Know thy battlefield before you enter it.</p>
+
+  <div class="spec-toggle reveal" role="tablist">
+    <button class="active" role="tab" aria-selected="true" onclick="showSpec('recommended',this)">Recommended Specs</button>
+    <button role="tab" aria-selected="false" onclick="showSpec('minimum',this)">Minimum Specs</button>
+  </div>
+
+  <div class="spec-group reveal" id="spec-container">
+    <!-- Recommended (default visible) -->
+    <div class="spec-card recommended" id="rec-card">
+      <div class="spec-card-header">Recommended Configuration</div>
+      <div class="spec-row"><span class="label">OS</span><span class="value">Windows 10 64-bit / Ubuntu 22.04 LTS</span></div>
+      <div class="spec-row"><span class="label">Processor</span><span class="value">AMD Ryzen 5 3600 · Intel Core i7-10700</span></div>
+      <div class="spec-row"><span class="label">Memory</span><span class="value">16 GB DDR4</span></div>
+      <div class="spec-row"><span class="label">Graphics</span><span class="value">AMD RX 6700 XT · NVIDIA RTX 3070</span></div>
+      <div class="spec-row"><span class="label">DirectX</span><span class="value">Version 12</span></div>
+      <div class="spec-row"><span class="label">Storage</span><span class="value">80 GB available SSD space</span></div>
+      <div class="spec-row"><span class="label">Sound</span><span class="value">DirectX-compatible with surround support</span></div>
+    </div>
+
+    <!-- Minimum -->
+    <div class="spec-card spec-hidden" id="min-card">
+      <div class="spec-card-header">Minimum Configuration</div>
+      <div class="spec-row"><span class="label">OS</span><span class="value">Windows 10 64-bit</span></div>
+      <div class="spec-row"><span class="label">Processor</span><span class="value">AMD Ryzen 3 3300X · Intel Core i5-9400</span></div>
+      <div class="spec-row"><span class="label">Memory</span><span class="value">8 GB DDR4</span></div>
+      <div class="spec-row"><span class="label">Graphics</span><span class="value">AMD RX 5500 XT · NVIDIA GTX 1650</span></div>
+      <div class="spec-row"><span class="label">DirectX</span><span class="value">Version 12</span></div>
+      <div class="spec-row"><span class="label">Storage</span><span class="value">80 GB available HDD space</span></div>
+      <div class="spec-row"><span class="label">Sound</span><span class="value">DirectX-compatible</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">EMBERFALL</div>
+  <div class="flame-divider" style="margin:1rem auto"></div>
+  <div class="footer-links">
+    <span><a href="#">Press Kit</a></span>
+    <span><a href="#">Community</a></span>
+    <span><a href="#">Support</a></span>
+    <span><a href="#">Privacy Policy</a></span>
+  </div>
+  <p>&copy; 2027 Emberfall Studios. All rights reserved. "Emberfall: Chronicles of the Shattered Crown" is a fictional work created for demonstration purposes.</p>
+</footer>
+
+<script>
+// ── Ember Particle Canvas ──
+(function(){
+  const canvas=document.getElementById('ember-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+
+  function resize(){
+    W=canvas.width=canvas.offsetWidth;
+    H=canvas.height=canvas.offsetHeight;
+  }
+  window.addEventListener('resize',resize);
+  resize();
+
+  const MAX=80;
+  function spawn(){
+    return{
+      x:Math.random()*W,
+      y:H+10,
+      size:Math.random()*3+1,
+      speed:Math.random()*.6+.2,
+      drift:(Math.random()-.5)*.4,
+      life:1,
+      decay:Math.random()*.005+.003,
+      hue:Math.random()*30+10 // warm orange-red
+    };
+  }
+  for(let i=0;i<MAX;i++){
+    const p=spawn();
+    p.y=Math.random()*H;
+    p.life=Math.random();
+    particles.push(p);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      p.x+=p.drift+Math.sin(Date.now()*.001+i)*.15;
+      p.y-=p.speed;
+      p.life-=p.decay;
+      if(p.life<=0||p.y<-20){
+        particles[i]=spawn();
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha=p.life*.7;
+      ctx.fillStyle=`hsla(${p.hue},90%,55%,${p.life})`;
+      ctx.shadowColor=`hsla(${p.hue},90%,60%,${p.life*.5})`;
+      ctx.shadowBlur=8;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── Spec Toggle ──
+function showSpec(set,btn){
+  document.querySelectorAll('.spec-toggle button').forEach(b=>{
+    b.classList.remove('active');b.setAttribute('aria-selected','false');
+  });
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+
+  const rec=document.getElementById('rec-card');
+  const min=document.getElementById('min-card');
+  if(set==='recommended'){
+    rec.classList.remove('spec-hidden');
+    min.classList.add('spec-hidden');
+  }else{
+    rec.classList.add('spec-hidden');
+    min.classList.remove('spec-hidden');
+  }
+}
+
+// ── FAQ Accordion ──
+function toggleFaq(btn){
+  const answer=btn.nextElementSibling;
+  const expanded=btn.getAttribute('aria-expanded')==='true';
+  // Close all others
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.setAttribute('aria-expanded','false');
+    q.nextElementSibling.classList.remove('open');
+  });
+  if(!expanded){
+    btn.setAttribute('aria-expanded','true');
+    answer.classList.add('open');
+  }
+}
+
+// ── Scroll Reveal ──
+(function(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+</script>
+</body>
+</html>
