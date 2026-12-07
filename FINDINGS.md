@@ -87,6 +87,16 @@ for budget; one cross-family frontier model was skipped.
    reliability at 65k is 1/1 so far — replication pending. Note: a
    host-sleep gap inflated wall time; active time was reconstructed from
    transcript timestamps.
+   **Replications (2026-12-07, 2 more guarded runs at 65k):** zero
+   compaction crashes in all three 65k runs — the crash mode is gone.
+   Quality: 2/3 perfect deliverables (run 1 and pass 2 both precision 100;
+   pass 2 was killed at the 30-min cap *after* completing and validating its
+   output). Pass 1 timed out with no output. **Within-budget completion:
+   1/3.** Headroom converted the failure mode from crashes/loops into a
+   pure time-budget problem: at ~39 tok/s with speculative decoding off,
+   some runs converge inside 30 min and some don't. The remaining levers
+   are decode speed (MTP — currently crashes on enable, undiagnosed) or a
+   larger time budget, not more context.
 
 ## The scores (with noise framing)
 
@@ -103,8 +113,9 @@ for budget; one cross-family frontier model was skipped.
 **How to read this table:** the 24–30 spread on the page task is within
 single-run + reviewer noise for adjacent models — do not rank on it. The
 signal columns are: Extract pass/fail (categorical), the 98s (a specific
-discipline slip: both max#xhigh models made the *same* gratuitous out-of-scope
-edit), and wall-clock/tokens (large, real spreads). Debugging saturated:
+discipline slip: the same gratuitous out-of-scope edit appeared in three
+models — both cloud max#xhigh runs and bonsai's 65k pass 2), and
+wall-clock/tokens (large, real spreads). Debugging saturated:
 it detected discipline and speed, not capability differences.
 
 ## What this run can NOT tell you
@@ -113,11 +124,13 @@ it detected discipline and speed, not capability differences.
 - Whether the page-task ordering replicates (re-run n≥3 to find out).
 - Anything about the trimmed/skipped models.
 - Whether bonsai's extraction failure is fixable with more context headroom:
-  **partially answered** — flash attention enabled 65k ctx at q4_0 KV, and
-  one guarded run there scored precision 100 with a single survived
-  compaction (finding 7). Reliability at 65k is 1/1, unreplicated; the 55k
-  guarded reliability remains 1/3. Keep cloud escalation for long-horizon
-  work until replications land.
+  **answered in part, replicated** — flash attention enabled 65k ctx at q4_0
+  KV; across 3 guarded runs there, zero crashes, 2/3 perfect deliverables,
+  but only 1/3 self-terminated inside the 30-min budget (finding 7). The
+  binding constraint is now decode time, not context. The 55k guarded
+  reliability remains 1/3. Keep cloud escalation for long-horizon work;
+  the untested levers are MTP decode speed (crashes on enable, undiagnosed)
+  and larger time budgets.
 
 ## Fairness disclosures
 
