@@ -55,7 +55,10 @@ for budget; one cross-family frontier model was skipped.
    Genuinely weak models (old 3B/8B generations) sit on providers requiring
    separate keys. Free-tier usage limits also censored several probe runs
    mid-task — infrastructure censorship must be distinguished from capability
-   failure before scoring (recorded as CENSORED, not failed).
+   failure before scoring (recorded as CENSORED, not failed). The free-tier
+   allowance proved effectively **daily** (a scheduled retry after the first
+   error's 3.5 h window hit a 429 with ~23.8 h retry-after), so free-tier
+   cells may need day-spaced scheduling to complete.
 7. **Prompt-level guardrails converted a triple failure into a perfect solve.**
    Same model, task, server, and context — the only variable was the agent
    prompt. Bare default-agent T03 runs: ≈31/100 (crash), DNF, DNF. With the

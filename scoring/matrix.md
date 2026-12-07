@@ -1,6 +1,6 @@
 # Model × Task comparison matrix
 
-Suite completed 2026-12-06. 7 models × 3 tasks = 21 runs (deepseek-v4-pro skipped at final gate; qwen3.8-flash#low and qwen4-max#high trimmed at pilot gate), plus a free-tier addition (subq-savant-1.4: T01/T02 complete, T03 censored by usage limit, retry scheduled). Scores: task 01 /30 (rubric), task 02 /100 (weighted rubric), task 03 /100 (weighted rubric incl. private exactness grader). Wall-clock and tokens are sums over the 3 runs; tokens = output + reasoning.
+Suite completed 2026-12-06. 7 models × 3 tasks = 21 runs (deepseek-v4-pro skipped at final gate; qwen3.8-flash#low and qwen4-max#high trimmed at pilot gate), plus a free-tier addition (subq-savant-1.4: T01/T02 complete, T03 censored twice by the free tier's effectively-daily usage limit). Scores: task 01 /30 (rubric), task 02 /100 (weighted rubric), task 03 /100 (weighted rubric incl. private exactness grader). Wall-clock and tokens are sums over the 3 runs; tokens = output + reasoning.
 
 **Interpretation first:** see [FINDINGS.md](../FINDINGS.md) — adjacent page scores (24–30) are within n=1 noise; the signal is in categorical failures, discipline slips, and speed/cost spreads.
 
@@ -13,7 +13,7 @@ Suite completed 2026-12-06. 7 models × 3 tasks = 21 runs (deepseek-v4-pro skipp
 | qwen3.8-max-xhigh | 28 | 98 | 100 | 1,922.9 s | 83,990 | Top-tier design; 320px toggle overflow + SMIL/reduced-motion + JS-off nav gaps; gratuitous money.js edit |
 | qwen4-max-xhigh | 30 | 98 | 100 | 775.5 s | 105,518 | Flawless 8-interaction page; same gratuitous money.js edit |
 | deepseek-v4.1-flash | 30 | 100 | 100 | 882.7 s | 107,810 | Suite surprise: flagship-grade page, fastest debug solve (19 s) and fastest perfect extraction (41 s); slowest T01 |
-| subq-savant-1.4 (free tier) | 29 | 100 | pending* | 978.0 s (2 runs) | 71,565 (2 runs) | Misleading name: strong reasoning model, not a 1.4B. T03 censored by free-tier 429 (retry scheduled); no-cache-write serving profile |
+| subq-savant-1.4 (free tier) | 29 | 100 | pending* | 978.0 s (2 runs) | 71,565 (2 runs) | Misleading name: strong reasoning model, not a 1.4B. T03 censored by free-tier 429 twice — allowance is effectively daily (reset ~Dec 8 00:14 UTC); no-cache-write serving profile |
 | bonsai-27b + extract guardrails | — | — | **100** (T03 only) | 1,653.6 s (T03) | 47,630 (T03) | Experiment cell: same model/server/ctx as the failed bare runs; agent prompt is the only variable. Self-terminated, validator run, 2 compactions survived via persistent parser script |
 
 ## Bonsai placement verdict
