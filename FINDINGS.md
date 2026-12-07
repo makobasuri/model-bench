@@ -3,7 +3,7 @@
 Read this as a **case study in interpretation**, not a leaderboard. Every cell
 is n=1. The close scores are mostly noise; the categorical and operational
 differences are the findings that transfer. Full data: `scoring/matrix.md`;
-per-run evidence: `results/` on the `run/<label>` branches.
+per-run evidence: `results/<task>/<label>/` in this repo (on `main`).
 
 ## The lineup
 
@@ -151,9 +151,9 @@ it detected discipline and speed, not capability differences.
 
 ## Reproducing / extending
 
-See README.md: edit `models.json`, run the three tasks per model on
-`run/<label>` branches, score with the shipped checkers/graders, and apply the
-signal-vs-noise guide before drawing conclusions. If your models all saturate
-task 02, harden the bug set; if they all saturate task 03, lengthen the log or
-tighten the schema — saturation is information about your lineup, not a bug
-in the harness.
+See README.md: edit `models.json`, run the three tasks per model on a fresh
+label and commit results directly to `main`, score with the shipped
+checkers/graders, and apply the signal-vs-noise guide before drawing
+conclusions. If your models all saturate task 02, harden the bug set; if
+they all saturate task 03, lengthen the log or tighten the schema —
+saturation is information about your lineup, not a bug in the harness.

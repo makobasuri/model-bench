@@ -5,7 +5,8 @@
 //   results/runs.jsonl            timing, tokens, exit status (consolidated on main)
 //   results/<task>/<label>/scorecard.md   scores — read from the working tree if
 //                                 present, otherwise from the run/* branch that
-//                                 carries them (no checkout needed).
+//                                 carries them (no checkout needed; legacy fallback
+//                                 — scorecards now ship on main under results/).
 //
 // Usage:
 //   node runner/report.mjs [--task 01|02|03]
@@ -40,7 +41,7 @@ const logPath = path.join(ROOT, 'results', 'runs.jsonl');
 if (!existsSync(logPath)) { console.error('No results/runs.jsonl found.'); process.exit(1); }
 const runs = readFileSync(logPath, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
 
-// ---- index scorecards across run branches ----------------------------------
+// ---- index scorecards across run branches (legacy fallback) ------------------
 // path -> ref. Working-tree files win over branch copies.
 const scorecardRef = new Map();
 let refs = [];

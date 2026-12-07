@@ -48,21 +48,15 @@ and fill it in. End the rubric section with a `**Total: X / Y**` line —
 the report generator parses exactly that line. A run that produced no
 deliverable gets an experiment record instead (no Total line → shown as DNF).
 
-**3. Commit results to a run branch** (keeps `main` shareable — see
-[Results workflow](#results-workflow-per-model-branches)):
+**3. Commit results.** Each label's artifacts go directly on `main`:
 
 ```bash
-git checkout -b run/<label> main
 git add results/<task>/<label> results/runs.jsonl
 git commit -m "Results: <label>"
-git checkout main
-# bring the new log entries onto main (sequential runs: the branch log is a superset)
-git checkout run/<label> -- results/runs.jsonl
-git commit -m "Log: <label>"
 ```
 
 `results/runs.jsonl` on `main` is the consolidated ledger the report reads;
-keep it current as runs complete.
+keep it current as runs complete. Use a fresh label for repeats (`<name>-r2`, …).
 
 **4. Display the data.** Regenerate the full comparison report at any time:
 
@@ -73,15 +67,15 @@ node runner/report.mjs > report.md    # keep a copy
 ```
 
 The report merges `results/runs.jsonl` (wall time, tokens, exit status) with
-every scorecard it can find — working tree first, then any `run/*` branch
-(local or remote-tracking), so no checkout is needed. Output: per-task
-tables sorted by wall time, plus per-model token totals. `—` = unscored,
-`DNF` = no deliverable. Wall times are as recorded by the runner (they
-include any host sleep; scorecards note corrections).
+every scorecard it can find under `results/` in the working tree (legacy
+`run/*` branches are also scanned if present, but everything now ships on
+`main`). Output: per-task tables sorted by wall time, plus per-model token
+totals. `—` = unscored, `DNF` = no deliverable. Wall times are as recorded
+by the runner (they include any host sleep; scorecards note corrections).
 
-To inspect what a model actually produced: `git diff main..run/<label>`.
-The worked example's data ships on this repo's `run/*` branches — a fresh
-clone plus `node runner/report.mjs` reproduces its tables.
+Browse `results/<task>/<label>/` directly to inspect what a model produced.
+The worked example's data lives in `results/` on `main` — a fresh clone plus
+`node runner/report.mjs` reproduces its tables.
 
 ## What each task actually discriminates
 
@@ -163,20 +157,11 @@ Set `limit.context` to the `n_ctx` the server actually reports, and give
 reserve causes `compaction.failed` crashes on long runs — see FINDINGS.md).
 Then run with `--model local/my-model`.
 
-## Results workflow (per-model branches)
+## Results workflow
 
-`main` holds only the benchmark project. Each model's results are committed
-to their own branch, keeping `main` clean for sharing:
-
-```bash
-git checkout -b run/<label> main
-node runner/run.mjs --task 01 --model <id> --label <label>   # repeat per task
-# score the runs (see Scoring), then:
-git add results/<task>/<label> && git commit -m "Results: <label>"
-git checkout main
-```
-
-Review everything one model produced with `git diff main..run/<label>`.
+Run dirs `results/<task>/<label>/` are committed directly to `main`; each
+repeat gets a fresh label (`<name>-r2`, …). Review everything a model
+produced by browsing its run dirs or `git log -- results/<task>/<label>`.
 Raw transcripts (`opencode-output.json`, `opencode-stderr.log`) are
 gitignored because they contain local absolute paths.
 
@@ -215,6 +200,6 @@ model-bench/
 ├── tasks/               # 01-landing-page, 02-debugging, 03-extraction
 ├── runner/run.mjs       # run executor (timing + token logging)
 ├── runner/report.mjs    # regenerate comparison tables from recorded data
-├── results/             # per-run artifacts (committed on run/<label> branches)
+├── results/             # per-run artifacts in results/<task>/<label>/, committed on main
 └── scoring/             # scorecard template + comparison matrix
 ```
