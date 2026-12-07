@@ -78,6 +78,15 @@ for budget; one cross-family frontier model was skipped.
    separately, externalize working state to files, keep iteration brakes and
    cloud escalation for long-horizon work, and treat summary-length limits
    and wall-clock budgets as first-class failure modes.
+   **Headroom follow-up (2026-12-07):** flash attention freed enough VRAM for
+   65k ctx at q4_0 KV (compaction trigger ~46k, above the task's transcript
+   peak). Under that config the guarded run scored **precision 100/100
+   (90/100 rubric — validator read but not executed)**, survived its single
+   compaction without looping, and self-terminated in ~25 min active
+   (~39 tok/s decode vs ~29 at 55k). The headroom hypothesis is supported;
+   reliability at 65k is 1/1 so far — replication pending. Note: a
+   host-sleep gap inflated wall time; active time was reconstructed from
+   transcript timestamps.
 
 ## The scores (with noise framing)
 
@@ -104,10 +113,11 @@ it detected discipline and speed, not capability differences.
 - Whether the page-task ordering replicates (re-run n≥3 to find out).
 - Anything about the trimmed/skipped models.
 - Whether bonsai's extraction failure is fixable with more context headroom:
-  a larger-ctx + quantized-KV serving config was identified as the next
-  experiment but not run. Agent scaffolding enabled one perfect solve but
-  replicated at only **1/3** (finding 7) — dependability at this ctx is
-  unproven; keep cloud escalation for long-horizon work.
+  **partially answered** — flash attention enabled 65k ctx at q4_0 KV, and
+  one guarded run there scored precision 100 with a single survived
+  compaction (finding 7). Reliability at 65k is 1/1, unreplicated; the 55k
+  guarded reliability remains 1/3. Keep cloud escalation for long-horizon
+  work until replications land.
 
 ## Fairness disclosures
 
