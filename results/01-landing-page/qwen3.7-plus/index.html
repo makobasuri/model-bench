@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emberfall: Chronicles of the Shattered Crown</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ember: #e8530e;
+    --ember-glow: #ff7a2e;
+    --ember-deep: #a33a06;
+    --gold: #c9a84c;
+    --gold-dim: #8a7235;
+    --bg-dark: #0b0a0f;
+    --bg-card: #141219;
+    --bg-card-alt: #1a1722;
+    --text: #d8d4ce;
+    --text-dim: #8a857d;
+    --border: #2a2530;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 80%, #1a0e08 0%, #0b0a0f 70%);
+  }
+
+  .hero canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-crown {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(232, 83, 14, 0.35), 0 2px 8px rgba(0,0,0,0.8);
+    margin-bottom: 0.25em;
+  }
+
+  .hero h1 .accent {
+    color: var(--ember-glow);
+    display: block;
+    font-size: 0.45em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 0.3em;
+    font-weight: 400;
+    font-family: Georgia, serif;
+  }
+
+  .hero .tagline {
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    font-size: 1.05rem;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ember) 0%, var(--ember-deep) 100%);
+    border: 2px solid var(--ember-glow);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 0 24px rgba(232, 83, 14, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(232, 83, 14, 0.55), inset 0 1px 0 rgba(255,255,255,0.15);
+    background: linear-gradient(135deg, var(--ember-glow) 0%, var(--ember) 100%);
+  }
+
+  .cta-btn:active { transform: translateY(0); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: bob 2s ease-in-out infinite;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint svg { display: block; margin: 0.4rem auto 0; }
+
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── Sections ─────────────────────────────────────── */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    text-align: center;
+    color: #fff;
+    margin-bottom: 0.5em;
+    letter-spacing: 0.06em;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--ember);
+    margin: 0.6em auto 0;
+    border-radius: 2px;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  /* ── Features ─────────────────────────────────────── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--ember-deep);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.2rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 0.6em;
+    letter-spacing: 0.04em;
+  }
+
+  .feature-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  /* ── Lore ─────────────────────────────────────────── */
+  .lore-section {
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 14, 8, 0.4) 50%, transparent 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 1.5rem;
+  }
+
+  .lore-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .lore-inner .ornament {
+    display: block;
+    margin: 0 auto 1.5rem;
+    color: var(--ember-deep);
+    font-size: 1.6rem;
+    letter-spacing: 0.5em;
+  }
+
+  .lore-inner p {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 1.2em;
+  }
+
+  .lore-inner p:last-child { margin-bottom: 0; }
+
+  .lore-inner .attribution {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  /* ── System Requirements ──────────────────────────── */
+  .specs-section { padding-bottom: 4rem; }
+
+  .specs-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .specs-toggle button {
+    padding: 0.75rem 2rem;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .specs-toggle button:first-child { border-radius: 4px 0 0 4px; }
+  .specs-toggle button:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+
+  .specs-toggle button.active {
+    background: var(--ember-deep);
+    border-color: var(--ember);
+    color: #fff;
+  }
+
+  .specs-toggle button:hover:not(.active) {
+    border-color: var(--ember-deep);
+    color: var(--text);
+  }
+
+  .specs-table-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .specs-table th {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    width: 30%;
+    background: var(--bg-card);
+  }
+
+  .specs-table td {
+    color: var(--text);
+    background: var(--bg-card-alt);
+  }
+
+  .specs-table tr:last-child th,
+  .specs-table tr:last-child td { border-bottom: none; }
+
+  .specs-table tr:hover td { background: #1f1b28; }
+
+  .spec-hidden { display: none; }
+
+  /* ── Footer ───────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    background: #08070c;
+  }
+
+  footer .footer-logo {
+    display: block;
+    margin: 0 auto 1rem;
+    color: var(--ember-deep);
+  }
+
+  footer p { margin-bottom: 0.4em; }
+
+  footer a {
+    color: var(--gold-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--gold); }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Responsive ───────────────────────────────────── */
+  @media (max-width: 600px) {
+    section { padding: 3.5rem 1rem; }
+    .features-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .feature-card { padding: 1.5rem 1.2rem; }
+    .specs-table th, .specs-table td { padding: 0.75rem 0.8rem; font-size: 0.85rem; }
+    .specs-toggle button { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+    .lore-section { padding: 3.5rem 1rem; }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 1.9rem; }
+    .hero h1 .accent { font-size: 0.5em; }
+    .cta-btn { padding: 0.85rem 1.8rem; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero" id="hero">
+  <canvas id="ember-canvas"></canvas>
+  <div class="hero-content">
+    <!-- Crown SVG -->
+    <svg class="hero-crown" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 55 L20 25 L30 42 L40 15 L50 42 L60 25 L70 55 Z" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.8"/>
+      <path d="M10 55 L70 55 L66 65 L14 65 Z" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+      <circle cx="40" cy="15" r="3" fill="#e8530e" opacity="0.9"/>
+      <circle cx="20" cy="25" r="2" fill="#e8530e" opacity="0.6"/>
+      <circle cx="60" cy="25" r="2" fill="#e8530e" opacity="0.6"/>
+      <!-- Crack through the crown -->
+      <path d="M38 20 L42 32 L36 40 L43 50 L39 58" stroke="#e8530e" stroke-width="1.5" fill="none" opacity="0.7" stroke-linecap="round"/>
+    </svg>
+
+    <h1>
+      Emberfall
+      <span class="accent">Chronicles of the Shattered Crown</span>
+    </h1>
+    <p class="tagline">The realm is broken. The crown is scattered. Only through fire can it be reforged — or consumed entirely.</p>
+    <a href="#features" class="cta-btn">Begin Your Descent</a>
+  </div>
+  <div class="scroll-hint">
+    Scroll
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M4 6 L8 10 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ═══════════════════ FEATURES ═══════════════════ -->
+<section id="features">
+  <h2 class="section-title">Forged in Fire</h2>
+  <p class="section-subtitle">Four pillars of a shattered world</p>
+
+  <div class="features-grid">
+    <!-- Feature 1: Combat -->
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 56 56" fill="none">
+        <path d="M28 6 L32 24 L28 28 L24 24 Z" stroke="#e8530e" stroke-width="1.5" fill="rgba(232,83,14,0.1)"/>
+        <path d="M28 28 L28 48" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 32 L36 32" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="28" cy="50" r="2" fill="#c9a84c"/>
+      </svg>
+      <h3>Tactical Ember Combat</h3>
+      <p>Chain visceral melee strikes with destructive ember magic. Every swing leaves scorched earth — and every enemy remembers the burn.</p>
+    </div>
+
+    <!-- Feature 2: World -->
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="28" r="20" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M12 30 Q20 18 28 28 Q36 38 44 26" stroke="#e8530e" stroke-width="1.5" fill="none"/>
+        <circle cx="20" cy="22" r="2" fill="#c9a84c" opacity="0.6"/>
+        <circle cx="36" cy="34" r="2" fill="#c9a84c" opacity="0.6"/>
+        <circle cx="28" cy="16" r="1.5" fill="#e8530e" opacity="0.8"/>
+      </svg>
+      <h3>The Shattered Expanse</h3>
+      <p>Explore a fractured continent of floating ruins, molten valleys, and forgotten sanctuaries. The world itself is crumbling — tread carefully.</p>
+    </div>
+
+    <!-- Feature 3: Characters -->
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="18" r="8" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M14 48 Q14 32 28 32 Q42 32 42 48" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M24 16 L28 12 L32 16" stroke="#e8530e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h3>Oathbound Companions</h3>
+      <p>Recruit fallen knights, rogue pyromancers, and spectral wardens. Their loyalty is earned through choices — and betrayal cuts deeper than any blade.</p>
+    </div>
+
+    <!-- Feature 4: Crown -->
+    <div class="feature-card">
+      <svg class="feature-icon" viewBox="0 0 56 56" fill="none">
+        <path d="M12 36 L18 18 L28 28 L38 18 L44 36 Z" stroke="#e8530e" stroke-width="1.5" fill="rgba(232,83,14,0.08)"/>
+        <path d="M12 36 L44 36 L42 42 L14 42 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M26 22 L30 30 L24 34 L32 38" stroke="#e8530e" stroke-width="1" fill="none" opacity="0.6" stroke-linecap="round"/>
+      </svg>
+      <h3>Reforging the Crown</h3>
+      <p>Collect the seven shards of the Shattered Crown. Each piece demands a sacrifice. How you reforge it determines the fate of every living soul in Emberfall.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LORE ═══════════════════ -->
+<div class="lore-section" id="lore">
+  <div class="lore-inner">
+    <h2 class="section-title">The World of Emberfall</h2>
+    <span class="ornament">◆ ◆ ◆</span>
+    <p>A thousand years ago, the Crown of Embers held the world together — a pact between mortal kings and the fire that sleeps beneath the earth. When the last sovereign broke it rather than surrender its power, the continent tore itself apart.</p>
+    <p>Now the shards call out across the ruins. Volcanic storms rage without end. The dead walk the Ashenmarch, and something older than the crown stirs in the deep. You are no hero of prophecy — you are a survivor who stumbled into the flame. The question is not whether you will wield the crown, but whether anything will be left to rule.</p>
+    <p class="attribution">— From the journal of Vael the Unburnt, Third Age, Year of Cinders</p>
+  </div>
+</div>
+
+<!-- ═══════════════════ SYSTEM REQUIREMENTS ═══════════════════ -->
+<section class="specs-section" id="specs">
+  <h2 class="section-title">System Requirements</h2>
+  <p class="section-subtitle">Prepare your forge before descent</p>
+
+  <div class="specs-toggle">
+    <button class="active" data-spec="min" onclick="toggleSpecs('min')">Minimum</button>
+    <button data-spec="rec" onclick="toggleSpecs('rec')">Recommended</button>
+  </div>
+
+  <div class="specs-table-wrap">
+    <table class="specs-table">
+      <tbody>
+        <tr>
+          <th>OS</th>
+          <td id="spec-os">Windows 10 64-bit (v1909+)</td>
+        </tr>
+        <tr>
+          <th>CPU</th>
+          <td id="spec-cpu">Intel Core i5-8400 / AMD Ryzen 5 2600</td>
+        </tr>
+        <tr>
+          <th>GPU</th>
+          <td id="spec-gpu">NVIDIA GTX 1060 6GB / AMD RX 580</td>
+        </tr>
+        <tr>
+          <th>RAM</th>
+          <td id="spec-ram">8 GB</td>
+        </tr>
+        <tr>
+          <th>Storage</th>
+          <td id="spec-storage">45 GB available space (HDD)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <svg class="footer-logo" width="32" height="32" viewBox="0 0 80 80" fill="none">
+    <path d="M10 55 L20 25 L30 42 L40 15 L50 42 L60 25 L70 55 Z" stroke="#a33a06" stroke-width="2.5" fill="none"/>
+    <path d="M10 55 L70 55 L66 65 L14 65 Z" stroke="#a33a06" stroke-width="2.5" fill="none"/>
+  </svg>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#lore">Lore</a>
+    <a href="#specs">Requirements</a>
+  </div>
+  <p>&copy; 2026 Cinderforge Studios. All rights reserved.</p>
+  <p style="margin-top:0.5em; font-size:0.75rem;">Emberfall: Chronicles of the Shattered Crown is a fictional title. No actual product exists.</p>
+</footer>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+// ── Ember Particle Effect ──────────────────────────────
+(function() {
+  const canvas = document.getElementById('ember-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let w, h;
+  const MAX = 80;
+
+  function resize() {
+    const hero = document.getElementById('hero');
+    w = canvas.width = hero.offsetWidth;
+    h = canvas.height = hero.offsetHeight;
+  }
+
+  function createParticle() {
+    return {
+      x: Math.random() * w,
+      y: h + Math.random() * 40,
+      vx: (Math.random() - 0.5) * 0.8,
+      vy: -(0.4 + Math.random() * 1.2),
+      size: 1 + Math.random() * 2.5,
+      life: 0,
+      maxLife: 120 + Math.random() * 180,
+      hue: 15 + Math.random() * 25,
+      flicker: Math.random() * Math.PI * 2
+    };
+  }
+
+  function init() {
+    resize();
+    particles = [];
+    for (let i = 0; i < MAX; i++) {
+      const p = createParticle();
+      p.y = Math.random() * h;
+      p.life = Math.random() * p.maxLife;
+      particles.push(p);
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life++;
+      p.x += p.vx + Math.sin(p.life * 0.02 + p.flicker) * 0.3;
+      p.y += p.vy;
+      p.vy *= 0.999;
+
+      const progress = p.life / p.maxLife;
+      const alpha = progress < 0.1
+        ? progress / 0.1
+        : progress > 0.7
+          ? 1 - (progress - 0.7) / 0.3
+          : 1;
+
+      if (p.life >= p.maxLife || p.y < -20) {
+        particles[i] = createParticle();
+        continue;
+      }
+
+      const size = p.size * (1 - progress * 0.5);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 90%, ${55 + progress * 15}%, ${alpha * 0.7})`;
+      ctx.fill();
+
+      // Glow
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size * 3, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 90%, 50%, ${alpha * 0.08})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', resize);
+  init();
+  animate();
+})();
+
+// ── System Specs Toggle ────────────────────────────────
+const specsData = {
+  min: {
+    os: 'Windows 10 64-bit (v1909+)',
+    cpu: 'Intel Core i5-8400 / AMD Ryzen 5 2600',
+    gpu: 'NVIDIA GTX 1060 6GB / AMD RX 580',
+    ram: '8 GB',
+    storage: '45 GB available space (HDD)'
+  },
+  rec: {
+    os: 'Windows 11 64-bit (v22H2+)',
+    cpu: 'Intel Core i7-12700K / AMD Ryzen 7 5800X',
+    gpu: 'NVIDIA RTX 3070 / AMD RX 6800 XT',
+    ram: '16 GB',
+    storage: '45 GB available space (NVMe SSD)'
+  }
+};
+
+function toggleSpecs(type) {
+  const data = specsData[type];
+  document.getElementById('spec-os').textContent = data.os;
+  document.getElementById('spec-cpu').textContent = data.cpu;
+  document.getElementById('spec-gpu').textContent = data.gpu;
+  document.getElementById('spec-ram').textContent = data.ram;
+  document.getElementById('spec-storage').textContent = data.storage;
+
+  document.querySelectorAll('.specs-toggle button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.spec === type);
+  });
+}
+</script>
+
+</body>
+</html>
