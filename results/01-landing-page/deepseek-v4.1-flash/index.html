@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07050a">
+<title>Emberfall — Chronicles of the Shattered Crown</title>
+<meta name="description" content="Emberfall: Chronicles of the Shattered Crown — a dark fantasy RPG for PC. Nine kingdoms fell in a single night. The fire remembers.">
+<style>
+  /* ============================================================
+     EMBERFALL — Chronicles of the Shattered Crown
+     Single-file landing page. No external assets, fonts, or calls.
+     ============================================================ */
+
+  :root {
+    --ink: #07050a;
+    --ink-2: #0b0810;
+    --ink-3: #0f0b14;
+    --panel: #120d18;
+    --bone: #f3ebde;
+    --bone-soft: #d9cfc2;
+    --ash: #b3a7b4;
+    --muted: #8d8290;
+    --ember: #ff6a2a;
+    --ember-soft: #ff9a4d;
+    --gold: #e0ab5a;
+    --gold-deep: #b07a34;
+    --line: rgba(224, 171, 90, .16);
+    --line-soft: rgba(243, 235, 222, .08);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, Arial, sans-serif;
+    --max: 1200px;
+    --pad: clamp(1.15rem, 5vw, 4.5rem);
+    --header-h: 66px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 700px at 78% -8%, rgba(126, 48, 26, .16), transparent 62%),
+      radial-gradient(900px 800px at 8% 30%, rgba(52, 30, 74, .16), transparent 65%),
+      radial-gradient(1200px 900px at 50% 108%, rgba(160, 58, 24, .10), transparent 65%),
+      var(--ink);
+    color: var(--bone-soft);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input { font: inherit; }
+  ::selection { background: rgba(255, 106, 42, .38); color: #fff7ec; }
+
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: #07050a; }
+  ::-webkit-scrollbar-thumb {
+    background: #2c2333;
+    border: 3px solid #07050a;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #45364f; }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: .8rem 1.2rem;
+    background: var(--gold);
+    color: #1a0d05;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: top .2s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* Film grain — generated, no external texture */
+  .grain {
+    position: fixed;
+    inset: -40%;
+    z-index: 120;
+    pointer-events: none;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* ============================ HEADER ============================ */
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    padding: 14px 0;
+    transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(224, 171, 90, .28), transparent);
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .site-header.scrolled {
+    padding: 9px 0;
+    background: rgba(7, 5, 10, .9);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(16px) saturate(120%);
+    box-shadow: 0 18px 50px -20px rgba(0, 0, 0, .9);
+  }
+  .site-header.scrolled::after { opacity: 1; }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 44px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--bone);
+    font-family: var(--serif);
+    font-size: .96rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brand svg {
+    width: 27px;
+    height: 22px;
+    color: var(--gold);
+    flex: none;
+    filter: drop-shadow(0 0 8px rgba(224, 171, 90, .35));
+  }
+  .brand span { transform: translateY(1px); }
+  .brand:hover { color: #fff; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 34px);
+  }
+  .nav > a:not(.btn) {
+    position: relative;
+    padding: 6px 0;
+    color: var(--ash);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .25s ease;
+  }
+  .nav > a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ember), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .nav > a:not(.btn):hover { color: var(--bone); }
+  .nav > a:not(.btn):hover::after { transform: scaleX(1); }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--bone);
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--line-soft);
+    cursor: pointer;
+  }
+  .menu-glyph {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 18px;
+    height: 11px;
+  }
+  .menu-glyph span {
+    display: block;
+    height: 1px;
+    background: currentColor;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .menu-btn[aria-expanded="true"] .menu-glyph span:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded="true"] .menu-glyph span:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  /* ============================ BUTTONS ============================ */
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: 1rem 1.7rem;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--sans);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+
+  .btn-primary {
+    color: #1c0b03;
+    background: linear-gradient(135deg, #ffa559 0%, #ff6a2a 52%, #d33f10 100%);
+    box-shadow: 0 10px 34px -10px rgba(255, 106, 42, .55), inset 0 1px 0 rgba(255, 229, 195, .35);
+    clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 46px -10px rgba(255, 106, 42, .7), inset 0 1px 0 rgba(255, 229, 195, .45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 3px #fff2da,
+      0 10px 34px -10px rgba(255, 106, 42, .55);
+  }
+  .btn:disabled {
+    cursor: default;
+    opacity: .68;
+    transform: none;
+  }
+  .btn-primary svg { transition: transform .25s ease; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .btn-ghost {
+    color: var(--bone);
+    background: rgba(255, 255, 255, .02);
+    border: 1px solid rgba(224, 171, 90, .38);
+  }
+  .btn-ghost:hover {
+    background: rgba(224, 171, 90, .09);
+    border-color: rgba(224, 171, 90, .7);
+    transform: translateY(-2px);
+  }
+
+  .btn-small {
+    padding: .78rem 1.15rem;
+    font-size: .64rem;
+    letter-spacing: .14em;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+
+  /* ============================ HERO ============================ */
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: clamp(7.5rem, 15vh, 11rem) 0 clamp(4.5rem, 9vh, 7rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 46% at 50% 40%, rgba(255, 106, 42, .13), transparent 70%),
+      radial-gradient(ellipse 40% 38% at 84% 16%, rgba(88, 44, 112, .16), transparent 72%);
+    pointer-events: none;
+  }
+
+  #ember-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-terrain {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    width: 100%;
+    height: clamp(340px, 64vh, 780px);
+    pointer-events: none;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(7, 5, 10, .55) 0%, transparent 22%, transparent 64%, rgba(7, 5, 10, .9) 100%),
+      radial-gradient(ellipse 110% 80% at 50% 50%, transparent 55%, rgba(7, 5, 10, .55) 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-crown {
+    width: clamp(58px, 7.5vw, 86px);
+    height: auto;
+    margin-bottom: .9rem;
+    filter: drop-shadow(0 0 18px rgba(255, 138, 61, .5)) drop-shadow(0 0 60px rgba(255, 106, 42, .22));
+    animation: crownFloat 9s ease-in-out infinite;
+  }
+  .crown-shard { transform-box: fill-box; transform-origin: center; }
+  .crown-shard--l { animation: shardDrift 7s ease-in-out infinite; }
+  .crown-shard--r { animation: shardDrift 8.5s ease-in-out .8s infinite reverse; }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 1.1rem;
+    color: var(--gold);
+    font-size: clamp(.56rem, 1.2vw, .68rem);
+    font-weight: 600;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .eyebrow-line {
+    display: inline-block;
+    width: clamp(26px, 4vw, 48px);
+    height: 1px;
+    flex: none;
+    background: linear-gradient(90deg, transparent, rgba(224, 171, 90, .8));
+  }
+  .eyebrow-line:last-child { transform: scaleX(-1); }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.7rem, 12.4vw, 9rem);
+    line-height: .9;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    text-indent: .045em;
+    background: linear-gradient(180deg, #fff8ec 0%, #f0dcbc 42%, #d3a05c 72%, #96602b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 38px rgba(255, 90, 30, .22));
+    text-wrap: balance;
+  }
+
+  .hero-sub {
+    margin: 1.1rem 0 0;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: clamp(.72rem, 1.5vw, .98rem);
+    font-weight: 400;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    line-height: 1.7;
+    text-indent: .28em;
+    text-wrap: balance;
+  }
+
+  .hero-lede {
+    margin: 1.5rem 0 0;
+    color: var(--bone);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.08rem, 2.1vw, 1.4rem);
+    line-height: 1.5;
+    letter-spacing: .01em;
+  }
+
+  .hero-body {
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    color: var(--ash);
+    font-size: clamp(.88rem, 1.4vw, .98rem);
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: clamp(1.6rem, 3.5vh, 2.4rem);
+  }
+
+  .hero-meta {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(.56rem, 1.1vw, .66rem);
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .hero-meta .dot { color: var(--gold-deep); margin: 0 .5em; }
+
+  /* ============================ STATS BAND ============================ */
+
+  .stats-band {
+    position: relative;
+    z-index: 4;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .018), rgba(255, 255, 255, .005));
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+    padding: 1.35rem 1rem;
+    text-align: center;
+    border-left: 1px solid var(--line-soft);
+  }
+  .stat:first-child { border-left: 0; }
+  .stat dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.1;
+    color: var(--bone);
+  }
+  .stat dt {
+    color: var(--muted);
+    font-size: clamp(.52rem, 1vw, .6rem);
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  /* ============================ SECTION SCAFFOLD ============================ */
+
+  main { position: relative; z-index: 1; }
+
+  section { scroll-margin-top: 92px; }
+
+  .section {
+    position: relative;
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  .section-head {
+    max-width: 46rem;
+    margin: 0 auto clamp(2.6rem, 5vw, 3.8rem);
+    text-align: center;
+  }
+  .section-head .eyebrow { margin-bottom: .9rem; }
+  .section-head--left {
+    margin-inline: 0;
+    text-align: left;
+    max-width: 38rem;
+  }
+  .section-head--left .eyebrow { justify-content: flex-start; }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.95rem, 4.4vw, 3.35rem);
+    line-height: 1.12;
+    letter-spacing: -.005em;
+    color: var(--bone);
+    text-wrap: balance;
+  }
+  .section-title em {
+    font-style: italic;
+    background: linear-gradient(120deg, #f5d9a4, #e0ab5a 55%, #b87a34);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-lede {
+    max-width: 36rem;
+    margin: 1.1rem auto 0;
+    color: var(--ash);
+    font-size: clamp(.92rem, 1.5vw, 1.02rem);
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  .section-head--left .section-lede { margin-inline: 0; }
+
+  .reveal-init { will-change: opacity, transform; }
+
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity .85s cubic-bezier(.22, .61, .36, 1),
+      transform .85s cubic-bezier(.22, .61, .36, 1);
+    transition-delay: var(--d, 0s);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============================ FEATURES ============================ */
+
+  .features {
+    border-top: 1px solid transparent;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+
+  .feature-card:nth-child(1) { --d: .05s; }
+  .feature-card:nth-child(2) { --d: .12s; }
+  .feature-card:nth-child(3) { --d: .19s; }
+  .feature-card:nth-child(4) { --d: .26s; }
+
+  .feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .012) 48%, rgba(255, 255, 255, .004) 100%);
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+    transition: border-color .35s ease, transform .35s ease, background .35s ease;
+  }
+  .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 106, 42, .14), transparent 65%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+  }
+  .feature-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ember), var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s cubic-bezier(.22, .61, .36, 1);
+    pointer-events: none;
+  }
+  .feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(224, 171, 90, .32);
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, .018) 55%, rgba(255, 255, 255, .006) 100%);
+  }
+  .feature-card:hover::before,
+  .feature-card:focus-within::before { opacity: 1; }
+  .feature-card:hover::after,
+  .feature-card:focus-within::after { transform: scaleX(1); }
+
+  .feature-card > * { position: relative; z-index: 1; }
+
+  .card-num {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.25rem;
+    z-index: 0;
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: rgba(243, 235, 222, .055);
+    letter-spacing: .04em;
+    pointer-events: none;
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    background: radial-gradient(circle at 50% 35%, rgba(255, 106, 42, .18), rgba(255, 106, 42, .02) 70%);
+    border: 1px solid rgba(224, 171, 90, .22);
+    transition: color .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+  }
+  .card-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .feature-card:hover .card-icon {
+    color: var(--ember-soft);
+    border-color: rgba(255, 106, 42, .45);
+    box-shadow: 0 0 28px -6px rgba(255, 106, 42, .55), inset 0 0 18px -8px rgba(255, 106, 42, .6);
+    transform: translateY(-2px);
+  }
+
+  .feature-card h3 {
+    margin: 0 0 .7rem;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: .01em;
+    color: var(--bone);
+  }
+  .feature-card p {
+    margin: 0 0 1.5rem;
+    color: var(--ash);
+    font-size: .875rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  .card-rule {
+    display: block;
+    width: 32px;
+    height: 1px;
+    margin-top: auto;
+    background: linear-gradient(90deg, rgba(224, 171, 90, .8), transparent);
+  }
+
+  /* ============================ WORLD / LORE ============================ */
+
+  .world {
+    background:
+      radial-gradient(ellipse 70% 60% at 18% 20%, rgba(255, 106, 42, .06), transparent 65%),
+      radial-gradient(ellipse 55% 70% at 88% 80%, rgba(74, 38, 96, .14), transparent 70%),
+      var(--ink-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+
+  .lore-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(2.4rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .lore-copy .section-head { margin-bottom: 1.8rem; }
+
+  .lore-copy p {
+    margin: 0 0 1.15rem;
+    color: var(--ash);
+    font-size: clamp(.9rem, 1.4vw, .98rem);
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+  .lore-copy > p:first-of-type::first-letter {
+    float: left;
+    margin: .06em .12em 0 0;
+    font-family: var(--serif);
+    font-size: 3.4em;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(224, 171, 90, .3);
+  }
+  .lore-copy p strong {
+    color: var(--bone-soft);
+    font-weight: 600;
+  }
+
+  .lore-quote {
+    margin: 2rem 0 0;
+    padding: .2rem 0 .2rem 1.25rem;
+    border-left: 2px solid rgba(224, 171, 90, .55);
+  }
+  .lore-quote p {
+    margin: 0 0 .55rem;
+    color: var(--bone);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    line-height: 1.55;
+  }
+  .lore-quote cite {
+    display: block;
+    color: var(--gold);
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  .artifact {
+    position: relative;
+    margin: 0;
+    --d: .1s;
+    padding: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008));
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9), inset 0 0 70px -40px rgba(224, 171, 90, .35);
+  }
+  .artifact::before,
+  .artifact::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    border-color: rgba(224, 171, 90, .7);
+    border-style: solid;
+  }
+  .artifact::before {
+    top: 5px; left: 5px;
+    border-width: 1px 0 0 1px;
+  }
+  .artifact::after {
+    right: 5px; bottom: 5px;
+    border-width: 0 1px 1px 0;
+  }
+  .artifact-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(224, 171, 90, .1);
+    background: #06040a;
+  }
+  .artifact-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 42%, transparent 40%, rgba(7, 5, 10, .55) 100%);
+    pointer-events: none;
+  }
+  .lore-art { width: 100%; height: auto; }
+
+  .lore-ring {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: spin 120s linear infinite;
+  }
+  .lore-shard { transform-box: fill-box; transform-origin: center; }
+  .lore-shard--1 { animation: shardDrift 9s ease-in-out infinite; }
+  .lore-shard--2 { animation: shardDrift 11s ease-in-out 1.2s infinite reverse; }
+
+  .artifact-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: .9rem .35rem .2rem;
+    color: var(--muted);
+    font-size: .56rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .artifact-caption span:first-child { color: var(--gold); }
+
+  /* ============================ SYSTEM REQUIREMENTS ============================ */
+
+  .requirements {
+    background:
+      radial-gradient(ellipse 65% 55% at 82% 8%, rgba(126, 48, 26, .1), transparent 62%),
+      var(--ink);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .specs-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin-bottom: clamp(2rem, 4vw, 2.8rem);
+  }
+  .specs-head .section-head {
+    margin: 0;
+    max-width: 34rem;
+  }
+  .specs-head .section-lede { margin-left: 0; }
+
+  .spec-toggle {
+    display: inline-flex;
+    flex: none;
+    gap: 3px;
+    padding: 4px;
+    background: rgba(0, 0, 0, .35);
+    border: 1px solid var(--line);
+  }
+  .spec-toggle button {
+    appearance: none;
+    padding: .8rem 1.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--ash);
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .spec-toggle button:hover { color: var(--bone); }
+  .spec-toggle button[aria-pressed="true"] {
+    color: #1b0b04;
+    background: linear-gradient(135deg, #ffa559, #ff6a2a 60%, #d84212);
+    box-shadow: 0 6px 20px -8px rgba(255, 106, 42, .8);
+  }
+  .spec-toggle button:focus-visible { outline-offset: 2px; }
+
+  .specs-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .028), rgba(255, 255, 255, .006));
+    border: 1px solid var(--line);
+    box-shadow: 0 50px 100px -60px rgba(0, 0, 0, 1);
+  }
+
+  .specs-target {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .6rem 1.2rem;
+    padding: 1rem clamp(1.1rem, 3vw, 1.8rem);
+    border-bottom: 1px solid var(--line-soft);
+    background: rgba(0, 0, 0, .18);
+  }
+  .target-label {
+    color: var(--muted);
+    font-size: .58rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .target-stack {
+    font-family: var(--serif);
+    font-size: .95rem;
+    letter-spacing: .04em;
+    color: var(--gold);
+  }
+
+  .stack { display: grid; }
+  .stack > [data-for] {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity .3s ease,
+      transform .3s ease,
+      visibility 0s linear .3s;
+  }
+  [data-specs][data-profile="min"] [data-for="min"],
+  [data-specs][data-profile="rec"] [data-for="rec"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity .3s ease,
+      transform .3s ease,
+      visibility 0s;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: clamp(.85rem, 2vw, 1.15rem) clamp(1.1rem, 3vw, 1.8rem);
+    vertical-align: top;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .spec-table thead th {
+    width: 50%;
+    padding-top: .85rem;
+    padding-bottom: .85rem;
+    color: var(--bone);
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    background: rgba(0, 0, 0, .14);
+  }
+  .spec-table thead th:first-child {
+    width: 34%;
+    color: var(--muted);
+  }
+  .spec-table tbody tr {
+    transition: background .25s ease;
+  }
+  .spec-table tbody tr:hover { background: rgba(255, 255, 255, .022); }
+  .spec-table tbody tr:last-child th,
+  .spec-table tbody tr:last-child td { border-bottom: 0; }
+  .spec-table tbody th {
+    width: 34%;
+    font-weight: 400;
+  }
+  .row-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--bone-soft);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .row-label::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex: none;
+    background: var(--gold);
+    opacity: .75;
+    transform: rotate(45deg);
+  }
+  .spec-table td {
+    color: var(--ash);
+    font-size: clamp(.82rem, 1.25vw, .92rem);
+    line-height: 1.65;
+  }
+  .spec-table td .stack > [data-for] { line-height: 1.65; }
+
+  .specs-note {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    margin: 0;
+    padding: 1rem clamp(1.1rem, 3vw, 1.8rem) 1.15rem;
+    border-top: 1px solid var(--line-soft);
+    color: var(--muted);
+    font-size: .74rem;
+    line-height: 1.7;
+  }
+  .specs-note svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    margin-top: .2rem;
+    color: var(--ember);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ============================ FAQ ============================ */
+
+  .faq {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 106, 42, .05), transparent 65%),
+      var(--ink);
+  }
+  .faq-wrap {
+    max-width: 52rem;
+    margin-inline: auto;
+    border-top: 1px solid var(--line-soft);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .faq-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1.35rem .1rem;
+    border: 0;
+    background: transparent;
+    color: var(--bone-soft);
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.8vw, 1.14rem);
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: color .25s ease;
+  }
+  .faq-trigger:hover { color: #fff6e8; }
+  .faq-item.open .faq-trigger { color: var(--gold); }
+
+  .faq-icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--gold);
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .faq-icon::before {
+    width: 15px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .faq-icon::after {
+    width: 1px;
+    height: 15px;
+    transform: translate(-50%, -50%);
+  }
+  .faq-item.open .faq-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .38s cubic-bezier(.22, .61, .36, 1);
+  }
+  .faq-panel-inner {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear .38s;
+  }
+  .faq-panel p {
+    max-width: 44rem;
+    margin: 0;
+    padding: 0 .1rem 1.4rem;
+    color: var(--ash);
+    font-size: .9rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+  .faq-item.open .faq-panel-inner {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* ============================ FOOTER ============================ */
+
+  .site-footer {
+    position: relative;
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 106, 42, .07), transparent 60%),
+      #050308;
+    border-top: 1px solid var(--line-soft);
+  }
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 50%;
+    width: min(560px, 80%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(224, 171, 90, .55), transparent);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.55fr .8fr .9fr 1.45fr;
+    gap: clamp(2rem, 4vw, 3.6rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .footer-brand .brand { margin-bottom: 1.1rem; }
+  .footer-brand p {
+    max-width: 21rem;
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .6rem .85rem .6rem .6rem;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, .02);
+  }
+  .rating-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border: 1px solid rgba(243, 235, 222, .35);
+    color: var(--bone);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: .05em;
+  }
+  .rating-copy {
+    color: var(--bone-soft);
+    font-size: .55rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+  .rating-copy small {
+    display: block;
+    color: var(--muted);
+    font-size: .5rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+  }
+
+  .footer-col h3 {
+    margin: 0 0 1.1rem;
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .footer-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-col li { margin-bottom: .55rem; }
+  .footer-col a {
+    color: var(--ash);
+    font-size: .82rem;
+    text-decoration: none;
+    transition: color .2s ease, padding-left .2s ease;
+  }
+  .footer-col a:hover {
+    color: var(--bone);
+    padding-left: 4px;
+  }
+  .plain-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem;
+    color: var(--ash);
+    font-size: .8rem;
+  }
+  .plain-list li span {
+    flex: none;
+    color: var(--muted);
+    font-size: .48rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border: 1px solid var(--line-soft);
+    padding: .1rem .3rem;
+  }
+
+  #emberwatch { scroll-margin-top: 90px; }
+
+  .footer-signup p {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.75;
+    max-width: 20rem;
+  }
+  .signup-row {
+    display: flex;
+    gap: 8px;
+  }
+  .signup input {
+    width: 100%;
+    min-width: 0;
+    padding: .78rem .85rem;
+    color: var(--bone);
+    background: rgba(255, 255, 255, .025);
+    border: 1px solid var(--line-soft);
+    border-radius: 0;
+    font-size: .8rem;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .signup input::placeholder { color: #6f6474; }
+  .signup input:focus {
+    outline: none;
+    border-color: rgba(224, 171, 90, .55);
+    background: rgba(255, 255, 255, .045);
+  }
+  .signup input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .form-status {
+    min-height: 1.2em;
+    margin: .65rem 0 0;
+    color: var(--gold);
+    font-size: .68rem;
+    letter-spacing: .03em;
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .footer-bottom p {
+    margin: 0;
+    color: #877c8d;
+    font-size: .62rem;
+    letter-spacing: .05em;
+    line-height: 1.7;
+  }
+  .footer-fine { max-width: 34rem; }
+
+  /* ============================ ANIMATIONS ============================ */
+
+  @keyframes crownFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes shardDrift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(3px, -6px) rotate(4deg); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    html.js [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ============================ RESPONSIVE ============================ */
+
+  @media (max-width: 1080px) {
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature-card p { font-size: .9rem; }
+  }
+
+  @media (max-width: 960px) {
+    .lore-grid { grid-template-columns: minmax(0, 1fr); }
+    .artifact { max-width: 32rem; margin-inline: auto; }
+    .footer-grid { grid-template-columns: 1.4fr 1fr 1.4fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { max-width: 32rem; }
+  }
+
+  @media (max-width: 860px) {
+    .menu-btn { display: inline-flex; }
+
+    .nav {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 99;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: .5rem var(--pad) 1.6rem;
+      background: rgba(7, 5, 10, .98);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+    }
+    .nav.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity .28s ease, transform .28s ease, visibility 0s;
+    }
+    .nav > a:not(.btn) {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: .72rem;
+    }
+    .nav > a:not(.btn)::after { display: none; }
+    .nav .btn {
+      margin-top: 1.2rem;
+      width: 100%;
+      padding-block: .95rem;
+    }
+
+    .site-header { padding: 12px 0; }
+    .site-header.scrolled { padding: 10px 0; }
+
+    .specs-head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .spec-toggle { width: 100%; }
+    .spec-toggle button { flex: 1; }
+
+    .hero-body { max-width: 30rem; }
+  }
+
+  @media (max-width: 680px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-signup { grid-column: 1 / -1; }
+
+    .artifact-caption { flex-direction: column; gap: 2px; }
+  }
+
+  @media (max-width: 560px) {
+    .feature-grid { grid-template-columns: minmax(0, 1fr); }
+    .section-head { text-align: left; }
+    .section-head .eyebrow { justify-content: flex-start; }
+    .section-lede { margin-inline: 0; }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      max-width: 19rem;
+    }
+    .hero-actions .btn { width: 100%; }
+
+    .spec-table thead th:first-child { width: 38%; }
+    .spec-table tbody th { width: 38%; }
+    .spec-table th,
+    .spec-table td { padding-inline: .9rem; }
+    .spec-table thead th { padding-block: .7rem; }
+    .row-label { font-size: .6rem; letter-spacing: .1em; gap: .45rem; }
+    .spec-table td { font-size: .78rem; }
+    .specs-target { padding-inline: .9rem; }
+    .specs-note { padding-inline: .9rem; }
+    .target-stack { font-size: .86rem; }
+
+    .faq-trigger { padding-block: 1.15rem; }
+
+    .signup-row { flex-direction: column; }
+    .signup-row .btn { width: 100%; }
+
+    .footer-grid { gap: 1.8rem 1.4rem; }
+  }
+
+  @media (max-width: 380px) {
+    :root { --pad: 1rem; }
+    .brand { font-size: .82rem; letter-spacing: .2em; gap: 8px; }
+    .brand svg { width: 23px; height: 19px; }
+    .hero-sub { letter-spacing: .18em; font-size: .66rem; }
+    .eyebrow { letter-spacing: .2em; font-size: .54rem; gap: 9px; }
+    .hero-lede { font-size: 1.02rem; }
+    .hero-meta { letter-spacing: .13em; }
+    .spec-toggle button { padding-inline: .5rem; font-size: .58rem; letter-spacing: .1em; }
+    .spec-table th, .spec-table td { padding-inline: .7rem; }
+    .row-label { font-size: .55rem; letter-spacing: .08em; }
+    .row-label::before { display: none; }
+    .spec-table td { font-size: .74rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-brand, .footer-signup { grid-column: auto; }
+  }
+</style>
+<script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+<noscript>
+  <style>
+    .faq-panel { grid-template-rows: 1fr !important; }
+    .faq-panel-inner { visibility: visible !important; }
+    .faq-icon { display: none; }
+  </style>
+</noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Emberfall — back to top">
+      <svg viewBox="0 0 32 26" aria-hidden="true" focusable="false">
+        <path d="M4 20 L6 6 L12 12 L16 3 L20 12 L26 6 L28 20 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M7 23.5 H25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Emberfall</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#world">World</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-small" href="#emberwatch">Join the Watch</a>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-glyph" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+    <svg class="hero-terrain" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="terrain-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ff6a2a" stop-opacity=".34"/>
+          <stop offset=".55" stop-color="#c33d12" stop-opacity=".1"/>
+          <stop offset="1" stop-color="#c33d12" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="terrain-rift" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb066" stop-opacity=".8"/>
+          <stop offset=".55" stop-color="#e14f16" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#7d2408" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="terrain-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b1426"/>
+          <stop offset="1" stop-color="#0c0812"/>
+        </linearGradient>
+        <linearGradient id="terrain-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#120d1a"/>
+          <stop offset="1" stop-color="#08060c"/>
+        </linearGradient>
+        <linearGradient id="terrain-near" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a0710"/>
+          <stop offset="1" stop-color="#050308"/>
+        </linearGradient>
+        <filter id="terrain-blur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+      </defs>
+
+      <ellipse cx="720" cy="700" rx="420" ry="260" fill="url(#terrain-glow)"/>
+
+      <g fill="#d9cbb8" opacity=".5">
+        <circle cx="150" cy="120" r="1.4"/><circle cx="318" cy="82" r="1"/><circle cx="502" cy="145" r="1.6"/>
+        <circle cx="690" cy="70" r="1.1"/><circle cx="860" cy="132" r="1.3"/><circle cx="1010" cy="66" r="1"/>
+        <circle cx="1180" cy="150" r="1.5"/><circle cx="1320" cy="96" r="1.1"/><circle cx="240" cy="210" r="1"/>
+        <circle cx="1120" cy="230" r="1.2"/><circle cx="420" cy="260" r=".9"/><circle cx="940" cy="268" r="1"/>
+      </g>
+
+      <path d="M0 618 L118 512 L206 552 L332 424 L420 494 L522 450 L642 534 L732 466 L824 536 L912 442 L1012 518 L1102 466 L1210 540 L1322 476 L1440 556 V800 H0 Z" fill="url(#terrain-far)"/>
+      <path d="M0 690 L92 606 L182 648 L282 556 L392 632 L502 576 L612 658 L722 596 L842 662 L962 586 L1082 648 L1202 582 L1322 648 L1440 598 V800 H0 Z" fill="url(#terrain-mid)"/>
+
+      <path d="M1046 596 q10 -40 38 -56 q-6 26 10 40 q14 -30 40 -40 q-5 22 6 36 q22 -18 36 -10 q-16 20 -10 44 q-42 14 -120 -14 Z" fill="#c33d12" opacity=".12" filter="url(#terrain-blur)"/>
+
+      <path d="M0 742 L142 690 L262 732 L382 668 L522 742 L662 700 L802 750 L922 700 L1062 756 L1202 706 L1342 750 L1440 718 V800 H0 Z" fill="url(#terrain-near)"/>
+
+      <g filter="url(#terrain-blur)" opacity=".55">
+        <ellipse cx="420" cy="706" rx="260" ry="34" fill="#9c7a86" opacity=".08"/>
+        <ellipse cx="1040" cy="724" rx="300" ry="30" fill="#9c7a86" opacity=".07"/>
+      </g>
+    </svg>
+
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <svg class="hero-crown" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hero-crown-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f8dca3"/>
+            <stop offset=".45" stop-color="#d9a44a"/>
+            <stop offset="1" stop-color="#8a5a22"/>
+          </linearGradient>
+          <filter id="hero-crown-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g fill="none" stroke="url(#hero-crown-gold)" stroke-width="2.4" stroke-linejoin="round" filter="url(#hero-crown-glow)">
+          <path d="M28 82 L34 34 L58 55 L80 18 L102 55 L126 34 L132 82 Z"/>
+          <path d="M28 82 H132"/>
+          <path d="M38 94 H122" opacity=".4" stroke-width="1.3"/>
+        </g>
+        <path d="M80 18 l-4 16 7 9 -6 17 5 14 -2 15" fill="none" stroke="#ff6a2a" stroke-width="1.2" opacity=".9"/>
+        <g fill="#ff8a3d">
+          <circle cx="80" cy="18" r="2.5"/>
+          <circle cx="34" cy="34" r="1.9"/>
+          <circle cx="126" cy="34" r="1.9"/>
+          <circle cx="80" cy="70" r="2" opacity=".8"/>
+          <circle cx="57" cy="82" r="1.5" opacity=".65"/>
+          <circle cx="103" cy="82" r="1.5" opacity=".65"/>
+        </g>
+        <g class="crown-shard crown-shard--l" fill="none" stroke="url(#hero-crown-gold)" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M20 62 l-9 -13 2 21 8 6 z"/>
+        </g>
+        <g class="crown-shard crown-shard--r" fill="none" stroke="url(#hero-crown-gold)" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M140 52 l9 -10 -1 20 -9 6 z"/>
+        </g>
+      </svg>
+
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        A dark fantasy RPG for PC
+        <span class="eyebrow-line" aria-hidden="true"></span>
+      </p>
+
+      <h1 class="hero-title" id="hero-title">Emberfall</h1>
+      <p class="hero-sub">Chronicles of the Shattered Crown</p>
+      <p class="hero-lede">The crown is broken. The fire remembers.</p>
+      <p class="hero-body">Nine kingdoms fell in a single night. You are the last Cinderbearer — heir to a throne no one remembers, hunted by the thing that wears your father's face.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features">
+          Begin the Ascent
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#world">Read the Prophecy</a>
+      </div>
+
+      <p class="hero-meta">Coming 2027 <span class="dot" aria-hidden="true">◆</span> Single-player <span class="dot" aria-hidden="true">◆</span> Windows &amp; Steam Deck</p>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ============================ -->
+  <section class="stats-band" aria-label="At a glance">
+    <div class="container">
+      <dl class="stats-grid">
+        <div class="stat"><dt>Fallen kingdoms</dt><dd>9</dd></div>
+        <div class="stat"><dt>Hours of oath</dt><dd>60+</dd></div>
+        <div class="stat"><dt>Companion bonds</dt><dd>4</dd></div>
+        <div class="stat"><dt>Crown to remake</dt><dd>1</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="section features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          The Craft
+          <span class="eyebrow-line" aria-hidden="true"></span>
+        </p>
+        <h2 class="section-title" id="features-title">Built for the <em>Long Ashfall</em></h2>
+        <p class="section-lede">Four pillars hold up a dying world. You will learn to lean on every one of them — and to break them.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-reveal>
+          <span class="card-num" aria-hidden="true">01</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16.5 29C22 29 26 25.4 26 20.2c0-4.6-2.6-7.7-5-10.3-2-2.2-3.8-4.2-4.3-7.9-1.7 3.2-3.3 5.4-4.9 7.6-2.2 3-3.8 6-3.8 9.9C8 26.3 11.4 29 16.5 29Z"/><path d="M16.5 24.6c2.3 0 4-1.7 4-3.9 0-1.8-1.2-3.2-2.3-4.5-.8-1-1.5-2.1-1.9-3.4-.5 1.5-1.2 2.7-2 3.8-1 1.3-1.9 2.6-1.9 4.1 0 2.2 1.8 3.9 4.1 3.9Z"/></svg>
+          </div>
+          <h3>Ashen Sorcery</h3>
+          <p>Weave ember, cinder, and shadow into spells that rewrite the battlefield. Every incantation scorches the ground it touches and leaves a scar you will walk back through.</p>
+          <span class="card-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="card-num" aria-hidden="true">02</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><path d="M21.8 10.2 18.4 18l-7.8 3.4 3.4-7.8z"/><path d="M16 2.6v2M16 27.4v2M2.6 16h2M27.4 16h2"/></svg>
+          </div>
+          <h3>A Kingdom That Remembers</h3>
+          <p>Nine shattered realms, each frozen in the hour of its ruin. Spare a village and it may become your fortress; abandon it, and its dead will find you on the road.</p>
+          <span class="card-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="card-num" aria-hidden="true">03</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="12" cy="17" r="6.5"/><circle cx="20" cy="15" r="6.5"/><path d="M14.6 23.2c-1.6.9-3.6.4-4.6-1.2-.9-1.5-.5-3.4.9-4.4M17.4 8.8c1.6-.9 3.6-.4 4.6 1.2.9 1.5.5 3.4-.9 4.4" opacity=".55"/></svg>
+          </div>
+          <h3>Oathbound Companions</h3>
+          <p>Recruit the cursed, the exiled, and the devout. Trust is a resource here — spend it carefully, because every companion keeps a ledger of their own.</p>
+          <span class="card-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="card-num" aria-hidden="true">04</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M5 12h22l-2.5 8h-17z"/><path d="M10 12V7l6 3.4L22 7v5"/><path d="M8 25h16M11 20v5M21 20v5"/></svg>
+          </div>
+          <h3>The Crownforge</h3>
+          <p>Rebuild the broken crown in any of forty configurations. Every shard you set changes what the ending asks of you — and what it takes in return.</p>
+          <span class="card-rule" aria-hidden="true"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WORLD / LORE ============================ -->
+  <section class="section world" id="world" aria-labelledby="world-title">
+    <div class="container">
+      <div class="lore-grid">
+        <div class="lore-copy" data-reveal>
+          <div class="section-head section-head--left">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              The World
+            </p>
+            <h2 class="section-title" id="world-title">The Night the <em>Sky Burned</em></h2>
+          </div>
+
+          <p>They say the crown was forged from a fallen star, and that it gave its wearer the power to hold the world together — or to pull it apart. When King Aldric the Unbroken set it upon his brow, the sky answered with fire.</p>
+          <p>Now the Shattered Crown lies in <strong>nine pieces across nine dead kingdoms</strong>. The Ashfall creeps north. And somewhere in the ruins, something patient is gathering the shards, one fragment at a time.</p>
+          <p>You have no army. No name worth fearing. Only the ember in your chest, a sword that has forgotten its owner, and the inconvenient habit of surviving.</p>
+
+          <blockquote class="lore-quote">
+            <p>“Burn the map. The world has moved.”</p>
+            <cite>Vaela, the Last Cartographer</cite>
+          </blockquote>
+        </div>
+
+        <figure class="artifact" data-reveal>
+          <div class="artifact-frame">
+            <svg class="lore-art" viewBox="0 0 520 560" role="img" aria-labelledby="lore-art-title">
+              <title id="lore-art-title">The Shattered Crown drifting above the ruins of the Cinder Sea</title>
+              <defs>
+                <linearGradient id="lore-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#171020"/>
+                  <stop offset=".55" stop-color="#0d0913"/>
+                  <stop offset="1" stop-color="#06040a"/>
+                </linearGradient>
+                <radialGradient id="lore-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ff7a33" stop-opacity=".3"/>
+                  <stop offset=".5" stop-color="#c33d12" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#c33d12" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="lore-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f6d79b"/>
+                  <stop offset=".5" stop-color="#d9a44a"/>
+                  <stop offset="1" stop-color="#8a5a22"/>
+                </linearGradient>
+                <linearGradient id="lore-mtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#151020"/>
+                  <stop offset="1" stop-color="#08060c"/>
+                </linearGradient>
+                <filter id="lore-blur" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="10"/>
+                </filter>
+              </defs>
+
+              <rect width="520" height="560" fill="url(#lore-sky)"/>
+              <circle cx="260" cy="248" r="196" fill="url(#lore-halo)"/>
+
+              <g fill="#d9cbb8" opacity=".55">
+                <circle cx="74" cy="86" r="1.4"/><circle cx="150" cy="52" r="1"/><circle cx="212" cy="118" r="1.2"/>
+                <circle cx="330" cy="70" r="1.5"/><circle cx="408" cy="110" r="1"/><circle cx="466" cy="62" r="1.3"/>
+                <circle cx="58" cy="200" r="1"/><circle cx="470" cy="190" r="1.2"/><circle cx="120" cy="156" r=".9"/>
+                <circle cx="388" cy="150" r=".9"/><circle cx="296" cy="36" r="1"/><circle cx="44" cy="300" r="1.1"/>
+              </g>
+
+              <circle cx="260" cy="250" r="152" fill="none" stroke="#d9a44a" stroke-opacity=".16" stroke-dasharray="1 9" stroke-width="1.4" class="lore-ring"/>
+              <circle cx="260" cy="250" r="112" fill="none" stroke="#d9a44a" stroke-opacity=".08"/>
+
+              <path d="M0 424 L64 366 L128 404 L200 344 L272 408 L344 354 L412 416 L472 376 L520 408 V560 H0 Z" fill="#0f0b15"/>
+              <path d="M0 470 L78 424 L158 462 L238 408 L318 468 L398 426 L468 464 L520 440 V560 H0 Z" fill="url(#lore-mtn)"/>
+              <path d="M0 508 L92 476 L188 508 L282 470 L378 512 L470 480 L520 500 V560 H0 Z" fill="#07050b"/>
+
+              <g fill="#0a0710">
+                <path d="M104 470 h20 v-46 h-20 z"/>
+                <path d="M100 424 l14 -18 14 18 z"/>
+                <path d="M386 476 h24 v-40 h-24 z"/>
+                <path d="M381 436 l17 -20 17 20 z"/>
+              </g>
+
+              <ellipse cx="260" cy="560" rx="300" ry="54" fill="#150a16" opacity=".7"/>
+
+              <g transform="translate(260 250)">
+                <ellipse cx="0" cy="20" rx="150" ry="80" fill="#ff6a2a" opacity=".13" filter="url(#lore-blur)"/>
+
+                <g fill="none" stroke="url(#lore-gold)" stroke-width="2" stroke-linejoin="round">
+                  <path d="M-112 44 L-104 -34 L-66 0 L-28 -56 L10 0 L52 -56 L94 0 L104 -34 L112 44 Z" fill="rgba(217,164,74,.05)"/>
+                  <path d="M-112 44 H112"/>
+                  <path d="M-104 60 H104" opacity=".35" stroke-width="1.2"/>
+                </g>
+
+                <g fill="#ff8a3d">
+                  <circle cx="-104" cy="-34" r="2.2"/>
+                  <circle cx="-28" cy="-56" r="2.4"/>
+                  <circle cx="52" cy="-56" r="2.4"/>
+                  <circle cx="104" cy="-34" r="2.2"/>
+                  <circle cx="0" cy="22" r="2.6" opacity=".85"/>
+                  <circle cx="-72" cy="44" r="1.7" opacity=".7"/>
+                  <circle cx="74" cy="44" r="1.7" opacity=".7"/>
+                </g>
+
+                <path d="M10 0 l-4 18 9 10 -7 18 6 14 -2 14" fill="none" stroke="#ff6a2a" stroke-width="1.3" opacity=".9"/>
+                <path d="M-70 10 l6 12 -8 8" fill="none" stroke="#ff6a2a" stroke-width=".9" opacity=".45"/>
+
+                <g class="lore-shard lore-shard--1" fill="rgba(217,164,74,.08)" stroke="url(#lore-gold)" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M124 -16 l27 -18 -2 31 -25 12 z"/>
+                </g>
+                <g class="lore-shard lore-shard--2" fill="rgba(217,164,74,.07)" stroke="url(#lore-gold)" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M92 34 l23 10 -13 21 -21 -9 z"/>
+                </g>
+
+                <g fill="#ffb066">
+                  <circle cx="132" cy="-30" r="1.2" opacity=".9"/>
+                  <circle cx="104" cy="48" r="1" opacity=".8"/>
+                  <circle cx="-128" cy="66" r="1" opacity=".6"/>
+                  <circle cx="-118" cy="-70" r=".9" opacity=".5"/>
+                  <circle cx="66" cy="-84" r="1.1" opacity=".6"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="artifact-caption">
+            <span>Fragment I of IX</span>
+            <span>The Cinder Sea</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ REQUIREMENTS ============================ -->
+  <section class="section requirements" id="requirements" aria-labelledby="requirements-title">
+    <div class="container">
+      <div class="specs-head">
+        <div class="section-head section-head--left" data-reveal>
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Rig Requirements
+          </p>
+          <h2 class="section-title" id="requirements-title">Will Your Machine <em>Survive the Ashfall?</em></h2>
+          <p class="section-lede">Two paths into the ruins. Toggle between them to compare every component — and we will hold the frame rate to its word.</p>
+        </div>
+
+        <div class="spec-toggle" role="group" aria-label="Choose a specification profile" data-reveal>
+          <button type="button" data-profile-btn="min" aria-pressed="true">Minimum</button>
+          <button type="button" data-profile-btn="rec" aria-pressed="false">Recommended</button>
+        </div>
+      </div>
+
+      <div class="specs-panel" data-specs data-profile="min" data-reveal>
+        <div class="specs-target">
+          <span class="target-label">Target performance</span>
+          <span class="stack target-stack">
+            <span data-for="min">1080p · 30 FPS · Low preset</span>
+            <span data-for="rec">1440p · 60 FPS · High preset</span>
+          </span>
+        </div>
+
+        <table class="spec-table">
+          <caption class="sr-only">System requirements for Emberfall: switch between minimum and recommended specifications using the toggle above.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">
+                <span class="stack">
+                  <span data-for="min">Minimum</span>
+                  <span data-for="rec">Recommended</span>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="row-label">OS</span></th>
+              <td>
+                <span class="stack">
+                  <span data-for="min">Windows 10 64-bit (version 1909 or newer)</span>
+                  <span data-for="rec">Windows 11 64-bit</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-label">CPU</span></th>
+              <td>
+                <span class="stack">
+                  <span data-for="min">Intel Core i5-8400 / AMD Ryzen 5 2600</span>
+                  <span data-for="rec">Intel Core i7-12700K / AMD Ryzen 7 7700X</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-label">GPU</span></th>
+              <td>
+                <span class="stack">
+                  <span data-for="min">NVIDIA GTX 1060 6 GB / AMD RX 580 8 GB</span>
+                  <span data-for="rec">NVIDIA RTX 4070 / AMD RX 7800 XT</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-label">RAM</span></th>
+              <td>
+                <span class="stack">
+                  <span data-for="min">16 GB</span>
+                  <span data-for="rec">32 GB</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-label">Storage</span></th>
+              <td>
+                <span class="stack">
+                  <span data-for="min">85 GB SSD</span>
+                  <span data-for="rec">120 GB NVMe SSD</span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="specs-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c2.5 3 4.7 5.1 4.7 8.6a4.7 4.7 0 0 1-9.4 0C7.3 9.8 8.3 8 9.8 6.2c.6 1.3 1.1 2.3 2.2 3.4C12 7.6 12 5.3 12 3Z"/></svg>
+          <span>DirectX 12 and an SSD are required; spinning disks are not supported. Figures assume native resolution, FSR 2 on Quality, and a machine not currently on fire. Steam Deck targets 800p at 40 FPS on the Low preset.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Whispers
+          <span class="eyebrow-line" aria-hidden="true"></span>
+        </p>
+        <h2 class="section-title" id="faq-title">Questions from the <em>Emberwatch</em></h2>
+        <p class="section-lede">What the scouts keep asking, answered plainly for once.</p>
+      </div>
+
+      <div class="faq-wrap" data-reveal>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-1-btn" aria-expanded="false" aria-controls="faq-1">
+              <span>When does Emberfall release?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <section class="faq-panel" id="faq-1" aria-labelledby="faq-1-btn">
+            <div class="faq-panel-inner">
+              <p>Emberfall: Chronicles of the Shattered Crown arrives in 2027 for PC. A precise date will be carved into the calendar once the final realm passes certification — not a day before.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2">
+              <span>Is there multiplayer or co-op?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <section class="faq-panel" id="faq-2" aria-labelledby="faq-2-btn">
+            <div class="faq-panel-inner">
+              <p>The campaign is single-player from first spark to final ash. A separate co-op expedition called <em>The Emberwatch</em> is in early design and will be announced on its own terms.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3">
+              <span>How long is the game?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <section class="faq-panel" id="faq-3" aria-labelledby="faq-3-btn">
+            <div class="faq-panel-inner">
+              <p>A focused run through the main oathline takes 35–45 hours. Completionists who chase every shard, companion, and buried ending can expect 80 or more — the Ashfall rewards patience.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4">
+              <span>Can I play on Steam Deck?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <section class="faq-panel" id="faq-4" aria-labelledby="faq-4-btn">
+            <div class="faq-panel-inner">
+              <p>Yes. The game targets Steam Deck Verified at 800p and 40 FPS with a dedicated preset, and every menu and rune-wheel has been built to scale for controller input.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5">
+              <span>Will my choices really matter?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <section class="faq-panel" id="faq-5" aria-labelledby="faq-5-btn">
+            <div class="faq-panel-inner">
+              <p>Nine kingdoms track your deeds independently. Roughly a third of the world's settlements can be saved, abandoned, or lost — and the crown you forge remembers exactly which. There is no clean ending, only the one you can live with.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer" id="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Emberfall — back to top">
+        <svg viewBox="0 0 32 26" aria-hidden="true" focusable="false">
+          <path d="M4 20 L6 6 L12 12 L16 3 L20 12 L26 6 L28 20 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M7 23.5 H25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span>Emberfall</span>
+      </a>
+      <p>A dark fantasy RPG about the cost of wearing a crown forged from a fallen star. Nine kingdoms down. One ember left.</p>
+      <div class="rating">
+        <span class="rating-mark">RP</span>
+        <span class="rating-copy">Rating Pending<small>Blood · Violence · Dark Themes</small></span>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#world">The World</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h3>The Chronicle</h3>
+      <ul class="plain-list">
+        <li>Dev Diary 01 <span>Soon</span></li>
+        <li>Original Score <span>Soon</span></li>
+        <li>Art of the Ashfall <span>Soon</span></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-signup" id="emberwatch">
+      <h3>Join the Emberwatch</h3>
+      <p>Monthly dispatches from the ruins. No spam, no prophecy, no mercy.</p>
+      <form class="signup" id="emberwatch-form">
+        <label class="sr-only" for="signup-email">Email address</label>
+        <div class="signup-row">
+          <input id="signup-email" type="email" name="email" placeholder="your@name.com" autocomplete="email" required>
+          <button class="btn btn-primary btn-small" type="submit">Enlist</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Ashfall Interactive. A fictional studio for a fictional world.</p>
+    <p class="footer-fine">All characters, realms, and system requirements are invented. This page is a design demonstration; no product exists.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Sticky header state ---------- */
+  var header = doc.getElementById('site-header');
+  function updateHeader() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  var nav = doc.getElementById('site-nav');
+  var menuBtn = doc.querySelector('.menu-btn');
+  if (nav && menuBtn) {
+    var closeMenu = function () {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+    };
+    menuBtn.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+    doc.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) closeMenu();
+    });
+  }
+
+  /* ---------- Spec profile toggle ---------- */
+  var specRoot = doc.querySelector('[data-specs]');
+  if (specRoot) {
+    var specButtons = Array.prototype.slice.call(doc.querySelectorAll('[data-profile-btn]'));
+    var applyProfile = function (profile) {
+      specRoot.setAttribute('data-profile', profile);
+      specButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-profile-btn') === profile));
+      });
+    };
+    specButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        applyProfile(button.getAttribute('data-profile-btn'));
+      });
+    });
+    applyProfile(specRoot.getAttribute('data-profile') || 'min');
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  var faqItems = Array.prototype.slice.call(doc.querySelectorAll('.faq-item'));
+  faqItems.forEach(function (item) {
+    var trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      faqItems.forEach(function (other) {
+        other.classList.remove('open');
+        var otherTrigger = other.querySelector('.faq-trigger');
+        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Feature card spotlight ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    Array.prototype.forEach.call(doc.querySelectorAll('.feature-card'), function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- Emberwatch signup (local only) ---------- */
+  var form = doc.getElementById('emberwatch-form');
+  if (form) {
+    var emailInput = form.querySelector('input[type="email"]');
+    var formStatus = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!emailInput.value || !emailInput.checkValidity()) {
+        formStatus.textContent = 'A true name is required. Try a valid email.';
+        emailInput.focus();
+        return;
+      }
+      formStatus.textContent = 'Enlisted. Watch for smoke on the horizon.';
+      emailInput.value = '';
+      if (submitBtn) {
+        submitBtn.textContent = 'Enlisted';
+        submitBtn.disabled = true;
+        window.setTimeout(function () {
+          submitBtn.textContent = 'Enlist';
+          submitBtn.disabled = false;
+        }, 4000);
+      }
+    });
+  }
+
+  /* ---------- Footer year ---------- */
+  var yearEl = doc.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Hero ember canvas ---------- */
+  var canvas = doc.getElementById('ember-canvas');
+  var hero = doc.querySelector('.hero');
+  if (!canvas || !hero || !canvas.getContext) return;
+
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var width = 0;
+  var height = 0;
+  var particles = [];
+  var sprite = null;
+  var rafId = 0;
+  var lastTime = 0;
+  var running = false;
+  var heroVisible = true;
+  var pointerX = -9999;
+  var pointerY = -9999;
+
+  function makeSprite() {
+    var size = 64;
+    var spriteCanvas = doc.createElement('canvas');
+    spriteCanvas.width = size;
+    spriteCanvas.height = size;
+    var sctx = spriteCanvas.getContext('2d');
+    var gradient = sctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gradient.addColorStop(0, 'rgba(255, 245, 216, 1)');
+    gradient.addColorStop(0.16, 'rgba(255, 200, 122, 0.95)');
+    gradient.addColorStop(0.42, 'rgba(255, 122, 46, 0.5)');
+    gradient.addColorStop(0.75, 'rgba(255, 88, 22, 0.12)');
+    gradient.addColorStop(1, 'rgba(255, 80, 20, 0)');
+    sctx.fillStyle = gradient;
+    sctx.fillRect(0, 0, size, size);
+    return spriteCanvas;
+  }
+
+  function createParticle(initial) {
+    var depth = Math.random();
+    return {
+      x: Math.random() * width,
+      y: initial ? Math.random() * height : height + 20 + Math.random() * 40,
+      size: 5 + depth * 22,
+      speed: 12 + depth * 38,
+      drift: 6 + depth * 16,
+      sway: 0.35 + Math.random() * 1.5,
+      phase: Math.random() * Math.PI * 2,
+      alpha: (0.16 + Math.random() * 0.5) * (0.55 + depth * 0.65),
+      flicker: 0.5 + Math.random() * 2.4
+    };
+  }
+
+  function seedParticles() {
+    var count = Math.round(Math.min(100, Math.max(24, width / 15)));
+    particles = [];
+    for (var i = 0; i < count; i++) particles.push(createParticle(true));
+  }
+
+  function resizeCanvas() {
+    var rect = hero.getBoundingClientRect();
+    width = Math.max(1, Math.round(rect.width));
+    height = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedParticles();
+  }
+
+  function render(now) {
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var shimmer = 0.62 + 0.38 * Math.sin(now * 0.0009 * p.flicker + p.phase);
+      var size = p.size * (1 + 0.08 * Math.sin(now * 0.0012 + p.phase));
+      var alpha = p.alpha * shimmer;
+
+      if (alpha > 0.01) {
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function step(dt, now) {
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.y -= p.speed * dt;
+      p.x += Math.sin(now * 0.0006 * p.sway + p.phase) * p.drift * dt;
+
+      if (pointerX > -999) {
+        var dx = p.x - pointerX;
+        var dy = p.y - pointerY;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150 && dist > 0.001) {
+          var force = (1 - dist / 150) * 42 * dt;
+          p.x += (dx / dist) * force;
+          p.y += (dy / dist) * force;
+        }
+      }
+
+      if (p.y < -p.size) {
+        var fresh = createParticle(false);
+        fresh.y = height + fresh.size;
+        particles[i] = fresh;
+      }
+      if (p.x < -50) p.x = width + 50;
+      if (p.x > width + 50) p.x = -50;
+    }
+  }
+
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    step(dt, now);
+    render(now);
+    rafId = window.requestAnimationFrame(loop);
+  }
+
+  function startEmbers() {
+    if (running || reduceMotion.matches || !heroVisible || doc.hidden) return;
+    running = true;
+    lastTime = window.performance.now();
+    rafId = window.requestAnimationFrame(loop);
+  }
+
+  function stopEmbers() {
+    running = false;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function drawStill() {
+    if (!sprite) sprite = makeSprite();
+    render(900);
+  }
+
+  sprite = makeSprite();
+  resizeCanvas();
+
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+    drawStill();
+  } else {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) startEmbers();
+      else stopEmbers();
+    }, { threshold: 0 });
+    heroObserver.observe(hero);
+    startEmbers();
+  }
+
+  var resizeQueued = 0;
+  if ('ResizeObserver' in window) {
+    var canvasResizeObserver = new ResizeObserver(function () {
+      window.cancelAnimationFrame(resizeQueued);
+      resizeQueued = window.requestAnimationFrame(function () {
+        resizeCanvas();
+        if (reduceMotion.matches) drawStill();
+      });
+    });
+    canvasResizeObserver.observe(hero);
+  } else {
+    window.addEventListener('resize', function () {
+      resizeCanvas();
+      if (reduceMotion.matches) drawStill();
+    });
+  }
+
+  hero.addEventListener('pointermove', function (event) {
+    if (event.pointerType === 'touch') return;
+    var rect = canvas.getBoundingClientRect();
+    pointerX = event.clientX - rect.left;
+    pointerY = event.clientY - rect.top;
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () {
+    pointerX = -9999;
+    pointerY = -9999;
+  });
+
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) stopEmbers();
+    else startEmbers();
+  });
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches) {
+        stopEmbers();
+        drawStill();
+      } else {
+        startEmbers();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
