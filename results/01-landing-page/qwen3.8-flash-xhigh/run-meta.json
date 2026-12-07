@@ -1,0 +1,25 @@
+{
+  "task": "01-landing-page",
+  "model": "alibaba-token-plan/qwen3.8-flash#xhigh",
+  "label": "qwen3.8-flash-xhigh",
+  "nonce": "28bdd851-c9de-4756-89b9-6cace4f7ce48",
+  "title": "bench:01:qwen3.8-flash-xhigh:28bdd851",
+  "startedAt": "2026-12-06T17:40:44.845Z",
+  "endedAt": "2026-12-06T17:48:07.167Z",
+  "durationMs": 442322,
+  "timeoutMinutes": 20,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_db38e5ee5ffemD0bTx1VyEUHS0",
+  "tokens": {
+    "input": 108,
+    "output": 23365,
+    "reasoning": 15094,
+    "cacheRead": 736256,
+    "cacheWrite": 52266
+  },
+  "kitManifest": {
+    "PROMPT.md": "cd7f90e6dcfc69de4a476441ebcf291c6182d80187710351574ff933cb3147d2"
+  }
+}
