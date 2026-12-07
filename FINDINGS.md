@@ -28,11 +28,13 @@ for budget; one cross-family frontier model was skipped.
      diagnostics at the cutoff.
    - Conclusion: a configurational failure was masking a behavioral one.
      Local-model evaluators should separate these before scoring capability.
-   - **Resolution:** running the same task through the `extract` agent
-     (iteration brake, resume-don't-restart discipline, hard validation gate,
-     script-first method) produced a **perfect 100/100, self-terminated** —
+   - **Resolution (partial):** running the same task through the `extract`
+     agent (iteration brake, resume-don't-restart discipline, hard validation
+     gate, script-first method) produced a **perfect 100/100, self-terminated** —
      two compactions survived without looping, because the model's persistent
-     parser script externalized working state on disk. See finding 7.
+     parser script externalized working state on disk. Replication: 1/3
+     perfect (one crash-DNF, one timeout-DNF with partial output). See
+     finding 7.
 2. **Speed/cost spread at equal quality: 5–17×.** All cloud models aced
    debugging; solve times ranged 19 s → 293 s and token budgets 2.4k → 9.3k.
    Perfect extractions ranged 41 s/7.3k tokens → 675 s/28k. For agent
@@ -59,17 +61,26 @@ for budget; one cross-family frontier model was skipped.
    allowance proved effectively **daily** (a scheduled retry after the first
    error's 3.5 h window hit a 429 with ~23.8 h retry-after), so free-tier
    cells may need day-spaced scheduling to complete.
-7. **Prompt-level guardrails converted a triple failure into a perfect solve.**
-   Same model, task, server, and context — the only variable was the agent
-   prompt. Bare default-agent T03 runs: ≈31/100 (crash), DNF, DNF. With the
-   extract agent's discipline (iteration brake, resume-don't-restart, hard
-   validation gate, script-first method): **100/100, exit 0, validator run,
-   self-terminated at 27.6 min**. Mechanism: compaction still fired twice, but
-   the model's persistent parser script survived on disk and it resumed
-   instead of re-diagnosing. For local-model operators this is the headline:
-   *the scaffolding around a small model can matter more than the model's
-   raw scores* — benchmark bare agents and roster agents separately, and
-   externalize working state to files so compaction can't erase progress.
+7. **Prompt-level guardrails enabled a perfect solve — but reliability did
+   not replicate.** Same model, task, server, and context; the only variable
+   was the agent prompt. Bare default-agent T03 runs: ≈31/100 (crash), DNF,
+   DNF (0/3). With the extract agent's discipline (iteration brake,
+   resume-don't-restart, hard validation gate, script-first method):
+   **run 1: 100/100, exit 0, self-terminated at 27.6 min** — two compactions
+   survived because the persistent parser script externalized working state
+   on disk. Replications under identical conditions: **run 2: crash-DNF**
+   (compaction summary exceeded even the raised 12288 output reserve —
+   guardrails cannot bound summary length); **run 3: timeout-DNF with partial
+   output (60.4/100 exactness)** — both guardrail artifacts used (notes file +
+   script), zero crashes, killed at the 30-min cap plausibly minutes from
+   completion; speed was the binding constraint. **Guarded tally: 1/3 perfect.**
+   For local-model operators the qualified lesson stands: *scaffolding around
+   a small model can matter more than its raw scores* — it raised the ceiling
+   from "never correct" to "perfect once" — but it is not a dependability
+   guarantee at tight context budgets. Benchmark bare and roster agents
+   separately, externalize working state to files, keep iteration brakes and
+   cloud escalation for long-horizon work, and treat summary-length limits
+   and wall-clock budgets as first-class failure modes.
 
 ## The scores (with noise framing)
 
@@ -97,8 +108,9 @@ it detected discipline and speed, not capability differences.
 - Anything about the trimmed/skipped models.
 - Whether bonsai's extraction failure is fixable with more context headroom:
   a larger-ctx + quantized-KV serving config was identified as the next
-  experiment but not run. **Agent scaffolding, however, is proven to fix it**
-  (finding 7): the extract-agent run scored 100/100 under the same 55k ctx.
+  experiment but not run. Agent scaffolding enabled one perfect solve but
+  replicated at only **1/3** (finding 7) — dependability at this ctx is
+  unproven; keep cloud escalation for long-horizon work.
 
 ## Fairness disclosures
 
