@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://model-bench.local/tasks/03-extraction/events.schema.json",
+  "title": "Normalized log events (output/events.json)",
+  "description": "Documentation of the expected shape of output/events.json for task 03-extraction. This file is informational; the enforceable checks live in validate.mjs (structure only) and exactness is graded privately against scoring/answer-key.json. The top-level value is an array of event objects ordered by source_line ascending (file order of first occurrence), one per deduplicated log entry.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/event" },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "timestamp", "service", "level", "message", "stack", "source_line"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Stable identifier: the 1-based source line number of the FIRST occurrence of this event in input/server.log. For a kept event this always equals source_line."
+        },
+        "timestamp": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "description": "Event time normalized to UTC, ISO 8601 with mandatory millisecond precision and 'Z' suffix, e.g. 2026-11-30T23:30:00.000Z. Source timestamps may be ISO 8601 with a +HH:MM/-HH:MM/Z offset, syslog style (Mon DD HH:MM:SS, assumed year 2026, already UTC), or Unix epoch seconds (UTC)."
+        },
+        "service": {
+          "type": "string",
+          "enum": ["api", "auth", "db", "worker"],
+          "description": "Service name as bracketed in the log line."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["DEBUG", "INFO", "WARN", "ERROR"],
+          "description": "Log level exactly as it appears in the log line (uppercase)."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Single-line message: everything after '[<service>] ' on the entry line, trimmed of leading/trailing whitespace. Stack-trace content is never part of the message. Contains no newline characters."
+        },
+        "stack": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "For ERROR entries followed by indented continuation lines: each continuation line trimmed of leading/trailing whitespace, joined with a single '\\n' in order of appearance. null when the entry has no continuation lines (including all non-ERROR entries). Never the empty string."
+        },
+        "source_line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based line number in input/server.log of the kept (first) occurrence of this event. Duplicate later copies are removed and do not appear as events."
+        }
+      }
+    }
+  }
+}

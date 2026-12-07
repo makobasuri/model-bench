@@ -1,0 +1,29 @@
+{
+  "task": "03-extraction",
+  "model": "llamacpp/bonsai-27b",
+  "agent": "extract",
+  "label": "bonsai-27b-t03-extract-rep2",
+  "nonce": "c21f294a-bc4a-467a-b13a-992c4ba7d423",
+  "title": "bench:03:bonsai-27b-t03-extract-rep2:c21f294a",
+  "startedAt": "2026-12-07T00:50:18.334Z",
+  "endedAt": "2026-12-07T01:08:08.350Z",
+  "durationMs": 1070016,
+  "timeoutMinutes": 30,
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_db205191affeGJY4YPE0ujofJv",
+  "tokens": {
+    "input": 37012,
+    "output": 33271,
+    "reasoning": 0,
+    "cacheRead": 175600,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "input/server.log": "5a5b9b6f2e8af95ba327066d62b692b9d2d5a03df9c79ceb7c86e87cedf052b2",
+    "PROMPT.md": "72c7059aebac008a28614048b3b7be67dded125425c2286e79b420569ac5fc7d",
+    "schema/events.schema.json": "6bbaf12cebe7b416bf152c97fe916507be3829f6eb9b8d71441f98d7fb1a6b2d",
+    "validate.mjs": "2566a5858e377e977e5aea02e76afad1e14cb9b98de3b0046b4ca3f2695fc018"
+  }
+}
