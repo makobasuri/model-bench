@@ -1,4 +1,4 @@
-# Findings — a worked example (7-model suite + free-tier addition, 2026-12-06)
+# Findings — a worked example (7-model suite + guardrail experiments, 2026-12-06/07)
 
 Read this as a **case study in interpretation**, not a leaderboard. Every cell
 is n=1. The close scores are mostly noise; the categorical and operational
@@ -51,16 +51,13 @@ for budget; one cross-family frontier model was skipped.
    different Qwen models' pages. Automated self-containment scans did not
    catch it; rubric review did.
 6. **The search for a "worse than local" model found nothing reachable.**
-   The provider plan's floor beat the local model overall; a free-tier model
-   with a small-sounding name (`subq-savant-1.4` — a version, not a parameter
-   count) tied it on the page task (29/30) and matched its flawless debugging.
-   Genuinely weak models (old 3B/8B generations) sit on providers requiring
-   separate keys. Free-tier usage limits also censored several probe runs
-   mid-task — infrastructure censorship must be distinguished from capability
-   failure before scoring (recorded as CENSORED, not failed). The free-tier
-   allowance proved effectively **daily** (a scheduled retry after the first
-   error's 3.5 h window hit a 429 with ~23.8 h retry-after), so free-tier
-   cells may need day-spaced scheduling to complete.
+   The provider plan's floor beat the local model overall, and genuinely weak
+   models (old 3B/8B generations) sit on providers requiring separate keys.
+   Free-tier usage limits also censored several probe runs mid-task —
+   infrastructure censorship must be distinguished from capability failure
+   before scoring (recorded as CENSORED, not failed). Free-tier allowances
+   can be effectively **daily**, so free-tier cells may need day-spaced
+   scheduling to complete.
 7. **Prompt-level guardrails enabled a perfect solve — but reliability did
    not replicate.** Same model, task, server, and context; the only variable
    was the agent prompt. Bare default-agent T03 runs: ≈31/100 (crash), DNF,
