@@ -10,6 +10,79 @@ worked example ([FINDINGS.md](FINDINGS.md): a 7-model run including a
 ternary-quantized local 27B). **Your scores will differ; the interpretation
 guidance below is the part that transfers.**
 
+## General usage
+
+End-to-end walkthrough: run a model through the suite, score it, and
+regenerate the comparison tables.
+
+**Prerequisites:** Node v22+ and the OpenCode CLI, authenticated for the
+providers you want to test (`opencode models` lists what is reachable).
+For a local model, see [Bringing your own models](#bringing-your-own-models).
+
+**1. Run the tasks.** From the repo root:
+
+```bash
+node runner/run.mjs --task 01 --model <provider/model[#variant]> --label <name>
+node runner/run.mjs --task 02 --model <provider/model[#variant]> --label <name>
+node runner/run.mjs --task 03 --model <provider/model[#variant]> --label <name>
+```
+
+Each run creates `results/<task>/<label>/` with the model's artifacts,
+records wall time + tokens into `run-meta.json`, and appends one line to
+`results/runs.jsonl`. Run dirs are never overwritten — use a fresh label
+for repeats (`<name>-r2`, …). Options: `--agent <name>` to test a guarded
+agent config instead of the bare default agent, `--timeout <minutes>` to
+change the 30-minute cap, `--dry-run` to prepare without invoking the model.
+
+**2. Score each run.** Automated checks first, then rubric review (details
+in [Scoring](#scoring)):
+
+```bash
+node tasks/01-landing-page/scoring/check.mjs results/01-landing-page/<label>
+node tasks/02-debugging/scoring/check.mjs   results/02-debugging/<label>
+node tasks/03-extraction/scoring/score.mjs  results/03-extraction/<label>
+```
+
+Copy `scoring/scorecard-template.md` to `results/<task>/<label>/scorecard.md`
+and fill it in. End the rubric section with a `**Total: X / Y**` line —
+the report generator parses exactly that line. A run that produced no
+deliverable gets an experiment record instead (no Total line → shown as DNF).
+
+**3. Commit results to a run branch** (keeps `main` shareable — see
+[Results workflow](#results-workflow-per-model-branches)):
+
+```bash
+git checkout -b run/<label> main
+git add results/<task>/<label> results/runs.jsonl
+git commit -m "Results: <label>"
+git checkout main
+# bring the new log entries onto main (sequential runs: the branch log is a superset)
+git checkout run/<label> -- results/runs.jsonl
+git commit -m "Log: <label>"
+```
+
+`results/runs.jsonl` on `main` is the consolidated ledger the report reads;
+keep it current as runs complete.
+
+**4. Display the data.** Regenerate the full comparison report at any time:
+
+```bash
+node runner/report.mjs                # all tasks + per-model token totals
+node runner/report.mjs --task 03      # one task only
+node runner/report.mjs > report.md    # keep a copy
+```
+
+The report merges `results/runs.jsonl` (wall time, tokens, exit status) with
+every scorecard it can find — working tree first, then any `run/*` branch
+(local or remote-tracking), so no checkout is needed. Output: per-task
+tables sorted by wall time, plus per-model token totals. `—` = unscored,
+`DNF` = no deliverable. Wall times are as recorded by the runner (they
+include any host sleep; scorecards note corrections).
+
+To inspect what a model actually produced: `git diff main..run/<label>`.
+The worked example's data ships on this repo's `run/*` branches — a fresh
+clone plus `node runner/report.mjs` reproduces its tables.
+
 ## What each task actually discriminates
 
 | Task | Measures | Discrimination profile |
@@ -140,7 +213,8 @@ model-bench/
 ├── FINDINGS.md          # worked example: 7-model run, with caveats
 ├── models.json          # lineup config
 ├── tasks/               # 01-landing-page, 02-debugging, 03-extraction
-├── runner/run.mjs
+├── runner/run.mjs       # run executor (timing + token logging)
+├── runner/report.mjs    # regenerate comparison tables from recorded data
 ├── results/             # per-run artifacts (committed on run/<label> branches)
 └── scoring/             # scorecard template + comparison matrix
 ```
