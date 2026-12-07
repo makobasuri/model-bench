@@ -1,0 +1,26 @@
+{
+  "task": "01-landing-page",
+  "model": "llamacpp/bonsai-27b",
+  "agent": null,
+  "label": "bonsai-27b-t01-65k-r2",
+  "nonce": "f98e7b6b-cb13-457a-839c-3c5dc8924b01",
+  "title": "bench:01:bonsai-27b-t01-65k-r2:f98e7b6b",
+  "startedAt": "2026-12-07T08:34:29.231Z",
+  "endedAt": "2026-12-07T08:53:53.347Z",
+  "durationMs": 1164116,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_db05c20acffe83TwuFdOAhlL5r",
+  "tokens": {
+    "input": 29111,
+    "output": 40241,
+    "reasoning": 0,
+    "cacheRead": 355594,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "cd7f90e6dcfc69de4a476441ebcf291c6182d80187710351574ff933cb3147d2"
+  }
+}

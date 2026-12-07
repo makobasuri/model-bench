@@ -1,0 +1,33 @@
+{
+  "task": "02-debugging",
+  "model": "llamacpp/bonsai-27b",
+  "agent": null,
+  "label": "bonsai-27b-t02-65k-r2",
+  "nonce": "55891589-ed1f-48fd-bbc8-b449a587638d",
+  "title": "bench:02:bonsai-27b-t02-65k-r2:55891589",
+  "startedAt": "2026-12-07T08:57:31.505Z",
+  "endedAt": "2026-12-07T09:01:30.370Z",
+  "durationMs": 238865,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_db0470927ffeU9Uu2GXlg6gp5S",
+  "tokens": {
+    "input": 22872,
+    "output": 7842,
+    "reasoning": 0,
+    "cacheRead": 291026,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "5d691223c429fd45393c2608d6cb980cbad07b83abedc246881f4ae5370af7b7",
+    "repo/package.json": "9aa738021dd1623e2425bc44918cc707fda58a60163ccb25f74e779dd768e571",
+    "repo/README.md": "a3f2b63010ba385706dabbdc6adc68e461b09969ade51c87e61bb20cae01044f",
+    "repo/src/cart.js": "d0d832ff12c66d97434cba42ad6149a850ba1581db6cdd65b1a07ec579ba8ebf",
+    "repo/src/catalog.js": "6e754a1ffd807387a349a26964cfd4d9262ac6615196625fc5f4edfa9861dc47",
+    "repo/src/money.js": "01147aa1de005fc93d714e75c34d95044fddffbd3bf138b1af37a436c6f7ace0",
+    "repo/test/cart.test.js": "2d655fc4025f89e5f0ef83d349c3f3f27928db677117ceabffeef0495589019d",
+    "repo/test/catalog.test.js": "fb7ba2bc910190b4ed5d4f40e5d85b15e97e689e34e325574eb0a1518e376e69"
+  }
+}
