@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Emberfall: Chronicles of the Shattered Crown — a dark fantasy RPG. Forge your flame, cross the realm of nine ashes, and decide which king the broken world will have." />
+<title>Emberfall: Chronicles of the Shattered Crown</title>
+<style>
+  :root {
+    --bg: #0a070c;
+    --bg-deep: #060409;
+    --panel: #140f1a;
+    --panel-2: #1a1322;
+    --border: rgba(255, 138, 61, 0.16);
+    --border-strong: rgba(255, 138, 61, 0.35);
+    --ink: #ece4d8;
+    --muted: #a59b90;
+    --ember: #ff7a3d;
+    --ember-hi: #ffc46b;
+    --gold: #d8a24a;
+    --serif: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img, svg, canvas { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1.5rem;
+    background: rgba(10, 7, 12, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .nav-brand svg { width: 30px; height: 30px; }
+  .nav-links { display: flex; gap: 1.4rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ember-hi); }
+  @media (max-width: 560px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255, 106, 38, 0.28), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(91, 58, 110, 0.25), transparent 70%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+  }
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-content { position: relative; z-index: 1; padding: 5rem 1.25rem; max-width: 880px; }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ember-hi);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 122, 61, 0.55), 0 0 90px rgba(255, 90, 30, 0.35);
+  }
+  .hero-subtitle {
+    margin-top: 0.5rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 3.4vw, 1.9rem);
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+  .hero-tagline { max-width: 560px; margin: 1.5rem auto 0; color: var(--muted); font-size: 1.05rem; }
+  .hero-cta { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.95rem 2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s, color 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #ff8a44, #e05a20);
+    color: #1a0d05;
+    border: 1px solid rgba(255, 196, 107, 0.5);
+    box-shadow: 0 0 24px rgba(255, 106, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 36px rgba(255, 106, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary.done {
+    background: linear-gradient(180deg, #7a9b5e, #4f7040);
+    box-shadow: 0 0 20px rgba(122, 155, 94, 0.35);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: rgba(255, 138, 61, 0.1); color: var(--ember-hi); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: cue 2.2s ease-in-out infinite;
+  }
+  @keyframes cue {
+    0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ---------- Sections (shared) ---------- */
+  section { padding: 5rem 1.25rem; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+  .section-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ember-hi);
+    margin-bottom: 0.75rem;
+  }
+  .section-title { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  .section-rule {
+    width: 90px;
+    height: 2px;
+    margin: 1rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--ember), transparent);
+  }
+
+  /* ---------- Features ---------- */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border);
+    padding: 1.75rem 1.5rem;
+    border-radius: 4px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 106, 38, 0.12);
+  }
+  .feature-icon { width: 56px; height: 56px; margin-bottom: 1.1rem; }
+  .feature-icon svg { width: 100%; height: 100%; }
+  .feature-card h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Lore ---------- */
+  .lore { background: linear-gradient(180deg, var(--bg), #0e0913 50%, var(--bg)); }
+  .lore-inner { max-width: 760px; margin: 0 auto; }
+  .lore p { color: var(--muted); margin-bottom: 1.25rem; font-size: 1.05rem; }
+  .lore-quote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 1.75rem;
+    border-left: 3px solid var(--ember);
+    background: rgba(255, 106, 38, 0.06);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ember-hi);
+  }
+
+  /* ---------- Specs ---------- */
+  .specs-toggle { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .specs-toggle button {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.25rem;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .specs-toggle button.active {
+    background: rgba(255, 106, 38, 0.15);
+    color: var(--ember-hi);
+    border-color: var(--border-strong);
+  }
+  .specs-table-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(20, 15, 26, 0.7);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid rgba(255, 138, 61, 0.08); }
+  thead th {
+    background: rgba(255, 138, 61, 0.08);
+    color: var(--ember-hi);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(255, 138, 61, 0.04); }
+  td.col-label { color: var(--ink); font-weight: 600; width: 20%; }
+  .specs-wrap.show-min .cell-rec { display: none; }
+  .specs-wrap.show-rec .cell-min { display: none; }
+  .specs-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 1.25rem; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 0.9rem;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--ember-hi); }
+  .faq-q .chev { flex-shrink: 0; width: 18px; height: 18px; transition: transform 0.3s; }
+  .faq-item.open .faq-q .chev { transform: rotate(180deg); }
+  .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; }
+  .faq-a-inner { overflow: hidden; }
+  .faq-a-inner p { padding: 0 1.25rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.25rem 2rem;
+    text-align: center;
+    background: var(--bg-deep);
+  }
+  .footer-brand { display: flex; align-items: center; justify-content: center; gap: 0.7rem; font-family: var(--serif); font-size: 1.2rem; }
+  .footer-brand svg { width: 28px; height: 28px; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; }
+  .footer-links a:hover { color: var(--ember-hi); }
+  .footer-copy { color: #6f685f; font-size: 0.8rem; }
+
+  @media (max-width: 480px) {
+    section { padding: 3.5rem 1rem; }
+    .hero-content { padding: 4rem 1rem; }
+    .hero-cta .btn { width: 100%; max-width: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll-cue { animation: none; }
+    .feature-card, .btn, .faq-a, .faq-q .chev { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="#hero" aria-label="Emberfall home">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 44 L18 20 L26 37 L32 14 L38 37 L46 20 L54 44 Z"/>
+        <line x1="8" y1="46" x2="56" y2="46"/>
+        <circle cx="32" cy="9" r="3"/>
+      </svg>
+      Emberfall
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#lore">World</a>
+      <a href="#specs">System Requirements</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="ember-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A new chapter in dark fantasy</p>
+      <h1 class="hero-title">Emberfall</h1>
+      <p class="hero-subtitle">Chronicles of the Shattered Crown</p>
+      <p class="hero-tagline">The crown that broke the world is scattered across nine realms — and only a flame that refuses to die can forge it whole again.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="cta-btn" type="button">Wishlist Now</button>
+        <button class="btn btn-ghost" id="lore-btn" type="button">Explore the World</button>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll</div>
+  </section>
+
+  <section id="features">
+    <div class="section-head">
+      <p class="section-eyebrow">Gameplay</p>
+      <h2 class="section-title">What You Can Build</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8 C36 15 45 22 45 33 C45 45 39 54 32 54 C25 54 19 45 19 33 C19 22 27 13 32 8 Z"/>
+            <path d="M32 28 C34 32 38 35 38 41 C38 46 35 49 32 49 C29 49 26 46 26 41 C26 36 29 32 32 28 Z" fill="rgba(255,138,68,0.25)"/>
+          </svg>
+        </div>
+        <h3>Forge Your Flame</h3>
+        <p>Every character is built around an ember — a shard of the Shattered Crown that grants a personal power set. Two flame-bearers with the same blade can fight in completely different ways.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 50 L24 20 L34 40 L40 26 L56 50 Z"/>
+            <path d="M38 14 L42 20 L38 26 L34 20 Z" fill="rgba(255,138,68,0.25)"/>
+          </svg>
+        </div>
+        <h3>Realm of Nine Ashes</h3>
+        <p>A handcrafted open world where the land itself is scarred, burning, and healing. Burned valleys grow back as embers; healed ones leave behind new ruins you did not know existed.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M56 32 L44 52.8 L20 52.8 L8 32 L20 11.2 L44 11.2 Z"/>
+            <path d="M56 32 L20 52.8 L20 11.2 Z"/>
+            <path d="M8 32 L44 52.8 L44 11.2 Z"/>
+          </svg>
+        </div>
+        <h3>No Two Battles the Same</h3>
+        <p>Combat is shaped by terrain, weather, and the state of the realm. A fight in a rain-soaked ruin plays differently from the same fight in a corridor of living flame.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 44 L18 20 L26 37 L32 14 L38 37 L46 20 L54 44 Z"/>
+            <line x1="8" y1="46" x2="56" y2="46"/>
+            <circle cx="32" cy="9" r="3"/>
+          </svg>
+        </div>
+        <h3>Choose the Shape of the End</h3>
+        <p>Three crowns, three endings. No quest log decides your fate — only the people you saved, betrayed, and left to burn. The world remembers every one.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="lore" id="lore">
+    <div class="section-head">
+      <p class="section-eyebrow">The World</p>
+      <h2 class="section-title">The Night the Crown Broke</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="lore-inner">
+      <p>In the age before the Ash, the Crown of Vael held the nine realms in balance. Its wearers never fought for power; they fought for order, and order was enough. Then, on the night known as Emberfall, the Crown shattered — not by an enemy, but by the grief of the one who wore it — and its fragments sank into the earth, opening veins of fire beneath the sky.</p>
+      <p>Now the realms burn slowly, and an old order calls itself the Emberwatch: keepers of flame who hunt the shards and decide which king the broken world will have. You are not their enemy, and you are not their hero. You are a flame that was not invited, and the world will not decide what you are for it.</p>
+      <blockquote class="lore-quote">&ldquo;The Crown did not fall to the world. The world fell to the Crown &mdash; and what is left is all fire and memory.&rdquo;</blockquote>
+      <p>Emberfall follows you through all nine realms, from the drowned citadel of Vael-Deep to the burning spires of the Ninth Ash. Every shard you recover changes the realm beneath your feet, and every choice you make decides whether the next era is crowned, cinder, or never.</p>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="section-head">
+      <p class="section-eyebrow">Prepare Your Machine</p>
+      <h2 class="section-title">System Requirements</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="specs-toggle" role="group" aria-label="Show minimum or recommended specifications">
+      <button type="button" data-spec="both" class="active">Both</button>
+      <button type="button" data-spec="min">Minimum</button>
+      <button type="button" data-spec="rec">Recommended</button>
+    </div>
+    <div class="specs-wrap show-both specs-table-wrap">
+      <table>
+        <caption class="visually-hidden" style="position:absolute;left:-9999px;">Emberfall system requirements</caption>
+        <thead>
+          <tr>
+            <th scope="col">Component</th>
+            <th scope="col" class="cell-min">Minimum</th>
+            <th scope="col" class="cell-rec">Recommended</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-label">OS</td>
+            <td class="cell-min">Windows 10 (64-bit)</td>
+            <td class="cell-rec">Windows 10 or 11 (64-bit)</td>
+          </tr>
+          <tr>
+            <td class="col-label">CPU</td>
+            <td class="cell-min">Intel Core i5-7400 or AMD Ryzen 5 2600</td>
+            <td class="cell-rec">Intel Core i5-9600K or AMD Ryzen 5 3600</td>
+          </tr>
+          <tr>
+            <td class="col-label">GPU</td>
+            <td class="cell-min">NVIDIA GTX 1060 (6 GB) or AMD RX 580 (8 GB)</td>
+            <td class="cell-rec">NVIDIA RTX 3060 (12 GB) or AMD RX 6650 XT (8 GB)</td>
+          </tr>
+          <tr>
+            <td class="col-label">RAM</td>
+            <td class="cell-min">8 GB</td>
+            <td class="cell-rec">16 GB</td>
+          </tr>
+          <tr>
+            <td class="col-label">Storage</td>
+            <td class="cell-min">60 GB free (SSD)</td>
+            <td class="cell-rec">80 GB free (NVMe SSD recommended)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="specs-note">Minimum targets 1080p / 30 FPS on low settings; recommended targets 1440p / 60 FPS on high settings.</p>
+  </section>
+
+  <section id="faq">
+    <div class="section-head">
+      <p class="section-eyebrow">Questions</p>
+      <h2 class="section-title">Frequently Asked</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1">
+          When does Emberfall release?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a" id="faq-a1">
+          <div class="faq-a-inner">
+            <p>Emberfall: Chronicles of the Shattered Crown arrives on PC in early 2028. The exact date will be announced at the Emberwatch Festival, the game&rsquo;s live showcase.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">
+          Is this single-player or multiplayer?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a" id="faq-a2">
+          <div class="faq-a-inner">
+            <p>Emberfall is a single-player campaign, with an optional co-op &ldquo;Ashwalk&rdquo; mode for up to four players that opens in the later realms.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">
+          Do I need a controller?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a" id="faq-a3">
+          <div class="faq-a-inner">
+            <p>No. The game supports keyboard and mouse as well as full controller support, with a full remapping screen in the settings.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">
+          Are there microtransactions?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a" id="faq-a4">
+          <div class="faq-a-inner">
+            <p>There are no microtransactions and no pay-to-win content. A single optional cosmetic &ldquo;Hearthside&rdquo; pack will be available at launch.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">
+          Can I play offline?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a" id="faq-a5">
+          <div class="faq-a-inner">
+            <p>The full campaign works completely offline. Online features are limited to co-op Ashwalk and the community flame board.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#ff8a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 44 L18 20 L26 37 L32 14 L38 37 L46 20 L54 44 Z"/>
+        <line x1="8" y1="46" x2="56" y2="46"/>
+        <circle cx="32" cy="9" r="3"/>
+      </svg>
+      Emberfall: Chronicles of the Shattered Crown
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#lore">World</a>
+      <a href="#specs">System Requirements</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Vaelforge Studios. All rights reserved. Emberfall is a fictional game; this is a concept landing page.</p>
+  </footer>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Ember particle canvas (hero) ---------- */
+      var canvas = document.getElementById('ember-canvas');
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var rafId = null;
+      var dpr = 1;
+      var W = 0, H = 0;
+      var t = 0;
+
+      var PALETTE = [
+        [255, 196, 107],
+        [255, 138, 61],
+        [255, 94, 46],
+        [255, 208, 138]
+      ];
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+
+      function makeParticle(initial) {
+        return {
+          x: rand(0, W),
+          y: initial ? rand(0, H) : H + rand(0, 40),
+          vx: rand(-0.15, 0.15),
+          vy: rand(-0.9, -0.35),
+          r: rand(1, 3.4),
+          life: rand(80, 220),
+          maxLife: 220,
+          color: PALETTE[(Math.random() * PALETTE.length) | 0],
+          phase: rand(0, Math.PI * 2),
+          amp: rand(0.15, 0.6)
+        };
+      }
+
+      function countForSize() {
+        return Math.max(50, Math.min(160, Math.round(W / 10)));
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnAll() {
+        particles.length = 0;
+        var n = countForSize();
+        for (var i = 0; i < n; i++) particles.push(makeParticle(true));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          var alpha = Math.max(0, p.life / p.maxLife) * 0.85;
+          var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          g.addColorStop(0, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + alpha + ')');
+          g.addColorStop(0.5, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + (alpha * 0.4) + ')');
+          g.addColorStop(1, 'rgba(255, 80, 30, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      function tick() {
+        t += 1;
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.02 + p.phase) * p.amp * 0.15;
+          p.life--;
+          if (p.life <= 0 || p.y < -20) {
+            particles[i] = makeParticle(false);
+          }
+        }
+        draw();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function start() {
+        if (reducedMotion || rafId) return;
+        rafId = requestAnimationFrame(tick);
+      }
+      function stop() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      }
+
+      resize();
+      spawnAll();
+      if (reducedMotion) {
+        draw(); // static field, no animation
+      } else {
+        start();
+        var hero = document.getElementById('hero');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) start(); else stop();
+          });
+        }, { threshold: 0.1 });
+        observer.observe(hero);
+      }
+
+      window.addEventListener('resize', function () {
+        resize();
+        spawnAll();
+      });
+
+      /* ---------- Spec toggle (minimum / recommended / both) ---------- */
+      var specWrap = document.getElementById('specs') && document.querySelector('#specs .specs-wrap');
+      var specToggle = document.querySelector('#specs .specs-toggle');
+      if (specWrap && specToggle) {
+        specToggle.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-spec]');
+          if (!btn) return;
+          specToggle.querySelectorAll('button[data-spec]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          specWrap.classList.remove('show-min', 'show-rec', 'show-both');
+          specWrap.classList.add('show-' + btn.getAttribute('data-spec'));
+        });
+      }
+
+      /* ---------- FAQ accordion ---------- */
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        var btn = item.querySelector('.faq-q');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          document.querySelectorAll('.faq-item.open').forEach(function (o) {
+            if (o !== item) {
+              o.classList.remove('open');
+              var qb = o.querySelector('.faq-q');
+              if (qb) qb.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      });
+
+      /* ---------- Hero CTA buttons ---------- */
+      var ctaBtn = document.getElementById('cta-btn');
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', function () {
+          ctaBtn.classList.add('done');
+          ctaBtn.textContent = 'Wishlisted \u2713';
+          var target = document.getElementById('specs');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      var loreBtn = document.getElementById('lore-btn');
+      if (loreBtn) {
+        loreBtn.addEventListener('click', function () {
+          var target = document.getElementById('lore');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      /* ---------- Footer year ---------- */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
