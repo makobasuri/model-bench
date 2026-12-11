@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Emberfall: Chronicles of the Shattered Crown — a dark-fantasy PC RPG. The crown lies broken. The embers remember.">
+<meta name="theme-color" content="#0b0910">
+<title>Emberfall: Chronicles of the Shattered Crown</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c1 4-3 5-3 9a3 3 0 0 0 6 0c2 2 3 4 3 6a6 6 0 0 1-12 0c0-4 3-6 2-9 1 1 3 1 4 0-1-2 0-4 0-6z' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<script>document.documentElement.className += ' js';</script>
+<style>
+  /* ============================================================
+     EMBERFALL — self-contained dark-fantasy landing page
+     All styles inline. No external fonts, images, or requests.
+     ============================================================ */
+
+  :root{
+    --bg:        #0b0910;
+    --bg-2:      #120e1a;
+    --panel:     #171221;
+    --panel-2:   #1e1730;
+    --line:      rgba(217,164,65,.14);
+    --line-soft: rgba(217,164,65,.08);
+    --ember:     #ff7a2f;
+    --ember-hot: #ffb347;
+    --gold:      #d9a441;
+    --gold-dim:  #9a742f;
+    --text:      #ece5d8;
+    --text-dim:  #b3a996;
+    --text-faint:#7d7488;
+    --danger:    #e0503c;
+    --font-display:'Palatino Linotype','Book Antiqua',Palatino,Georgia,'Times New Roman',serif;
+    --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --radius:14px;
+    --shadow-glow:0 0 40px rgba(255,122,47,.18);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:var(--font-body);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,122,47,.08), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(120,60,200,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:rgba(255,122,47,.35); color:#fff; }
+
+  a{ color:inherit; text-decoration:none; }
+  img,svg,canvas{ display:block; max-width:100%; }
+  button{ font:inherit; cursor:pointer; }
+
+  :focus-visible{
+    outline:2px solid var(--ember-hot);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .container{ width:min(1120px, 92%); margin-inline:auto; }
+
+  /* ---------- Skip link (a11y) ---------- */
+  .skip-link{
+    position:absolute; left:-999px; top:0; z-index:200;
+    background:var(--ember); color:#1a0d05; padding:.6rem 1rem; border-radius:0 0 8px 0;
+    font-weight:700;
+  }
+  .skip-link:focus{ left:0; }
+
+  /* ---------- Navigation ---------- */
+  .nav{
+    position:sticky; top:0; z-index:100;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    background:rgba(11,9,16,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; padding:.8rem 0; flex-wrap:wrap;
+  }
+  .brand{
+    display:flex; align-items:center; gap:.6rem;
+    font-family:var(--font-display); font-weight:700; letter-spacing:.14em;
+    font-size:1rem; text-transform:uppercase; color:var(--gold);
+    white-space:nowrap;
+  }
+  .brand svg{ width:26px; height:26px; filter:drop-shadow(0 0 6px rgba(255,122,47,.5)); }
+  .nav-links{
+    display:flex; gap:1.4rem; list-style:none; flex-wrap:wrap;
+    font-size:.85rem; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .nav-links a{
+    color:var(--text-dim); padding:.35rem 0; position:relative; transition:color .2s;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+    background:linear-gradient(90deg,var(--ember),var(--gold)); transition:width .25s;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a:hover::after{ width:100%; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; min-height:92vh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden;
+    border-bottom:1px solid var(--line-soft);
+    background:
+      radial-gradient(700px 340px at 50% 118%, rgba(255,122,47,.22), transparent 70%),
+      radial-gradient(500px 300px at 15% 0%, rgba(90,40,140,.12), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  #ember-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:1;
+  }
+  .hero-content{ position:relative; z-index:2; padding:5rem 1rem 6rem; max-width:820px; }
+
+  .crown-emblem{
+    width:84px; height:84px; margin:0 auto 1.6rem;
+    filter:drop-shadow(0 0 18px rgba(255,122,47,.45));
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-8px);} }
+
+  .hero-kicker{
+    font-size:.8rem; letter-spacing:.42em; text-transform:uppercase;
+    color:var(--ember-hot); margin-bottom:1rem; font-weight:600;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.1rem, 9vw, 5.4rem);
+    line-height:1.02; letter-spacing:.06em; text-transform:uppercase;
+    background:linear-gradient(180deg, #ffe9c9 0%, var(--gold) 55%, var(--ember) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 60px rgba(255,122,47,.25);
+    margin-bottom:.6rem;
+  }
+  .hero .subtitle{
+    font-family:var(--font-display);
+    font-size:clamp(1rem, 3.4vw, 1.5rem);
+    letter-spacing:.28em; text-transform:uppercase; color:var(--text-dim);
+    margin-bottom:1.6rem;
+  }
+  .hero .tagline{
+    font-size:clamp(1rem, 2.4vw, 1.2rem); color:var(--text-dim);
+    max-width:560px; margin:0 auto 2.4rem; font-style:italic;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding:.95rem 2.2rem; border-radius:999px; border:1px solid transparent;
+    font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.9rem;
+    transition:transform .15s, box-shadow .25s, background .25s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--ember) 0%, #ff9a3d 100%);
+    color:#22100a;
+    box-shadow:0 6px 30px rgba(255,122,47,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 40px rgba(255,122,47,.5); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-ghost{
+    background:transparent; color:var(--gold); border-color:var(--gold-dim);
+  }
+  .btn-ghost:hover{ border-color:var(--gold); background:rgba(217,164,65,.08); }
+
+  .hero-scroll{
+    position:absolute; bottom:1.4rem; left:50%; transform:translateX(-50%);
+    z-index:2; color:var(--text-faint); font-size:.75rem; letter-spacing:.3em;
+    text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:.4rem;
+  }
+  .hero-scroll svg{ width:18px; height:18px; animation:bob 2s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+
+  /* ---------- Section scaffolding ---------- */
+  section{ padding:5.5rem 0; position:relative; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 3.2rem; }
+  .eyebrow{
+    font-size:.75rem; letter-spacing:.4em; text-transform:uppercase;
+    color:var(--ember); font-weight:700; margin-bottom:.8rem;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-size:clamp(1.8rem, 5vw, 2.6rem); letter-spacing:.05em; text-transform:uppercase;
+    color:var(--text); margin-bottom:.8rem;
+  }
+  .section-head p{ color:var(--text-dim); }
+  .ornament{
+    display:flex; align-items:center; justify-content:center; gap:.8rem; margin-top:1.2rem;
+    color:var(--gold-dim);
+  }
+  .ornament::before,.ornament::after{
+    content:""; height:1px; width:70px;
+    background:linear-gradient(90deg, transparent, var(--gold-dim));
+  }
+  .ornament::after{ background:linear-gradient(90deg, var(--gold-dim), transparent); }
+  .ornament svg{ width:18px; height:18px; }
+
+  /* ---------- Features ---------- */
+  .features-grid{
+    display:grid; gap:1.4rem;
+    grid-template-columns:repeat(auto-fit, minmax(min(255px,100%),1fr));
+  }
+  .feature-card{
+    background:linear-gradient(180deg, var(--panel) 0%, var(--bg-2) 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:2rem 1.6rem;
+    position:relative; overflow:hidden;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .feature-card::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(300px 120px at 50% -20%, rgba(255,122,47,.14), transparent 70%);
+    opacity:0; transition:opacity .3s;
+  }
+  .feature-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,122,47,.4);
+    box-shadow:var(--shadow-glow);
+  }
+  .feature-card:hover::before{ opacity:1; }
+  .feature-icon{
+    width:52px; height:52px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,122,47,.1); border:1px solid rgba(255,122,47,.3);
+    color:var(--ember-hot); margin-bottom:1.3rem;
+  }
+  .feature-icon svg{ width:26px; height:26px; }
+  .feature-card h3{
+    font-family:var(--font-display); font-size:1.25rem; letter-spacing:.04em;
+    margin-bottom:.6rem; color:var(--text);
+  }
+  .feature-card p{ color:var(--text-dim); font-size:.95rem; }
+
+  /* ---------- Lore ---------- */
+  .lore{
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(255,122,47,.06), transparent 70%),
+      var(--bg-2);
+    border-block:1px solid var(--line-soft);
+  }
+  .lore-grid{
+    display:grid; gap:2.5rem; align-items:center;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:820px){
+    .lore-grid{ grid-template-columns:1.1fr .9fr; }
+  }
+  .lore-text h2{
+    font-family:var(--font-display); font-size:clamp(1.7rem,4.5vw,2.4rem);
+    letter-spacing:.05em; text-transform:uppercase; margin-bottom:1.2rem;
+  }
+  .lore-text p{ color:var(--text-dim); margin-bottom:1.1rem; font-size:1.02rem; }
+  .lore-text p strong{ color:var(--gold); font-weight:600; }
+  .lore-quote{
+    border-left:3px solid var(--ember);
+    padding:.4rem 0 .4rem 1.2rem; margin:1.6rem 0;
+    font-family:var(--font-display); font-style:italic; font-size:1.1rem; color:var(--text);
+  }
+  .lore-quote small{ display:block; margin-top:.5rem; color:var(--text-faint); font-style:normal; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; }
+
+  .lore-art{
+    position:relative; border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, #1a1326 0%, #0e0a16 100%);
+    min-height:320px;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .lore-art svg{ width:100%; height:auto; }
+
+  /* ---------- System Requirements ---------- */
+  .specs-wrap{ max-width:860px; margin:0 auto; }
+  .spec-toggle{
+    display:flex; align-items:center; justify-content:center; gap:.9rem;
+    margin-bottom:2rem; flex-wrap:wrap;
+  }
+  .spec-toggle .label{
+    font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--text-faint);
+  }
+  .segmented{
+    display:inline-flex; border:1px solid var(--line); border-radius:999px;
+    background:var(--panel); padding:4px; gap:4px;
+  }
+  .segmented button{
+    border:none; background:transparent; color:var(--text-dim);
+    padding:.55rem 1.4rem; border-radius:999px; font-size:.85rem;
+    letter-spacing:.08em; text-transform:uppercase; font-weight:600;
+    transition:background .2s, color .2s;
+  }
+  .segmented button.active{
+    background:linear-gradient(135deg, var(--ember), #ff9a3d);
+    color:#22100a; box-shadow:0 2px 12px rgba(255,122,47,.4);
+  }
+
+  .spec-table-scroll{ overflow-x:auto; border-radius:var(--radius); border:1px solid var(--line); }
+  table.specs{
+    width:100%; border-collapse:collapse; min-width:560px;
+    background:var(--panel);
+  }
+  .specs caption{
+    caption-side:top; text-align:left; padding:1rem 1.2rem;
+    color:var(--text-faint); font-size:.85rem;
+  }
+  .specs th,.specs td{
+    padding:1rem 1.2rem; text-align:left; border-top:1px solid var(--line-soft);
+    vertical-align:top; font-size:.95rem;
+  }
+  .specs thead th{
+    border-top:none; font-family:var(--font-display); letter-spacing:.1em;
+    text-transform:uppercase; font-size:.85rem; color:var(--gold);
+    background:var(--panel-2);
+  }
+  .specs tbody th{
+    color:var(--text-dim); font-weight:600; width:22%;
+    font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+    background:rgba(255,255,255,.015);
+  }
+  .specs td{ color:var(--text); }
+  .specs td small{ display:block; color:var(--text-faint); font-size:.8rem; margin-top:.2rem; }
+
+  /* column focus states driven by data-spec on wrapper */
+  .specs-wrap[data-spec="min"] .col-rec,
+  .specs-wrap[data-spec="rec"] .col-min{
+    opacity:.38; filter:saturate(.6);
+  }
+  .specs-wrap[data-spec="min"] .col-min,
+  .specs-wrap[data-spec="rec"] .col-rec{
+    background:rgba(255,122,47,.06);
+    box-shadow:inset 2px 0 0 var(--ember), inset -2px 0 0 var(--ember);
+  }
+
+  @media (max-width:640px){
+    /* on narrow screens, show only the selected spec set */
+    .specs-wrap[data-spec="min"] .col-rec{ display:none; }
+    .specs-wrap[data-spec="rec"] .col-min{ display:none; }
+    table.specs{ min-width:0; }
+    .specs tbody th{ width:34%; }
+  }
+
+  .spec-note{
+    margin-top:1.2rem; text-align:center; color:var(--text-faint); font-size:.85rem;
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  .faq{ max-width:760px; margin:0 auto; }
+  .faq-item{
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); margin-bottom:.9rem; overflow:hidden;
+  }
+  .faq-q{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    background:transparent; border:none; color:var(--text);
+    padding:1.15rem 1.4rem; text-align:left; font-weight:600; font-size:1rem;
+    letter-spacing:.02em;
+  }
+  .faq-q .chev{
+    flex:none; width:22px; height:22px; color:var(--ember);
+    transition:transform .3s;
+  }
+  .faq-item.open .faq-q .chev{ transform:rotate(180deg); }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+  }
+  .faq-a-inner{
+    padding:0 1.4rem 1.3rem; color:var(--text-dim); font-size:.95rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);
+    background:linear-gradient(180deg, var(--bg) 0%, #080610 100%);
+    padding:3.5rem 0 2.5rem;
+  }
+  .footer-grid{
+    display:grid; gap:2rem; grid-template-columns:1fr;
+    margin-bottom:2.5rem;
+  }
+  @media (min-width:700px){
+    .footer-grid{ grid-template-columns:2fr 1fr 1fr; }
+  }
+  .footer-brand .brand{ margin-bottom:.8rem; }
+  .footer-brand p{ color:var(--text-faint); font-size:.9rem; max-width:340px; }
+  .footer-col h4{
+    font-size:.8rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:1rem;
+  }
+  .footer-col ul{ list-style:none; }
+  .footer-col li{ margin-bottom:.6rem; }
+  .footer-col a{ color:var(--text-dim); font-size:.9rem; transition:color .2s; }
+  .footer-col a:hover{ color:var(--ember-hot); }
+  .footer-bottom{
+    border-top:1px solid var(--line-soft); padding-top:1.6rem;
+    display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    color:var(--text-faint); font-size:.8rem;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:2rem; transform:translate(-50%, 20px);
+    background:var(--panel-2); border:1px solid rgba(255,122,47,.4);
+    color:var(--text); padding:.9rem 1.6rem; border-radius:999px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5), var(--shadow-glow);
+    opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+    z-index:300; font-size:.9rem; max-width:90%;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+  .toast strong{ color:var(--ember-hot); }
+
+  /* ---------- Reveal-on-scroll (progressive enhancement) ----------
+     Hidden only when JS is available (.js on <html>), so content is
+     never invisible if scripts fail or are disabled. */
+  .js .will-reveal{ opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .js .will-reveal.revealed{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{
+      animation-duration:.001s !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001s !important;
+    }
+    .js .will-reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" aria-label="Primary">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Emberfall home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a2f"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 42 L10 24 L22 32 L32 12 L42 32 L54 24 L54 42 Z" fill="none" stroke="url(#brandGrad)" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="10" y="46" width="44" height="6" rx="3" fill="url(#brandGrad)"/>
+        <path d="M32 12 L28 22 L34 27 L29 36" fill="none" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Emberfall
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#lore">World</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <svg class="crown-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9c9"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#ff7a2f"/>
+        </linearGradient>
+      </defs>
+      <path d="M8 44 L8 22 L21 31 L32 10 L43 31 L56 22 L56 44 Z" fill="none" stroke="url(#crownGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="8" y="48" width="48" height="7" rx="3.5" fill="url(#crownGrad)"/>
+      <path d="M32 10 L27 21 L34 27 L28 38" fill="none" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M38 4 l5 7 -6 3 z" fill="#ffb347"/>
+      <circle cx="20" cy="40" r="2.4" fill="#ff7a2f"/>
+      <circle cx="44" cy="40" r="2.4" fill="#ff7a2f"/>
+    </svg>
+    <p class="hero-kicker">A Dark-Fantasy PC RPG</p>
+    <h1>Emberfall</h1>
+    <p class="subtitle">Chronicles of the Shattered Crown</p>
+    <p class="tagline">The crown lies broken. The embers remember. Rebuild a kingdom from the ashes&nbsp;— or watch it burn twice.</p>
+    <button class="btn btn-primary" id="cta-btn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c2 2 3 4 3 6a6 6 0 0 1-12 0c0-4 3-6 2-9 1 1 3 1 4 0-1-2 0-4 0-6z"/></svg>
+      Wishlist Now
+    </button>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Descend</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head will-reveal">
+      <p class="eyebrow">Forge Your Fate</p>
+      <h2 id="features-title">Four Pillars of the Fall</h2>
+      <p>Every system in Emberfall is built to make the world feel broken — and to let you decide what rises from the rubble.</p>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card will-reveal">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l8 10-8 10-8-10z"/><path d="M12 7v10"/><path d="M9 12h6"/>
+          </svg>
+        </div>
+        <h3>Carve Your Legend</h3>
+        <p>No two journeys burn alike. Fuse warring disciplines into hybrid classes, etch sigils into your own flesh for power, and let every scar rewrite how you fight.</p>
+      </article>
+      <article class="feature-card will-reveal">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19l6-11 4 6 3-4 5 9z"/><path d="M12 3l-2 5 3 2-2 4"/>
+          </svg>
+        </div>
+        <h3>The Shattered Realm</h3>
+        <p>Cross a kingdom split into floating isles of ash and memory. Unravel ancient wards, tame storm-broken roads, and choose which ruins stay buried forever.</p>
+      </article>
+      <article class="feature-card will-reveal">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c0 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-2-4-.3 1.2-1.1 1.8-2 2 .8-2.4 0-5 0-7z"/>
+            <path d="M12 21a2.5 2.5 0 0 0 2.5-2.5c0-1.4-1.4-2-2.5-3.5-1.1 1.5-2.5 2.1-2.5 3.5A2.5 2.5 0 0 0 12 21z"/>
+          </svg>
+        </div>
+        <h3>Ember-Bound Combat</h3>
+        <p>Wield living fire that answers to your will — or hungers for it. Chain sparks into brutal combos, feed the blaze to shatter guard, and risk becoming the flame you command.</p>
+      </article>
+      <article class="feature-card will-reveal">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21v-8"/><path d="M12 13l-6-6"/><path d="M12 13l6-6"/><path d="M6 7V4"/><path d="M18 7V4"/>
+          </svg>
+        </div>
+        <h3>Choices That Scorch</h3>
+        <p>The Crown remembers every oath and every betrayal. Allies turn, cities fall, and the ending you earn is the one the world was never meant to forget.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LORE / WORLD ================= -->
+<section class="lore" id="lore" aria-labelledby="lore-title">
+  <div class="container lore-grid">
+    <div class="lore-text will-reveal">
+      <p class="eyebrow">The World of Valdris</p>
+      <h2 id="lore-title">Nine Days of Fire</h2>
+      <p>When the <strong>Shattered Crown</strong> was broken, the sky rained ember and the great kingdom of Valdris burned for nine days. The royal bloodline — the <strong>Emberwrights</strong> — vanished with the throne, and their fire scattered into a thousand dying sparks across the land.</p>
+      <div class="lore-quote">
+        “A crown is only steel and oath. Break the oath, and even kings become kindling.”
+        <small>— Last entry of Archivist Solen, before the fire took the archive</small>
+      </div>
+      <p>Now, centuries later, the sparks are calling. Dead wards flicker back to life. Ash moves against the wind. And you — marked by a spark that refused to die — are the only one who can gather the falling crown before a rival claims its flame, or let the world burn a second time.</p>
+    </div>
+    <div class="lore-art will-reveal" aria-hidden="true">
+      <!-- Procedural-ish skyline of broken isles, drawn as inline SVG -->
+      <svg viewBox="0 0 400 340" role="img" aria-label="Illustration of floating ash isles above a burning valley">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#241531"/><stop offset=".6" stop-color="#1a1026"/><stop offset="1" stop-color="#0e0a16"/>
+          </linearGradient>
+          <linearGradient id="isleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a2a4a"/><stop offset="1" stop-color="#171021"/>
+          </linearGradient>
+          <radialGradient id="fireGlow" cx=".5" cy="1" r=".8">
+            <stop offset="0" stop-color="rgba(255,122,47,.55)"/><stop offset="1" stop-color="rgba(255,122,47,0)"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="340" fill="url(#skyGrad)"/>
+        <circle cx="320" cy="60" r="34" fill="#d9a441" opacity=".18"/>
+        <circle cx="320" cy="60" r="22" fill="#ffe9c9" opacity=".12"/>
+        <!-- distant isles -->
+        <path d="M40 150 l60 0 -12 26 -30 8 -26 -14z" fill="url(#isleGrad)" opacity=".7"/>
+        <path d="M250 120 l70 0 -14 30 -34 10 -30 -18z" fill="url(#isleGrad)" opacity=".6"/>
+        <!-- central broken isle with crown spire -->
+        <path d="M120 200 l160 0 -20 44 -50 20 -60 -10 -38 -30z" fill="url(#isleGrad)"/>
+        <path d="M196 200 l4 -70 8 0 4 70z" fill="#2a1c3a"/>
+        <path d="M192 130 l12 -18 12 18 -6 0 -6 -8 -6 8z" fill="#d9a441"/>
+        <path d="M204 118 l-3 10 5 4 -4 8" stroke="#ff7a2f" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- cracks of fire under isles -->
+        <path d="M150 250 q10 30 -6 60" stroke="#ff7a2f" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+        <path d="M230 255 q-6 34 10 58" stroke="#ff9a3d" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+        <ellipse cx="200" cy="330" rx="180" ry="40" fill="url(#fireGlow)"/>
+        <!-- embers -->
+        <circle cx="90" cy="90" r="2" fill="#ffb347"/><circle cx="150" cy="60" r="1.6" fill="#ff7a2f"/>
+        <circle cx="260" cy="80" r="2" fill="#ffb347"/><circle cx="330" cy="140" r="1.5" fill="#ff9a3d"/>
+        <circle cx="60" cy="220" r="1.8" fill="#ff7a2f"/><circle cx="350" cy="230" r="2" fill="#ffb347"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM REQUIREMENTS ================= -->
+<section id="specs" aria-labelledby="specs-title">
+  <div class="container">
+    <div class="section-head will-reveal">
+      <p class="eyebrow">Prepare Your Rig</p>
+      <h2 id="specs-title">System Requirements</h2>
+      <p>Emberfall is built for PC. Toggle between the minimum and recommended sets to see what your machine needs to survive the fall.</p>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+    </div>
+
+    <div class="specs-wrap will-reveal" data-spec="rec">
+      <div class="spec-toggle">
+        <span class="label" id="spec-toggle-label">Show specs:</span>
+        <div class="segmented" role="group" aria-labelledby="spec-toggle-label">
+          <button type="button" data-spec-btn="min" aria-pressed="false">Minimum</button>
+          <button type="button" data-spec-btn="rec" class="active" aria-pressed="true">Recommended</button>
+        </div>
+      </div>
+
+      <div class="spec-table-scroll">
+        <table class="specs">
+          <caption>Emberfall: Chronicles of the Shattered Crown — PC requirements</caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col" class="col-min">Minimum</th>
+              <th scope="col" class="col-rec">Recommended</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">OS</th>
+              <td class="col-min">Windows 10 64-bit<small>Version 1909 or newer</small></td>
+              <td class="col-rec">Windows 11 64-bit<small>Latest service pack</small></td>
+            </tr>
+            <tr>
+              <th scope="row">CPU</th>
+              <td class="col-min">Intel Core i5-6400<small>or AMD Ryzen 3 1200</small></td>
+              <td class="col-rec">Intel Core i7-10700K<small>or AMD Ryzen 7 5800X</small></td>
+            </tr>
+            <tr>
+              <th scope="row">GPU</th>
+              <td class="col-min">NVIDIA GTX 1050 Ti<small>or AMD Radeon RX 560 — 4&nbsp;GB VRAM</small></td>
+              <td class="col-rec">NVIDIA RTX 3060<small>or AMD Radeon RX 6600 XT — 8&nbsp;GB VRAM</small></td>
+            </tr>
+            <tr>
+              <th scope="row">RAM</th>
+              <td class="col-min">8 GB</td>
+              <td class="col-rec">16 GB</td>
+            </tr>
+            <tr>
+              <th scope="row">Storage</th>
+              <td class="col-min">45 GB available<small>SSD required</small></td>
+              <td class="col-rec">45 GB available<small>NVMe SSD recommended</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note">Controller and keyboard supported. Ultra-wide displays supported from minimum settings upward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head will-reveal">
+      <p class="eyebrow">Whispers from the Ash</p>
+      <h2 id="faq-title">Frequently Asked</h2>
+    </div>
+    <div class="faq will-reveal">
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1" id="faq-q-1">
+            When is Emberfall releasing?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+          <div class="faq-a-inner">Emberfall is coming to PC in 2027. Wishlist the page and we’ll send one raven when the gates open — no spam, only fire.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2" id="faq-q-2">
+            Will there be co-op?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+          <div class="faq-a-inner">Yes. Emberfall launches with the full solo campaign plus two-player “ember-bonded” co-op for the shattered realms. Your partner’s choices still scorch the world — just differently.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3" id="faq-q-3">
+            Is there a demo or beta?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+          <div class="faq-a-inner">A playable prologue, “The Nine Days,” arrives with the next beta wave. Watch this space — and keep your hands near the flame.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path d="M10 42 L10 24 L22 32 L32 12 L42 32 L54 24 L54 42 Z" fill="none" stroke="#d9a441" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="10" y="46" width="44" height="6" rx="3" fill="#d9a441"/>
+            <path d="M32 12 L28 22 L34 27 L29 36" fill="none" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          Emberfall
+        </a>
+        <p>A dark-fantasy action RPG from the fictional studio Ashen Vault Studios. The crown is broken; the story is yours to burn.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Game</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#lore">World &amp; Lore</a></li>
+          <li><a href="#specs">System Requirements</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#top">Ashen Vault Studios</a></li>
+          <li><a href="#top">Press Kit</a></li>
+          <li><a href="#top">Careers</a></li>
+          <li><a href="#top">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ashen Vault Studios. Emberfall and the Shattered Crown are fictional.</span>
+      <span>This is a demo landing page — all names, lore, and artwork are original works of fiction.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <strong>The call is answered.</strong> Your wish is recorded in ember. ⚔
+</div>
+
+<script>
+/* ============================================================
+   EMBERFALL — inline JavaScript
+   Interactions:
+     1. Canvas ember-particle effect (hero)
+     2. Spec set toggle (minimum vs recommended)
+     3. FAQ accordion
+     4. CTA toast + scroll-reveal enhancements
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. Ember particle canvas ---------- */
+  (function embers() {
+    var canvas = document.getElementById('ember-canvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0;
+    var particles = [];
+    var running = false;
+    var rafId = null;
+
+    function resize() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(1, Math.floor(rect.width));
+      h = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(fromBottom) {
+      return {
+        x: Math.random() * w,
+        y: fromBottom ? h + Math.random() * 40 : Math.random() * h,
+        size: Math.random() * 2.2 + 0.8,
+        vy: (Math.random() * 0.7 + 0.35),
+        vx: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.5 + 0.25,
+        flick: Math.random() * 0.06 + 0.02,
+        hue: 18 + Math.random() * 26,
+        life: Math.random() * 100
+      };
+    }
+
+    function targetCount() {
+      return Math.max(30, Math.min(140, Math.floor((w * h) / 14000)));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      var target = targetCount();
+      while (particles.length < target) particles.push(spawn(true));
+      if (particles.length > target) particles.length = target;
+
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.life += 1;
+        p.y -= p.vy;
+        p.x += p.vx + Math.sin(p.life * p.flick) * 0.4;
+
+        var flicker = 0.7 + 0.3 * Math.sin(p.life * p.flick * 4);
+        var a = p.alpha * flicker;
+        var r = p.size * 4;
+
+        var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        grad.addColorStop(0, 'hsla(' + p.hue + ',100%,62%,' + a + ')');
+        grad.addColorStop(0.4, 'hsla(' + p.hue + ',100%,52%,' + (a * 0.5) + ')');
+        grad.addColorStop(1, 'hsla(' + p.hue + ',100%,50%,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.y < -20 || p.x < -30 || p.x > w + 30) {
+          particles[i] = spawn(true);
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function start() {
+      if (running || reduceMotion) return;
+      running = true;
+      rafId = requestAnimationFrame(step);
+    }
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    function drawStatic() {
+      // Single calm frame for reduced-motion users.
+      resize();
+      ctx.clearRect(0, 0, w, h);
+      var n = Math.floor(targetCount() * 0.5);
+      for (var i = 0; i < n; i++) {
+        var p = spawn(false);
+        var r = p.size * 3;
+        var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        grad.addColorStop(0, 'hsla(' + p.hue + ',100%,62%,.35)');
+        grad.addColorStop(1, 'hsla(' + p.hue + ',100%,50%,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    resize();
+    if (reduceMotion) {
+      drawStatic();
+    } else {
+      start();
+      // Pause when the hero scrolls out of view or the tab is hidden.
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+        }, { threshold: 0 });
+        io.observe(canvas);
+      }
+      document.addEventListener('visibilitychange', function () {
+        document.hidden ? stop() : start();
+      });
+    }
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        if (reduceMotion) drawStatic();
+      }, 150);
+    });
+  })();
+
+  /* ---------- 2. Spec toggle ---------- */
+  (function specToggle() {
+    var wrap = document.querySelector('.specs-wrap');
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-spec-btn]'));
+    if (!wrap || !buttons.length) return;
+
+    function apply(value) {
+      wrap.setAttribute('data-spec', value);
+      buttons.forEach(function (b) {
+        var active = b.getAttribute('data-spec-btn') === value;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute('data-spec-btn'));
+      });
+    });
+
+    apply(wrap.getAttribute('data-spec') || 'rec');
+  })();
+
+  /* ---------- 3. FAQ accordion ---------- */
+  (function accordion() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+    if (!items.length) return;
+
+    function close(item) {
+      var btn = item.querySelector('.faq-q');
+      var panel = item.querySelector('.faq-a');
+      item.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      panel.style.maxHeight = '0px';
+    }
+    function open(item) {
+      var btn = item.querySelector('.faq-q');
+      var panel = item.querySelector('.faq-a');
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+
+    items.forEach(function (item) {
+      var btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        items.forEach(close);           // close others (single-open accordion)
+        if (!isOpen) open(item);
+      });
+    });
+
+    // Keep an open panel correctly sized on resize.
+    window.addEventListener('resize', function () {
+      items.forEach(function (item) {
+        if (item.classList.contains('open')) {
+          var panel = item.querySelector('.faq-a');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  })();
+
+  /* ---------- 4. CTA toast ---------- */
+  (function cta() {
+    var btn = document.getElementById('cta-btn');
+    var toast = document.getElementById('toast');
+    if (!btn || !toast) return;
+    var timer;
+    btn.addEventListener('click', function () {
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+    });
+  })();
+
+  /* ---------- 5. Scroll-reveal (progressive enhancement) ---------- */
+  (function reveal() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll('.will-reveal'));
+    if (!targets.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (t) { t.classList.add('revealed'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+})();
+</script>
+</body>
+</html>

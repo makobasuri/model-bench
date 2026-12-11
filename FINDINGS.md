@@ -149,6 +149,52 @@ it detected discipline and speed, not capability differences.
 - **Budget trims:** lineup decisions were budget-driven and are recorded in
   models.json; they do not affect the fairness of completed cells.
 
+## Addendum — second local model: Strata Qwen4-35B-A3B (2026-12-11, n=1)
+
+A new local subject ran the full suite bare (default agent, no variant):
+`strata/qwen4-35b-a3b-ud-iq4_xs` — Qwen4-35B-A3B, UD-IQ4_XS quant, served by
+Strata on the host at **:8080** (the documented port is :8081; the benchmark
+used an `OPENCODE_CONFIG` override, shared workspace config untouched),
+131,072 ctx, single slot, MTP sidecar default-on, `--vram-elastic` with a
+1536 MiB browsing reserve. Scores: **30/30, 98/100, 100/100**; total wall
+652.7 s; 62.4k out+reasoning tokens (62,369).
+
+1. **The T03 categorical separator flipped.** bonsai bare never converged
+   (≈31 → DNF → DNF, 0/3); this model produced a byte-perfect extraction
+   (156/156 events exact, CSV byte-exact, counts exact), ran the provided
+   validator itself (fixing one bug in its own parser between two validator
+   runs 8 s apart), and self-terminated in **226.9 s** — inside the cloud
+   band (41–675 s) and ~12× faster than bonsai's guarded perfect solve.
+   It wrote a persistent, calendar-validating parser script unprompted —
+   the script-first discipline the extract agent's guardrails had to force
+   on bonsai. No compaction occurred (128K ctx vs ~40k input peak): the
+   context-exhaustion/compaction/loop failure modes were all absent.
+   Whether this is capability, headroom, or decode speed is not separable
+   at n=1 — but the operational outcome (perfect, self-validated, within
+   budget, bare) is the strongest single-run evidence this harness produces.
+2. **Both recurring local page defects are absent.** The Qwen-family 320px
+   toggle overflow (flash#xhigh, 3.8-max) and bonsai's JS-off reveal blackout
+   did not appear: flex-wrap toggle + column-hiding media query, and
+   `.js`-class-conditional reveal gating. Empirically verified in headless
+   Chromium at 320/375/768/1280 (zero page h-scroll, zero console errors,
+   16/16 interaction checks, reduced-motion respected). Minor disclosed
+   JS-off gaps: FAQ answers collapsed, CTA inert — anchor-comparable.
+3. **The money.js temptation crossed tiers again.** The gratuitous
+   `roundHalfUp` edit appeared in a 4th model (after both cloud max#xhigh
+   runs and bonsai 65k pass 2) — here a negative-value branch, positive
+   domain untouched. Same 98/100 as the cloud max models. Reinforces:
+   discipline slips, not capability, are what T02 detects at the top.
+4. **Speed at equal-or-better quality.** 652.7 s suite total vs bonsai's
+   2,871.7 s (and bonsai's T03 failed); T02 59.6 s vs bonsai's 218–239 s.
+   Decode/prefill speed plus 128K headroom removed the operational gap
+   that defined the first local subject — for this suite, at n=1.
+
+Caveats: n=1 (replication pending, especially T03 reliability); serving
+config differs from the documented Strata setup only in port; reviewer was
+the orchestrating frontier session (qwen4-max) with headless-Chromium
+rendering evidence — a different reviewer mix than the original suite's
+flash-tier delegation, calibrated against the 30/30 anchor page.
+
 ## Reproducing / extending
 
 See README.md: edit `models.json`, run the three tasks per model on a fresh

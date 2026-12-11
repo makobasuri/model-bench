@@ -1,0 +1,26 @@
+{
+  "task": "01-landing-page",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
+  "agent": null,
+  "label": "strata-qwen4-35b",
+  "nonce": "83212d0a-a16c-40bf-86db-f97deef72b85",
+  "title": "bench:01:strata-qwen4-35b:83212d0a",
+  "startedAt": "2026-12-11T22:19:59.415Z",
+  "endedAt": "2026-12-11T22:26:05.584Z",
+  "durationMs": 366169,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_d98ceeb6bffe20gnD0aJ4dxQ1y",
+  "tokens": {
+    "input": 11895,
+    "output": 20364,
+    "reasoning": 16404,
+    "cacheRead": 614195,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "cd7f90e6dcfc69de4a476441ebcf291c6182d80187710351574ff933cb3147d2"
+  }
+}

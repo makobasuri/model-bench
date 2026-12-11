@@ -1,0 +1,601 @@
+{
+  "file": "index.html",
+  "widths": {
+    "320": {
+      "overflow": {
+        "vw": 320,
+        "docScrollW": 320,
+        "bodyScrollW": 320,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          },
+          {
+            "tag": "table",
+            "cls": "specs",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Emberfall: Chronicles of the Shattered Crown — PC requiremen"
+          },
+          {
+            "tag": "caption",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Emberfall: Chronicles of the Shattered Crown — PC requiremen"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Component\n              Minimum\n              Recommended"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Component\n              Minimum\n              Recommended"
+          },
+          {
+            "tag": "th",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Recommended"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "OS\n              Windows 10 64-bitVersion 1909 or newer\n    "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "OS\n              Windows 10 64-bitVersion 1909 or newer\n    "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Windows 11 64-bitLatest service pack"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "Latest service pack"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "CPU\n              Intel Core i5-6400or AMD Ryzen 3 1200\n    "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Intel Core i7-10700Kor AMD Ryzen 7 5800X"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "or AMD Ryzen 7 5800X"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "GPU\n              NVIDIA GTX 1050 Tior AMD Radeon RX 560 — 4"
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "NVIDIA RTX 3060or AMD Radeon RX 6600 XT — 8 GB VRAM"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "or AMD Radeon RX 6600 XT — 8 GB VRAM"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "RAM\n              8 GB\n              16 GB"
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "16 GB"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Storage\n              45 GB availableSSD required\n          "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "45 GB availableNVMe SSD recommended"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "NVMe SSD recommended"
+          }
+        ],
+        "offenderCount": 21
+      },
+      "consoleErrors": []
+    },
+    "375": {
+      "overflow": {
+        "vw": 375,
+        "docScrollW": 375,
+        "bodyScrollW": 375,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          }
+        ],
+        "offenderCount": 1
+      },
+      "consoleErrors": []
+    },
+    "768": {
+      "overflow": {
+        "vw": 768,
+        "docScrollW": 768,
+        "bodyScrollW": 768,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          }
+        ],
+        "offenderCount": 1
+      },
+      "consoleErrors": []
+    },
+    "1280": {
+      "overflow": {
+        "vw": 1280,
+        "docScrollW": 1280,
+        "bodyScrollW": 1280,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          }
+        ],
+        "offenderCount": 1
+      },
+      "consoleErrors": []
+    }
+  },
+  "jsOff": {
+    "320": {
+      "innerTextLen": 3431,
+      "hiddenBig": [
+        {
+          "tag": "div",
+          "cls": "toast",
+          "textLen": 55,
+          "reason": "opacity:0"
+        }
+      ],
+      "hiddenCount": 1,
+      "sections": [
+        {
+          "id": "features",
+          "visibleText": 877
+        },
+        {
+          "id": "lore",
+          "visibleText": 718
+        },
+        {
+          "id": "specs",
+          "visibleText": 581
+        },
+        {
+          "id": "faq",
+          "visibleText": 541
+        }
+      ],
+      "overflow": {
+        "vw": 320,
+        "docScrollW": 320,
+        "bodyScrollW": 320,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          },
+          {
+            "tag": "table",
+            "cls": "specs",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Emberfall: Chronicles of the Shattered Crown — PC requiremen"
+          },
+          {
+            "tag": "caption",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Emberfall: Chronicles of the Shattered Crown — PC requiremen"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Component\n              Minimum\n              Recommended"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Component\n              Minimum\n              Recommended"
+          },
+          {
+            "tag": "th",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Recommended"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "OS\n              Windows 10 64-bitVersion 1909 or newer\n    "
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "OS\n              Windows 10 64-bitVersion 1909 or newer\n    "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Windows 11 64-bitLatest service pack"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "Latest service pack"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "CPU\n              Intel Core i5-6400or AMD Ryzen 3 1200\n    "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "Intel Core i7-10700Kor AMD Ryzen 7 5800X"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "or AMD Ryzen 7 5800X"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "GPU\n              NVIDIA GTX 1050 Tior AMD Radeon RX 560 — 4"
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "NVIDIA RTX 3060or AMD Radeon RX 6600 XT — 8 GB VRAM"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "or AMD Radeon RX 6600 XT — 8 GB VRAM"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "RAM\n              8 GB\n              16 GB"
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "16 GB"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 14,
+            "right": 354,
+            "width": 340,
+            "clippedByAncestor": true,
+            "text": "Storage\n              45 GB availableSSD required\n          "
+          },
+          {
+            "tag": "td",
+            "cls": "col-rec",
+            "left": 170,
+            "right": 354,
+            "width": 184,
+            "clippedByAncestor": true,
+            "text": "45 GB availableNVMe SSD recommended"
+          },
+          {
+            "tag": "small",
+            "cls": "",
+            "left": 189,
+            "right": 335,
+            "width": 146,
+            "clippedByAncestor": true,
+            "text": "NVMe SSD recommended"
+          }
+        ],
+        "offenderCount": 21
+      }
+    },
+    "1280": {
+      "innerTextLen": 3608,
+      "hiddenBig": [
+        {
+          "tag": "div",
+          "cls": "toast",
+          "textLen": 55,
+          "reason": "opacity:0"
+        }
+      ],
+      "hiddenCount": 1,
+      "sections": [
+        {
+          "id": "features",
+          "visibleText": 877
+        },
+        {
+          "id": "lore",
+          "visibleText": 718
+        },
+        {
+          "id": "specs",
+          "visibleText": 758
+        },
+        {
+          "id": "faq",
+          "visibleText": 541
+        }
+      ],
+      "overflow": {
+        "vw": 1280,
+        "docScrollW": 1280,
+        "bodyScrollW": 1280,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "skip-link",
+            "left": -999,
+            "right": -829,
+            "width": 170,
+            "clippedByAncestor": true,
+            "text": "Skip to content"
+          }
+        ],
+        "offenderCount": 1
+      }
+    }
+  },
+  "interactions": [
+    {
+      "tag": "button",
+      "id": "cta-btn",
+      "cls": "btn btn-primary",
+      "text": "Wishlist Now",
+      "ariaExpanded": null,
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Minimum",
+      "ariaExpanded": null,
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "cls": "active",
+      "text": "Recommended",
+      "ariaExpanded": null,
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "id": "faq-q-1",
+      "cls": "faq-q",
+      "text": "When is Emberfall releasing?",
+      "ariaExpanded": "false",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "id": "faq-q-2",
+      "cls": "faq-q",
+      "text": "Will there be co-op?",
+      "ariaExpanded": "false",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "id": "faq-q-3",
+      "cls": "faq-q",
+      "text": "Is there a demo or beta?",
+      "ariaExpanded": "false",
+      "visible": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "reducedMotion": {
+    "runningAnimations": 0
+  },
+  "note": "Headless Chromium (playwright-core 1.66, chromium-headless-shell), 2026-12-11. Screenshots kept locally at /tmp/opencode/pw/strata-t01/. JS-off hiddenBig = the toast (intentional). w320 offenders = skip-link + spec table inside overflow-x:auto container."
+}

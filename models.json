@@ -2,6 +2,7 @@
   "comment": "Benchmark lineup. tier: local (free) | cheap | mid | frontier. Edit enabled to trim the suite after the pilot gate.",
   "models": [
     { "id": "llamacpp/bonsai-27b", "label": "bonsai-27b", "tier": "local", "role": "Subject: ternary-quantized qwen3.8-27B derivative, served locally", "enabled": true },
+    { "id": "strata/qwen4-35b-a3b-ud-iq4_xs", "label": "strata-qwen4-35b", "tier": "local", "role": "Subject: Qwen4-35B-A3B UD-IQ4_XS via Strata, served locally (2026-12-11 run on :8080)", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.6-flash", "label": "qwen3.6-flash", "tier": "cheap", "role": "Floor anchor: older Qwen small tier", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.8-flash#low", "label": "qwen3.8-flash-low", "tier": "cheap", "role": "Same-gen small, low reasoning effort — TRIMMED at pilot gate (budget)", "enabled": false },
     { "id": "alibaba-token-plan/qwen3.8-flash#xhigh", "label": "qwen3.8-flash-xhigh", "tier": "cheap", "role": "Same-gen small, max reasoning effort", "enabled": true },
