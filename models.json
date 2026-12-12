@@ -6,6 +6,8 @@
     { "id": "strata/qwen4-35b-a3b-ud-iq4_xs", "label": "strata-qwen4-35b-256k", "tier": "local", "role": "Subject re-run: same weights, Strata ctx raised 131,072→262,144 (2026-12-12, :8080); output limit held at 16,384", "enabled": true },
     { "id": "strata/qwen4-35b-a3b-ud-iq4_xs#low", "label": "strata-qwen4-35b-256k-low", "tier": "local", "role": "Reasoning-mode gate: #low variant on 256K ctx, T02+T03 (2026-12-12, :8080); validates reduced-reasoning agents", "enabled": true },
     { "id": "strata/qwen4-35b-a3b-ud-iq4_xs#none", "label": "strata-qwen4-35b-256k-none", "tier": "local", "role": "Reasoning-mode gate: #none variant on 256K ctx, T02 only (2026-12-12, :8080); validates zero-reasoning scribe", "enabled": true },
+    { "id": "strata/qwen4-35b-a3b-ud-iq4_xs#medium", "label": "strata-qwen4-35b-256k-medium", "tier": "local", "role": "Reasoning-ceiling probe: #medium variant on 256K ctx, T04+T05 (2026-12-12, :8080)", "enabled": true },
+    { "id": "strata/qwen4-35b-a3b-ud-iq4_xs#high", "label": "strata-qwen4-35b-256k-high", "tier": "local", "role": "Reasoning-ceiling probe: #high variant (local effort ceiling) on 256K ctx, T04+T05 (2026-12-12, :8080); local-heavy model", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.6-flash", "label": "qwen3.6-flash", "tier": "cheap", "role": "Floor anchor: older Qwen small tier", "enabled": true },
     { "id": "alibaba-token-plan/qwen3.8-flash#low", "label": "qwen3.8-flash-low", "tier": "cheap", "role": "Same-gen small, low reasoning effort — TRIMMED at pilot gate (budget)", "enabled": false },
     { "id": "alibaba-token-plan/qwen3.8-flash#xhigh", "label": "qwen3.8-flash-xhigh", "tier": "cheap", "role": "Same-gen small, max reasoning effort", "enabled": true },

@@ -1,0 +1,27 @@
+{
+  "task": "04-reasoning",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs#medium",
+  "agent": null,
+  "label": "strata-qwen4-35b-256k-medium",
+  "nonce": "bdf1dd63-35fa-4e81-a746-3ca215d695e1",
+  "title": "bench:04:strata-qwen4-35b-256k-medium:bdf1dd63",
+  "startedAt": "2026-12-12T08:18:42.951Z",
+  "endedAt": "2026-12-12T08:19:24.109Z",
+  "durationMs": 41158,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_d96aac516ffe4c7W6fB1B7621y",
+  "tokens": {
+    "input": 14210,
+    "output": 1184,
+    "reasoning": 2341,
+    "cacheRead": 17537,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "f03539a89fcf91ddc69cc9f9e346df1bd99ae3ab396c089c29fc5a0eec24bb1c",
+    "schema/answers.schema.json": "bebb8462b3ba7166766c341c66e0b5aa90d5fb8611d528567b8e6d4e208f2058"
+  }
+}

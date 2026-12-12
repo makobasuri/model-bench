@@ -21,6 +21,34 @@ Suite completed 2026-12-06/07. 7 models × 3 tasks = 21 runs (deepseek-v4-pro sk
 | strata-qwen4-35b-256k-low (reasoning gate) | — | **100** | **100** | 251.4 s (T02+T03) | 20,394 (2 runs) | #low variant on 256K ctx, n=1 per task. **Both perfect** — and T02 made NO collateral money.js edit (the bare-default slip is absent under #low). T02 44.0 s / 747 reas; T03 207.4 s / 12,287 reas (25% faster than bare, same self-validation + byte audits). Gate PASS for reduced-reasoning read-only agents |
 | strata-qwen4-35b-256k-none (reasoning gate) | — | **100** | — | 41.4 s (T02) | 2,325 (1 run) | #none variant (0 reasoning tokens) on 256K ctx, n=1. T02 perfect, no collateral money.js edit, fastest config (41.4 s). Gate PASS for zero-reasoning scribe |
 
+## Reasoning-ceiling probe (Tasks 04–05, 2026-12-12, n=1)
+
+The 3-task suite saturates (local = cloud), so it cannot tell whether higher reasoning
+effort lets the local model approach cloud on *harder* work. Two pure-reasoning batteries
+(code execution forbidden; answers verified computationally; no-code audits clean — only
+write/read tools used) probe the deliberation ceiling. T04 = 10 competition-math/logic/
+code-semantics problems (/16→/100). T05 = 6 long-deliberation problems (derangements,
+coin-change-200, 7^999 mod 1000, coupon-collector, unique-solution knaves, onto-count;
+/10→/100). Same kit on local bare/#low/#medium/#high + cloud qwen4-max#xhigh anchor.
+
+| Config | T04 /100 | T05 /100 | T05 wall | T05 reas tok | Note |
+|---|---|---|---|---|---|
+| local bare | **100** | **100** | 83.7 s | 6,504 | Default effort aced both; fastest perfect T05 |
+| local #low | **100** | **30 + DNF** | 27.6 s | 2,065 | T04 perfect, but T05 broke: 4/6 wrong (hard 1/4) AND no deliverable file written (answers printed as text, 0 tool calls). 2,048 cap truncates long deliberation |
+| local #medium | **100** | **100** | 312.9 s | 30,936 | Perfect but anomalous over-deliberation (4× bare's tokens/time, more than #high) — effort ≠ monotonic cost; replicate |
+| local #high | **100** | **100** | 107.0 s | 9,193 | Local ceiling aced both; no quality gain over bare, slower |
+| cloud qwen4-max#xhigh | **100** | **100** | 95.2 s | 8,231 | Anchor: identical to local bare/medium/high |
+
+**Findings:** (1) T04 saturated — every config 100/100, effort pure cost. (2) T05
+discriminates at the BOTTOM, not the top: local bare/#medium/#high all match cloud
+(100/100) on hard long-deliberation reasoning; only capped #low fails (quality 30/100 +
+deliverable DNF). (3) The local/cloud gap is NOT discrete-reasoning capability — local is
+frontier-level at default effort. (4) #high buys nothing over bare here; #low is the
+binding constraint. (5) #medium over-deliberated anomalously (n=1). See FINDINGS.md
+"Reasoning-ceiling probe". Implication: local-heavy is a capable fallback (bare suffices;
+#high is the safe thorough setting); keep #low off hard-reasoning agents; don't replace
+cloud frontier (local single-slot loses parallelism; batteries don't probe every dimension).
+
 ## Bonsai placement verdict
 
 **On bounded tasks, the ternary-quantized local 27B performs at frontier level; its gap is operational, not capability.**

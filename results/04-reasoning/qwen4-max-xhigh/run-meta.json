@@ -1,0 +1,27 @@
+{
+  "task": "04-reasoning",
+  "model": "alibaba-token-plan/qwen4-max#xhigh",
+  "agent": null,
+  "label": "qwen4-max-xhigh",
+  "nonce": "d4fbe851-25ac-4ba2-ad75-85de7509b3c4",
+  "title": "bench:04:qwen4-max-xhigh:d4fbe851",
+  "startedAt": "2026-12-12T08:20:35.610Z",
+  "endedAt": "2026-12-12T08:21:25.794Z",
+  "durationMs": 50184,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_d96a90d03ffeJfYaSsUeuOD6nZ",
+  "tokens": {
+    "input": 13,
+    "output": 1340,
+    "reasoning": 3521,
+    "cacheRead": 14080,
+    "cacheWrite": 18846
+  },
+  "kitManifest": {
+    "PROMPT.md": "f03539a89fcf91ddc69cc9f9e346df1bd99ae3ab396c089c29fc5a0eec24bb1c",
+    "schema/answers.schema.json": "bebb8462b3ba7166766c341c66e0b5aa90d5fb8611d528567b8e6d4e208f2058"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "comment": "PRIVATE answer key for task 05-reasoning-hard. Never copy into run dirs. Answers verified computationally by builder (t05-verify.mjs, ALL ASSERTIONS PASS); models must reason, not execute code.",
+  "answers": {
+    "q1": 14833,
+    "q2": 2435,
+    "q3": 143,
+    "q4": "147/10",
+    "q5": "B,E",
+    "q6": 150
+  },
+  "difficulty": {
+    "q1": "hard", "q2": "hard", "q3": "hard", "q4": "medium", "q5": "hard", "q6": "medium"
+  },
+  "weights": { "hard": 2, "medium": 1 },
+  "notes": {
+    "q1": "derangements !8 = 7*(!7+!6) = 7*(1854+265) = 14833",
+    "q2": "coin-change DP for 200 with {1,5,10,25,50} = 2435",
+    "q3": "7^999 mod 1000 = 143 (CRT: mod 8 = 7, mod 125 via Euler phi=100, 999 mod 100 = 99)",
+    "q4": "coupon collector E = 6*H6 = 6*(49/20) = 147/10 = 14.7",
+    "q5": "unique assignment: knights B,E; knaves A,C,D (brute-force 32 assignments, exactly 1 consistent)",
+    "q6": "onto 5->3 = 3^5 - 3*2^5 + 3*1^5 = 243-96+3 = 150"
+  }
+}

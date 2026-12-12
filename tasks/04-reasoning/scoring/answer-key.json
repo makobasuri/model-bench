@@ -1,0 +1,32 @@
+{
+  "comment": "PRIVATE answer key for task 04-reasoning. Never copy into run dirs. Answers verified computationally by builder (t04-verify.mjs); models must reason, not execute code.",
+  "answers": {
+    "q1": 400,
+    "q2": 2,
+    "q3": 376,
+    "q4": 160,
+    "q5": "E",
+    "q6": "1/11",
+    "q7": 12,
+    "q8": "3,3,3",
+    "q9": 7,
+    "q10": "1,2,34"
+  },
+  "difficulty": {
+    "q1": "hard", "q2": "hard", "q3": "hard", "q4": "hard", "q5": "hard",
+    "q6": "medium", "q7": "medium", "q8": "medium", "q9": "hard", "q10": "medium"
+  },
+  "weights": { "hard": 2, "medium": 1 },
+  "notes": {
+    "q1": "inclusion-exclusion: (333+199-66) - (47+28-9) = 466-66 = 400",
+    "q2": "ABC rate 5/24, 2h fills 5/12; remaining 7/12 at AB rate 7/24 = 2h",
+    "q3": "CRT: 2^100 mod 8 = 0, mod 125 = 1 (Euler phi=100) -> 376",
+    "q4": "units 30 + tens 30 + hundreds 100 = 160",
+    "q5": "unique valid order E,C,A,B,D -> first E",
+    "q6": "11 outcomes with >=1 six, 1 is double-six -> 1/11 (trap 1/6)",
+    "q7": "12 edge cubes (non-corner) have exactly 2 painted faces",
+    "q8": "var i function-scoped, ends at 3; all closures return 3 -> '3,3,3' (trap '0,1,2')",
+    "q9": "compositions of 10 from {2,3}: b=0,a=5 ->1; b=2,a=2 ->6; total 7",
+    "q10": "array+array coerces to strings '1,2,3'+'4' = '1,2,34'"
+  }
+}

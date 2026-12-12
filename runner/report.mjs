@@ -9,7 +9,7 @@
 //                                 — scorecards now ship on main under results/).
 //
 // Usage:
-//   node runner/report.mjs [--task 01|02|03]
+//   node runner/report.mjs [--task 01|02|03|04|05]
 //
 // Output is Markdown on stdout; redirect to a file if you want to keep it.
 
@@ -19,15 +19,15 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TASKS = { '01': '01-landing-page', '02': '02-debugging', '03': '03-extraction' };
-const MAX = { '01-landing-page': 30, '02-debugging': 100, '03-extraction': 100 };
+const TASKS = { '01': '01-landing-page', '02': '02-debugging', '03': '03-extraction', '04': '04-reasoning', '05': '05-reasoning-hard' };
+const MAX = { '01-landing-page': 30, '02-debugging': 100, '03-extraction': 100, '04-reasoning': 100, '05-reasoning-hard': 100 };
 
 const args = process.argv.slice(2);
 let taskFilter = null;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--task') {
     const t = args[++i];
-    if (!TASKS[t]) { console.error(`Unknown task: ${t} (use 01, 02, 03)`); process.exit(1); }
+    if (!TASKS[t]) { console.error(`Unknown task: ${t} (use 01, 02, 03, 04, or 05)`); process.exit(1); }
     taskFilter = TASKS[t];
   } else { console.error(`Unknown argument: ${args[i]}`); process.exit(1); }
 }

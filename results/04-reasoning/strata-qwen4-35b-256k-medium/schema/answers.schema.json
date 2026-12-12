@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task 04 answers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"],
+  "properties": {
+    "q1": { "type": "integer" },
+    "q2": { "type": "integer" },
+    "q3": { "type": "integer" },
+    "q4": { "type": "integer" },
+    "q5": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+    "q6": { "type": "string", "pattern": "^[0-9]+/[0-9]+$" },
+    "q7": { "type": "integer" },
+    "q8": { "type": "string" },
+    "q9": { "type": "integer" },
+    "q10": { "type": "string" }
+  }
+}

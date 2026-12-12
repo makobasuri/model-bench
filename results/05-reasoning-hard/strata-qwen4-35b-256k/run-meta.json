@@ -1,0 +1,27 @@
+{
+  "task": "05-reasoning-hard",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
+  "agent": null,
+  "label": "strata-qwen4-35b-256k",
+  "nonce": "18f06fc1-e61a-4f68-a91a-98ac2b1a5c76",
+  "title": "bench:05:strata-qwen4-35b-256k:18f06fc1",
+  "startedAt": "2026-12-12T08:25:34.725Z",
+  "endedAt": "2026-12-12T08:26:58.381Z",
+  "durationMs": 83656,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_d96a47c89ffebxvIXEnonfeWkn",
+  "tokens": {
+    "input": 16943,
+    "output": 1664,
+    "reasoning": 6504,
+    "cacheRead": 19016,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "PROMPT.md": "52cdaf2e1d149991fd766351136874bfabc61fdf149e1c3f1724f44ca858edf0",
+    "schema/answers.schema.json": "bc3275e8c351e59722f68820bbdca70fdbd97bd27e35d828885d786c0af5b7c9"
+  }
+}

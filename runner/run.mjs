@@ -19,6 +19,8 @@ const TASKS = {
   '01': '01-landing-page',
   '02': '02-debugging',
   '03': '03-extraction',
+  '04': '04-reasoning',
+  '05': '05-reasoning-hard',
 };
 
 function parseArgs(argv) {
@@ -38,7 +40,7 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  console.log('Usage: node runner/run.mjs --task 01|02|03 --model <provider/model[#variant]> [--label <name>] [--agent <name>] [--timeout <minutes>] [--dry-run]');
+  console.log('Usage: node runner/run.mjs --task 01|02|03|04|05 --model <provider/model[#variant]> [--label <name>] [--agent <name>] [--timeout <minutes>] [--dry-run]');
 }
 
 function copyDir(src, dest) {
@@ -60,6 +62,10 @@ function copyKit(taskNum, taskDir, runDir) {
     copyDir(path.join(taskDir, 'input'), path.join(runDir, 'input'));
     copyDir(path.join(taskDir, 'schema'), path.join(runDir, 'schema'));
     fs.copyFileSync(path.join(taskDir, 'validate.mjs'), path.join(runDir, 'validate.mjs'));
+  } else if (taskNum === '04') {
+    copyDir(path.join(taskDir, 'schema'), path.join(runDir, 'schema')); // PROMPT.md already copied; no input/validate (pure reasoning)
+  } else if (taskNum === '05') {
+    copyDir(path.join(taskDir, 'schema'), path.join(runDir, 'schema')); // pure reasoning, same as 04
   }
 }
 
@@ -93,7 +99,7 @@ function lookupSession(title, runDir) {
 const args = parseArgs(process.argv.slice(2));
 if (args.help || !args.task || !args.model) { usage(); process.exit(args.help ? 0 : 1); }
 const taskNum = args.task.replace(/^0+/, '').padStart(2, '0');
-if (!TASKS[taskNum]) { console.error(`Unknown task: ${args.task} (use 01, 02, or 03)`); process.exit(1); }
+if (!TASKS[taskNum]) { console.error(`Unknown task: ${args.task} (use 01, 02, 03, 04, or 05)`); process.exit(1); }
 const taskName = TASKS[taskNum];
 const taskDir = path.join(ROOT, 'tasks', taskName);
 if (!fs.existsSync(path.join(taskDir, 'PROMPT.md'))) { console.error(`Task kit incomplete: ${taskDir}/PROMPT.md missing`); process.exit(1); }

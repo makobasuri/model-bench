@@ -289,6 +289,61 @@ the collateral-absence finding needs replication before it is treated as
 a mode effect rather than sampling luck. Same reviewer mix as prior
 addenda (orchestrating frontier session, automated checks objective).
 
+## Reasoning-ceiling probe: Tasks 04–05, local effort gradient vs cloud (2026-12-12, n=1)
+
+The 3-task suite saturates (local Strata Qwen4 = cloud frontier: 30/98–100/100), so it
+cannot answer whether higher reasoning effort lets the local model approach cloud on
+*harder* work — the question behind adding a `local-heavy` fallback and possibly
+promoting local agents. Two pure-reasoning batteries probe the deliberation ceiling.
+Code execution is forbidden (else counting problems are brute-forced and saturate);
+answers were verified computationally by the builder; no-code audits are clean (only
+write/read tools, zero bash). Same kit on local bare/#low/#medium/#high + cloud
+`qwen4-max#xhigh` anchor.
+
+1. **T04 (10 competition-math/logic/code-semantics problems) saturated.** All five
+   configs scored 100/100. Even #low (1,226 reasoning tokens total, ~122/problem) solved
+   everything by pure reasoning, faster (29.9 s) than the cloud anchor (50.2 s). #high
+   spent 4.6× the reasoning (5,640) and 2.4× the time (71.4 s) for the same perfect score.
+   On this class, effort is pure cost; the battery cannot rank local vs cloud.
+2. **T05 (6 long-deliberation problems) discriminated at the BOTTOM, not the top.**
+   Problems forcing extended chains: derangements !8 (14833), coin-change for 200 (2435),
+   7^999 mod 1000 (143), coupon-collector E (147/10), a novel unique-solution
+   knights-and-knaves (knights B,E), onto-functions 5→3 (150). Local **bare, #medium,
+   #high all scored 100/100 = cloud anchor**. Only **#low failed**: 4/6 wrong (hard 1/4 —
+   missed coin-change, modular exponent, coupon-collector, knaves), reasoning quality
+   30/100, AND it **dropped the deliverable** (printed answers as reply text, wrote no
+   `output/answers.json`, zero tool calls). The 2,048-token cap truncates the deliberation
+   these problems need; quality and instruction-following both degraded.
+3. **The local/cloud gap is NOT discrete-reasoning capability.** At default effort and
+   above, the quantized 35B-A3B (~3B active, IQ4_XS) is at frontier parity on hard
+   discrete reasoning, not just bounded tasks. #high buys no quality over bare (both
+   100/100; bare faster 83.7 s vs 107.0 s, leaner 6,504 vs 9,193 reas). The binding
+   constraint is the #low cap, not the model's ceiling.
+4. **#medium over-deliberated anomalously.** 30,936 reasoning tokens / 312.9 s — ~4×
+   bare and more than #high (9,193 / 107.0 s) — for the same 100/100. Effort level did not
+   map monotonically to cost; likely a runaway-deliberation episode (n=1). Caution against
+   assuming #medium is cheaper than #high on hard work; replicate.
+
+**Fleet implications.** (a) `local-heavy` is a *capable* deep-reasoning fallback — it aced
+T05 at parity with cloud. But bare default suffices (also 100/100, faster); #high is the
+safe "maximum deliberation" setting, not a quality necessity. (b) Keep **#low off
+hard-reasoning agents** — it is fine for bounded/mechanical work (T02 #low 100/100, scribe
+#none) but breaks on long chains. The mode map (read-only agents #low, coder trio bare,
+local-heavy #high) holds; #low on read-only code work is shorter-chain than T05 math.
+(c) **Do not replace cloud frontier** on this evidence: local matches discrete reasoning,
+but the local server is single-slot (concurrent subagents serialize — cloud wins fan-out
+parallelism), and these batteries do not probe every dimension of hard agentic work
+(large-codebase integration, very-long-horizon state, subtle judgment). Add local-heavy as
+a fallback; keep cloud as the default for hard work and parallel fan-out.
+
+Caveats: n=1 per config per task; the batteries proxy discrete reasoning (the `heavy`
+role) more than mechanical coding — a hard-coding task would test coder/reviewer parity
+directly. #low's deliverable drop may be partly instruction-following variance, but its 4
+wrong hard answers are a clear quality signal. The #medium anomaly and the T05 #low
+failure both warrant same-config replication before strong claims. Kit authored by the
+orchestrating frontier session; answers independently verified by computation; fresh
+nonce-prefixed sessions, no authorship memory.
+
 ## Reproducing / extending
 
 See README.md: edit `models.json`, run the three tasks per model on a fresh
