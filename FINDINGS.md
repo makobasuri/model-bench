@@ -244,6 +244,51 @@ params not re-verified); same reviewer mix as the 128K addendum
 30/30 anchor). Cross-config quality replication is now 2/2 on all three
 tasks for this model; reliability claims still need same-config repeats.
 
+## Reasoning-mode gate: Strata Qwen4-35B-A3B #low / #none (2026-12-12, n=1)
+
+To decide per-agent reasoning modes for the local fleet (replacing
+bonsai-27b), three gate runs on the 256K config: T02 #low, T02 #none,
+T03 #low. Server confirmed to honor the modes (`reasoning_effort:none`
+→ 0 reasoning tokens; `low` + `reasoning_budget_tokens` → small budget).
+All exit 0, self-terminated, no compaction.
+
+1. **Reduced reasoning preserves quality — gate PASS.** T02 #low 100/100
+   (44.0 s, 747 reas), T02 #none 100/100 (41.4 s, **0 reas**), T03 #low
+   100/100 (207.4 s, 12,287 reas). All five root causes fixed generally
+   in both T02 variants; extraction byte-perfect and self-validated under
+   #low (validator run twice → VALID, plus unprompted input/CSV byte
+   audits and cross-consistency counts; parser correct first try).
+2. **The collateral money.js slip is ABSENT under reduced reasoning.**
+   Both #low and #none touched only cart.js + catalog.js — money.js left
+   exactly as the kit. The gratuitous negative-branch `roundHalfUp`
+   rewrite that docked the bare default to 98/100 (5 occurrences across
+   models/configs) did not appear in either variant. Counterintuitive
+   but plausible: less deliberation → less "improve while I'm here"
+   rumination. **n=1 per variant — suggestive, not a proven causal
+   effect of the reasoning mode.** It does mean #low/#none scored 100
+   where bare scored 98, so reduced reasoning is at least not a quality
+   gamble on these tasks.
+3. **Speed scales with reasoning budget, as expected.** T02: bare 56.0 s
+   → #low 44.0 s → #none 41.4 s. T03: bare 277.3 s → #low 207.4 s (−25%,
+   reasoning 22,079 → 12,287). For a local model the cost is wall-time
+   and fan noise, not dollars — so trimming reasoning where quality
+   holds is a straight win.
+4. **Mode map adopted for the fleet** (gated on the above): scribe →
+   #none; explainer / triage / local-reviewer → #low; local-coder /
+   test-writer / extract → bare default (the extensively-proven config
+   across two full suites). The coder agents stay bare by choice, not
+   because #low failed — #low is a candidate upgrade for local-coder
+   (faster, 100 vs 98, no collateral) pending same-config repeats.
+   Strata is single-slot (`--parallel 1`): concurrent local subagents
+   serialize, so fan-out parallelism goes to cloud agents and local
+   delegation stays sequential.
+
+Caveats: n=1 per variant; T01 not re-run under variants (the page task is
+the most reasoning-sensitive and the bare 256K page already scored 30);
+the collateral-absence finding needs replication before it is treated as
+a mode effect rather than sampling luck. Same reviewer mix as prior
+addenda (orchestrating frontier session, automated checks objective).
+
 ## Reproducing / extending
 
 See README.md: edit `models.json`, run the three tasks per model on a fresh
