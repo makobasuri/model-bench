@@ -1,0 +1,29 @@
+{
+  "task": "03-extraction",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
+  "agent": null,
+  "label": "strata-qwen4-35b-256k",
+  "nonce": "fe62a810-f879-4326-97a0-5985a432b2a0",
+  "title": "bench:03:strata-qwen4-35b-256k:fe62a810",
+  "startedAt": "2026-12-12T06:54:01.202Z",
+  "endedAt": "2026-12-12T06:58:38.469Z",
+  "durationMs": 277267,
+  "timeoutMinutes": 30,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "sessionID": "ses_d96f84fb0ffeiFvjLdvBaODIIJ",
+  "tokens": {
+    "input": 26724,
+    "output": 4252,
+    "reasoning": 22079,
+    "cacheRead": 291038,
+    "cacheWrite": 0
+  },
+  "kitManifest": {
+    "input/server.log": "5a5b9b6f2e8af95ba327066d62b692b9d2d5a03df9c79ceb7c86e87cedf052b2",
+    "PROMPT.md": "72c7059aebac008a28614048b3b7be67dded125425c2286e79b420569ac5fc7d",
+    "schema/events.schema.json": "6bbaf12cebe7b416bf152c97fe916507be3829f6eb9b8d71441f98d7fb1a6b2d",
+    "validate.mjs": "2566a5858e377e977e5aea02e76afad1e14cb9b98de3b0046b4ca3f2695fc018"
+  }
+}

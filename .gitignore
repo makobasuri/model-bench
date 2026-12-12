@@ -8,3 +8,4 @@ Thumbs.db
 results/**/opencode-output.json
 results/**/opencode-stderr.log
 results/**/score-report.txt
+/score-report.txt

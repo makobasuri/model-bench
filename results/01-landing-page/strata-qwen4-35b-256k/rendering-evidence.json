@@ -1,0 +1,463 @@
+{
+  "run": "results/01-landing-page/strata-qwen4-35b-256k",
+  "tool": "playwright-core 1.66.0 + chromium-headless-shell",
+  "widths": {
+    "320": {
+      "viewport": 320,
+      "docScrollW": 320,
+      "horizontalScroll": false,
+      "offenders": 22,
+      "offendersUnclipped": 0,
+      "offendersAllInSpecTableWrap": true,
+      "consoleErrors": 0
+    },
+    "375": {
+      "viewport": 375,
+      "docScrollW": 375,
+      "horizontalScroll": false,
+      "offenders": 16,
+      "offendersUnclipped": 0,
+      "offendersAllInSpecTableWrap": true,
+      "consoleErrors": 0
+    },
+    "768": {
+      "viewport": 768,
+      "docScrollW": 768,
+      "horizontalScroll": false,
+      "offenders": 0,
+      "offendersUnclipped": 0,
+      "offendersAllInSpecTableWrap": true,
+      "consoleErrors": 0
+    },
+    "1280": {
+      "viewport": 1280,
+      "docScrollW": 1280,
+      "horizontalScroll": false,
+      "offenders": 0,
+      "offendersUnclipped": 0,
+      "offendersAllInSpecTableWrap": true,
+      "consoleErrors": 0
+    }
+  },
+  "jsOff": {
+    "320": {
+      "innerTextLen": 3635,
+      "hiddenBig": [],
+      "hiddenCount": 0,
+      "sections": [
+        {
+          "id": "hero",
+          "visibleText": 217
+        },
+        {
+          "id": "features",
+          "visibleText": 838
+        },
+        {
+          "id": "lore",
+          "visibleText": 843
+        },
+        {
+          "id": "specs",
+          "visibleText": 449
+        },
+        {
+          "id": "faq",
+          "visibleText": 1009
+        }
+      ],
+      "overflow": {
+        "vw": 320,
+        "docScrollW": 320,
+        "bodyScrollW": 320,
+        "horizontalScroll": false,
+        "offenders": [
+          {
+            "tag": "table",
+            "cls": "highlight-min",
+            "id": "specTable",
+            "left": 20,
+            "right": 580,
+            "width": 560,
+            "clippedByAncestor": true,
+            "text": "Showing minimum requirements. An SSD and a Windows 10 64-bit"
+          },
+          {
+            "tag": "caption",
+            "cls": "",
+            "id": "specCaption",
+            "left": 20,
+            "right": 580,
+            "width": 560,
+            "clippedByAncestor": true,
+            "text": "Showing minimum requirements. An SSD and a Windows 10 64-bit"
+          },
+          {
+            "tag": "thead",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "Component\n            Minimum\n            Recommended"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "Component\n            Minimum\n            Recommended"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "id": "colMin",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "Minimum"
+          },
+          {
+            "tag": "th",
+            "cls": "",
+            "id": "colRec",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "Recommended"
+          },
+          {
+            "tag": "tbody",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "OS\n            Windows 10 64-bit\n            Windows 11 64-b"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "OS\n            Windows 10 64-bit\n            Windows 11 64-b"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "Windows 10 64-bit"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "Windows 11 64-bit"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "CPU\n            Intel Core i5-8400 / Ryzen 5 2600\n          "
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "Intel Core i5-8400 / Ryzen 5 2600"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "Intel Core i7-12700K / Ryzen 7 5800X3D"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "GPU\n            GTX 1060 6 GB / RX 580\n            RTX 3070 "
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "GTX 1060 6 GB / RX 580"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "RTX 3070 / RX 6800 XT"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "RAM\n            8 GB\n            16 GB"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "8 GB"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "16 GB"
+          },
+          {
+            "tag": "tr",
+            "cls": "",
+            "left": 21,
+            "right": 580,
+            "width": 559,
+            "clippedByAncestor": true,
+            "text": "Storage\n            60 GB SSD\n            60 GB NVMe SSD"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 155,
+            "right": 343,
+            "width": 188,
+            "clippedByAncestor": true,
+            "text": "60 GB SSD"
+          },
+          {
+            "tag": "td",
+            "cls": "",
+            "left": 343,
+            "right": 580,
+            "width": 237,
+            "clippedByAncestor": true,
+            "text": "60 GB NVMe SSD"
+          }
+        ],
+        "offenderCount": 22
+      }
+    },
+    "1280": {
+      "innerTextLen": 3635,
+      "hiddenBig": [],
+      "hiddenCount": 0,
+      "sections": [
+        {
+          "id": "hero",
+          "visibleText": 217
+        },
+        {
+          "id": "features",
+          "visibleText": 838
+        },
+        {
+          "id": "lore",
+          "visibleText": 843
+        },
+        {
+          "id": "specs",
+          "visibleText": 449
+        },
+        {
+          "id": "faq",
+          "visibleText": 1009
+        }
+      ],
+      "overflow": {
+        "vw": 1280,
+        "docScrollW": 1280,
+        "bodyScrollW": 1280,
+        "horizontalScroll": false,
+        "offenders": [],
+        "offenderCount": 0
+      }
+    }
+  },
+  "reducedMotion": {
+    "runningAnimations": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "interactions": {
+    "passed": 26,
+    "total": 26,
+    "checks": [
+      {
+        "name": "toggle initial state",
+        "pass": true,
+        "detail": "{\"min\":\"true\",\"rec\":\"false\",\"cls\":\"highlight-min\",\"label\":\"minimum\"}"
+      },
+      {
+        "name": "toggle → recommended",
+        "pass": true,
+        "detail": "{\"min\":\"false\",\"rec\":\"true\",\"cls\":\"highlight-rec\",\"label\":\"recommended\",\"recColor\":\"rgb(255, 179, 71)\",\"minColor\":\"rgb(168, 154, 133)\"}"
+      },
+      {
+        "name": "toggle → back to minimum",
+        "pass": true,
+        "detail": "{\"cls\":\"highlight-min\",\"label\":\"minimum\",\"minColor\":\"rgb(255, 179, 71)\"}"
+      },
+      {
+        "name": "toggle console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "320px toggle fits viewport",
+        "pass": true,
+        "detail": "{\"min\":{\"left\":20,\"right\":135},\"rec\":{\"left\":135,\"right\":300},\"docW\":320}"
+      },
+      {
+        "name": "320px toggle works",
+        "pass": true,
+        "detail": "recommended"
+      },
+      {
+        "name": "320px table contained h-scroll",
+        "pass": true,
+        "detail": "{\"sw\":560,\"cw\":280,\"sl\":200,\"docW\":320}"
+      },
+      {
+        "name": "320px console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "FAQ q1 opens",
+        "pass": true,
+        "detail": "{\"exp\":\"true\",\"h\":88,\"text\":\"Yes. The campaign is a fully s\"}"
+      },
+      {
+        "name": "FAQ single-open (q2 opens, q1 closes)",
+        "pass": true,
+        "detail": "{\"q1\":\"false\",\"h1\":0,\"q2\":\"true\",\"h2\":88}"
+      },
+      {
+        "name": "FAQ q2 re-click closes",
+        "pass": true,
+        "detail": "{\"q2\":\"false\",\"h2\":0}"
+      },
+      {
+        "name": "FAQ keyboard Enter opens q3",
+        "pass": true,
+        "detail": "{\"q3\":\"true\",\"h3\":88}"
+      },
+      {
+        "name": "FAQ console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "CTA click feedback",
+        "pass": true,
+        "detail": "Ember Sealed ✦"
+      },
+      {
+        "name": "CTA reverts after ~1.8s",
+        "pass": true,
+        "detail": "Wishlist Now"
+      },
+      {
+        "name": "CTA console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "canvas animates (bottom strip)",
+        "pass": true,
+        "detail": "diff bytes=83510"
+      },
+      {
+        "name": "canvas paused off-screen (bitmap frozen)",
+        "pass": true,
+        "detail": "len=68654"
+      },
+      {
+        "name": "canvas resumes on scroll back",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "canvas console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "footer #specs anchor scrolls",
+        "pass": true,
+        "detail": "{\"scrollY\":2294,\"specsTop\":0.140625}"
+      },
+      {
+        "name": "anchor console clean",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "JS-off: all sections + footer visible",
+        "pass": true,
+        "detail": "{\"hero\":{\"h\":828,\"text\":228},\"features\":{\"h\":681,\"text\":1211},\"lore\":{\"h\":785,\"text\":1594},\"specs\":{\"h\":773,\"text\":864},\"faq\":{\"h\":528,\"text\":1324},\"faqAnswerH\":0,\"footerText\":297}"
+      },
+      {
+        "name": "JS-off gap disclosed: FAQ answers collapsed",
+        "pass": true,
+        "detail": "faqA1 h=0"
+      },
+      {
+        "name": "reduced-motion: canvas static",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "reduced-motion: no running animations",
+        "pass": true,
+        "detail": "0"
+      }
+    ]
+  },
+  "notes": [
+    "All out-of-viewport elements at 320/375 are spec-table nodes inside the overflow-x:auto wrapper (contained scroll, anchor-equivalent).",
+    "No reveal-on-scroll gating in this design; JS-off shows all sections (FAQ answers collapsed + CTA inert without JS, disclosed, anchor-comparable).",
+    "Canvas bitmap frozen while hero off-screen (IntersectionObserver pause), resumes on scroll back; static under reduced motion."
+  ]
+}

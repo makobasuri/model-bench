@@ -195,6 +195,55 @@ the orchestrating frontier session (qwen4-max) with headless-Chromium
 rendering evidence — a different reviewer mix than the original suite's
 flash-tier delegation, calibrated against the 30/30 anchor page.
 
+## 256K context re-run: Strata Qwen4-35B-A3B (2026-12-12, n=1)
+
+The user doubled Strata's context (131,072 → 262,144, verified via
+`/v1/models` n_ctx) and reported a small speed hit. Full suite re-run on
+the same weights, same bare default agent, same port (:8080), output
+limit held at 16,384 so context is the only intended variable. Label
+`strata-qwen4-35b-256k`; scores 30/30, 98/100, 100/100.
+
+1. **Quality is invariant at 2× context.** Identical scores to the 128K
+   run. Extraction perfect a second consecutive time with genuine
+   self-validation (validator executed twice → VALID, plus unprompted
+   `date(1)` epoch cross-checks and an od/grep CSV byte audit). The page
+   is a different, simpler design (31.8 KB vs 41.6 KB; no reveal gating,
+   no skip link, highlight-swap spec toggle instead of column dimming)
+   yet still flawless: 26/26 interaction checks, no page h-scroll at any
+   width, zero console errors, both recurring local-page defects absent
+   (the 320px toggle fits at left 20/right 300; no reveal gating means no
+   JS-off blackout is even possible).
+2. **The "speed hit" is not a uniform decode slowdown in this suite.**
+   Suite wall 652.7 → 453.4 s (−30%); out+reas 62,369 → 42,796 (−31%).
+   Per task: T01 366.2 → 120.2 s (3.0× faster) with reasoning collapsing
+   16,404 → 185 tokens; T02 59.6 → 56.0 s (−6%); T03 226.9 → 277.3 s
+   (+22%) with reasoning 16,452 → 22,079 (+34%). Out+reas throughput per
+   wall-second is comparable across configs (T01 ~100→102, T02 ~81→76,
+   T03 ~92→95 tok/s): wall deltas track token budgets, not decode speed.
+   The user-perceived hit may be TTFT/prefill or KV-allocation effects
+   this suite does not isolate; and at n=1 the T01 reasoning collapse
+   could be sampling variance or a side effect of the server
+   reconfiguration (other serving params not re-verified). Flagged as an
+   open question, not resolved.
+3. **The money.js slip replicates within-model.** 5th occurrence overall
+   (both cloud max#xhigh runs, bonsai 65k pass 2, strata 128K, strata
+   256K), 2nd for this model — the same gratuitous negative-branch
+   `roundHalfUp` rewrite under both configs, same 98/100. Strengthens the
+   reading of a stable behavioral trait rather than per-run noise; T02's
+   top-end differentiation remains discipline, not capability.
+4. **T03 discipline improved in form.** The 128K run needed one
+   crash-fix cycle on its own parser; the 256K parser was correct on
+   first execution, with more reasoning spent up front (22.1k vs 16.5k
+   tokens). Both runs self-terminated with VALID claims that verified
+   true. No compaction under either config (~40k peak usage).
+
+Caveats: n=1 per config; context is the intended-only variable but
+serving-side drift cannot be ruled out (MTP sidecar / vram-elastic
+params not re-verified); same reviewer mix as the 128K addendum
+(orchestrating frontier session + headless Chromium, calibrated vs the
+30/30 anchor). Cross-config quality replication is now 2/2 on all three
+tasks for this model; reliability claims still need same-config repeats.
+
 ## Reproducing / extending
 
 See README.md: edit `models.json`, run the three tasks per model on a fresh
